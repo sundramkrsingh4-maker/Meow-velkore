@@ -16,7 +16,7 @@
 <meta content="VELKORE" name="apple-mobile-web-app-title"/>
 <link href="manifest.webmanifest" rel="manifest"/>
 <style>
-:root,[data-theme="demon-core"]{--bg:#08040a;--card:rgba(28,12,28,.92);--card2:rgba(40,16,36,.95);--line:rgba(255,255,255,.1);--p:#ff3158;--p2:#a70d39;--s:#ff6682;--muted:#a99ba8;--good:#64e6a1;--text:#f8f3f8;--accent:#ffd36a;--hdr:rgba(8,4,10,.88);--nav:rgba(9,4,10,.95);--btn:#24111f;--in:#110912;--g1:rgba(155,13,55,.25);--g2:rgba(93,11,55,.15)}
+:root{--bg:#08040a;--card:rgba(28,12,28,.92);--card2:rgba(40,16,36,.95);--line:rgba(255,255,255,.1);--p:#ff3158;--p2:#a70d39;--s:#ff6682;--muted:#a99ba8;--good:#64e6a1;--text:#f8f3f8;--accent:#ffd36a;--hdr:rgba(8,4,10,.88);--nav:rgba(9,4,10,.95);--btn:#24111f;--in:#110912;--g1:rgba(155,13,55,.25);--g2:rgba(93,11,55,.15)}
 [data-theme="velkore-dark"]{--bg:#0d0d0f;--card:rgba(22,22,28,.94);--card2:rgba(30,30,38,.96);--line:rgba(255,255,255,.1);--p:#5b8def;--p2:#3a5fb0;--s:#8bb4ff;--muted:#8a8a9a;--good:#4ade80;--text:#e8e8f0;--accent:#fbbf24;--hdr:rgba(13,13,15,.9);--nav:rgba(13,13,15,.96);--btn:#1a1a22;--in:#121218;--g1:rgba(59,90,180,.18);--g2:rgba(30,40,80,.12)}
 [data-theme="midnight-blue"]{--bg:#0a0e1a;--card:rgba(16,24,48,.94);--card2:rgba(22,32,60,.96);--line:rgba(100,140,255,.15);--p:#4c7dff;--p2:#2a4db0;--s:#7aa2ff;--muted:#8a9ab8;--good:#4ade80;--text:#e8eef8;--accent:#60a5fa;--hdr:rgba(10,14,26,.9);--nav:rgba(10,14,26,.96);--btn:#141c30;--in:#0c1220;--g1:rgba(76,125,255,.2);--g2:rgba(42,77,176,.12)}
 [data-theme="cyber-neon"]{--bg:#0a0014;--card:rgba(20,0,40,.94);--card2:rgba(30,0,55,.96);--line:rgba(0,255,200,.2);--p:#00ffc8;--p2:#00b890;--s:#7dffa8;--muted:#88a898;--good:#39ff14;--text:#e8fff5;--accent:#ff00aa;--hdr:rgba(10,0,20,.9);--nav:rgba(10,0,20,.96);--btn:#140028;--in:#0a0014;--g1:rgba(0,255,200,.15);--g2:rgba(255,0,170,.1)}
@@ -313,7 +313,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 .focusLiveLine[hidden]{display:none!important}
 #focusNowName{font-size:13px;font-weight:800;color:var(--s)}
 .weekNav{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:8px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--in) 88%,transparent)}
-.weekNavBtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--btn);color:var(--text);font-size:22px;font-weight:700;flex:0 0 42px}
+.weekNavBtn{width:42px;height:42px;border-radius:12px;border:1px solid #38383a;background:#17181b;color:#e5e0d6;font-size:22px;font-weight:700;flex:0 0 42px}
 .weekNavBtn:disabled{opacity:.35}
 .weekNavMid{flex:1;text-align:center;min-width:0}
 .weekNavMid strong{display:block;font-size:14px}
@@ -329,6 +329,10 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 
 #focusNowCard,#vkProg,#vkProgressLine,#vkProgressSub{display:none!important}
 #timerStatus{font-weight:800;letter-spacing:.04em}
+
+.vkInstagramContact{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;padding:9px 13px;border:1px solid rgba(198,167,94,.36);border-radius:999px;background:rgba(198,167,94,.08);color:#d9bd7a;font-size:13px;font-weight:850;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+.vkInstagramContact:focus-visible{outline:2px solid #d0b16d;outline-offset:3px}
+.vkInstagramContact:hover{background:rgba(198,167,94,.15);border-color:rgba(198,167,94,.7)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -432,7 +436,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <div class="field" id="customMinsRow" style="display:none;margin-top:10px">
 <label>Custom minutes</label>
 <div class="row">
-<input id="customMins" max="240" min="1" placeholder="45" type="number" value="45"/>
+<input id="customMins" max="1440" min="1" step="1" inputmode="numeric" placeholder="45" type="number" value="45"/>
 <button class="btn" id="applyCustomMins" type="button">SET</button>
 </div>
 </div>
@@ -839,7 +843,12 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <p class="muted">Study data lives in this browser’s local storage, not only in the open tab. Raw file:// tabs can be discarded by Chrome after long idle; reopening the same HTML file reloads your data.</p>
 </div>
 <div class="card" id="velkoreDeveloperFooter" style="text-align:center;padding:13px;margin-top:14px">
-<div class="muted" style="font-size:10px;line-height:1.8">DEVELOPER: SUNDRAM KUMAR<br/>CONTACT: @SundramKumar</div>
+<div class="muted" style="font-size:10px;line-height:1.8">DEVELOPER: SUNDRAM KUMAR</div>
+<div style="margin-top:9px;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--muted)">CONTACT</div>
+<a class="vkInstagramContact" href="https://www.instagram.com/sundram_kr._/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile sundram_kr._">
+<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.7" r="1.15" fill="currentColor"/></svg>
+<span>sundram_kr._</span>
+</a>
 </div>
 </section>
 </main>
@@ -966,7 +975,7 @@ function defaultData(){
     activeDays:[],
     longestStreak:0,
     goalBonusDays:[],
-    theme:'demon-core',
+    theme:'clean-light',
     subjects:null,
     lastBackupAt:0,
     onboarded:false,
@@ -1155,7 +1164,7 @@ function liveSessionMinutes(){
   if(!t||t.status==='IDLE'||t.status==='COMPLETED') return 0;
   if(isBreakPhase(t)) return 0;
   let ms=t.accumulatedMs||0;
-  if(t.status==='RUNNING'&&t.segmentStartedAt) ms+=(Date.now()-t.segmentStartedAt);
+  if(t.status==='RUNNING'&&t.segmentStartedAt) ms+=t.mode==='custom'?revisionSegmentElapsedMs(t):Math.max(0,Date.now()-t.segmentStartedAt);
   // Cap countdown live display to planned length
   if(t.mode!=='stopwatch'){
     const cap=(t.plannedMinutes||25)*60000;
@@ -1259,6 +1268,20 @@ function onceGuard(fn){
 function timerSnap(){return data.timer;}
 
 let _lastLiveMinShown=-1;
+function revisionSegmentElapsedMs(t){
+  if(t&&t.mode==='custom'&&t.status==='RUNNING'&&Number.isFinite(t.segmentPerfStartedAt)&&typeof performance!=='undefined')return Math.max(0,performance.now()-t.segmentPerfStartedAt);
+  return t&&t.segmentStartedAt?Math.max(0,Date.now()-Number(t.segmentStartedAt)):0;
+}
+function setRevisionPerfSegment(t){
+  if(!t||t.mode!=='custom'||t.status!=='RUNNING'||typeof performance==='undefined')return;
+  try{Object.defineProperty(t,'segmentPerfStartedAt',{value:performance.now(),writable:true,configurable:true,enumerable:false});}catch(e){}
+}
+function clearRevisionPerfSegment(t){if(t){try{delete t.segmentPerfStartedAt;}catch(e){}}}
+function formatRevisionClock(totalSeconds){
+  const sec=Math.max(0,Math.floor(Number(totalSeconds)||0));
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),r=sec%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
+}
 function paintTimeDisplay(){
   const t=data.timer;
   if(!t||t.status==='IDLE'){
@@ -1266,8 +1289,8 @@ function paintTimeDisplay(){
     else {
       const m=Number(t&&t.plannedMinutes?t.plannedMinutes:25)||25;
       const sec=Math.round(m*60);
-      $('#time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
-      const fm=document.getElementById('flowMins'); if(fm && document.activeElement!==fm) fm.value=String(Math.max(1,Math.round(m)));
+      $('#time').textContent=t&&t.mode==='custom'?formatRevisionClock(sec):String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+      const fm=document.getElementById('flowMins'); if(fm && (!t||t.mode!=='custom') && document.activeElement!==fm) fm.value=String(Math.max(1,Math.round(m)));
     }
     document.title='VELKORE';
     _lastLiveMinShown=-1;
@@ -1280,13 +1303,14 @@ function paintTimeDisplay(){
   } else {
     // countdown: remaining = planned - elapsed
     let done=t.accumulatedMs||0;
-    if(t.status==='RUNNING'&&t.segmentStartedAt) done+=(Date.now()-t.segmentStartedAt);
+    if(t.status==='RUNNING'&&t.segmentStartedAt) done+=t.mode==='custom'?revisionSegmentElapsedMs(t):Math.max(0,Date.now()-t.segmentStartedAt);
     elapsedMs=Math.max(0,(t.plannedMinutes||25)*60000-done);
   }
   const totalSec=Math.max(0,Math.floor(elapsedMs/1000));
   const h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
   let txt;
-  if(t.mode==='stopwatch'&&h>0) txt=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(t.mode==='custom') txt=formatRevisionClock(totalSec);
+  else if(t.mode==='stopwatch'&&h>0) txt=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   else txt=String(Math.floor(totalSec/60)).padStart(2,'0')+':'+String(s).padStart(2,'0');
   $('#time').textContent=txt;
   if(t.status==='RUNNING') document.title=txt+' • VELKORE';
@@ -1324,17 +1348,38 @@ function setModeUI(mode){
 
 function ensureIdleTimer(mode,minutes,phase){
   const pomo=mode==='pomodoro';
-  data.timer={
-    sessionId:uid(),
-    status:'IDLE',
-    mode:mode||'flow',
-    phase:phase||(pomo?'focus':'focus'),
-    plannedMinutes:mode==='stopwatch'?0:(minutes||(pomo?25:25)),
-    subject:'',chapter:'',goal:'',
-    accumulatedMs:0,
-    segmentStartedAt:null,
-    startedAt:null
+  const previous=data.timer;
+  let planned=mode==='stopwatch'?0:(minutes||(pomo?25:25));
+  if(mode==='custom'){
+    const n=Number(minutes);
+    if(!Number.isFinite(n)||n<1||n>1440){toast('Revision duration must be between 1 and 1,440 minutes');return false;}
+    planned=Math.round(n);
+  }
+  let revisionMeta=null;
+  if(mode==='custom'&&previous&&previous.mode==='custom'&&!previous.queueId&&previous.revisionContent&&previous.revisionContent.subject){
+    try{
+      const rc=JSON.parse(JSON.stringify(previous.revisionContent));
+      const chapters=Array.isArray(rc.chapters)?rc.chapters.filter(c=>c&&typeof c.chapter==='string'):[];
+      const chapterNames=chapters.map(c=>c.chapter);
+      const topics=chapters.flatMap(c=>(Array.isArray(c.topics)?c.topics:[]).filter(x=>x&&typeof x.topic==='string').map(x=>x.topic));
+      const subtopics=chapters.flatMap(c=>(Array.isArray(c.topics)?c.topics:[]).flatMap(x=>x&&Array.isArray(x.subtopics)?x.subtopics.filter(v=>typeof v==='string'):[]));
+      revisionMeta={subject:String(rc.subject),lockSubject:String(rc.subject),chapter:chapterNames.join(', '),chapterList:chapterNames,
+        topics:topics,topicList:topics.slice(),mainTopics:topics.slice(),subtopics:subtopics,subtopicList:subtopics.slice(),
+        revisionContent:rc,revisionSelectionUpdatedAt:Number(previous.revisionSelectionUpdatedAt)||Date.now()};
+    }catch(e){revisionMeta=null;}
+  }
+  const next={
+    sessionId:uid(),status:'IDLE',mode:mode||'flow',phase:phase||(pomo?'focus':'focus'),plannedMinutes:planned,
+    subject:'',chapter:'',goal:'',accumulatedMs:0,segmentStartedAt:null,startedAt:null
   };
+  if(revisionMeta){
+    Object.assign(next,revisionMeta);
+    const prior=previous.sessionSnapshot&&typeof previous.sessionSnapshot==='object'?previous.sessionSnapshot:{};
+    next.sessionSnapshot=Object.assign({},prior,{sessionId:String(next.sessionId),mode:'custom',subject:next.subject,chapter:next.chapter,
+      chapterList:next.chapterList.slice(),topics:next.topics.slice(),subtopics:next.subtopics.slice(),revisionContent:JSON.parse(JSON.stringify(next.revisionContent)),
+      startedAt:0,plannedMinutes:planned,goal:String(previous.goal||'')});
+  }
+  data.timer=next;
   setModeUI(data.timer.mode);
   paintTimeDisplay();
   if(pomo){
@@ -1392,7 +1437,8 @@ function startCountdown(){
   if(!t){ ensureIdleTimer('flow',25,'focus'); t=data.timer; }
   if(t.mode==='stopwatch') return;
   if(t.status==='RUNNING'){
-    if(t.segmentStartedAt){t.accumulatedMs=(t.accumulatedMs||0)+(Date.now()-t.segmentStartedAt);t.segmentStartedAt=null;}
+    if(t.segmentStartedAt){t.accumulatedMs=(t.accumulatedMs||0)+(t.mode==='custom'?revisionSegmentElapsedMs(t):Math.max(0,Date.now()-t.segmentStartedAt));t.segmentStartedAt=null;}
+    if(t.mode==='custom')clearRevisionPerfSegment(t);
     t.status='PAUSED';
     persist(true);
     $('#timerStatus').textContent=String(t.subject||'SESSION').toUpperCase()+' PAUSED';
@@ -1411,6 +1457,7 @@ function startCountdown(){
   if(t.status==='IDLE'){t.startedAt=Date.now();t.accumulatedMs=0;t.sessionId=uid();}
   t.status='RUNNING';
   t.segmentStartedAt=Date.now();
+  if(t.mode==='custom')setRevisionPerfSegment(t);
   persist(true);
   const runName=(t.lockSubject||t.subject||'').trim();
   $('#timerStatus').textContent=runName? (runName.toUpperCase()+' IN PROGRESS') : 'IN PROGRESS';
@@ -1558,6 +1605,8 @@ function completeSession(reason){
     startTime:t.startedAt||Date.now(),
     endTime:Date.now(),
     minutes:minutes,
+    seconds:Math.max(0,Math.floor((Number(t.accumulatedMs)||0)/1000)),
+    activeDurationMs:Math.max(0,Number(t.accumulatedMs)||0),
     subject:subjectVal,
     chapter:chapterVal || (t.mode==='stopwatch' ? '' : 'Focus'),
     topic: topicArr.length ? topicArr[0] : (chapterVal || ''),
@@ -1574,13 +1623,9 @@ function completeSession(reason){
   try{ if(typeof window.applyQueueRemaining==='function') window.applyQueueRemaining(rec); }catch(e){}
   markStudyDay();
 
-  let xp=0;
-  if(t.mode==='stopwatch'){
-    if(minutes>=25&&minutes<50) xp=5;
-    else if(minutes>=50&&minutes<120) xp=10;
-    else if(minutes>=120&&minutes<180) xp=15;
-    else if(minutes>=180) xp=20+Math.floor((minutes-180)/60)*5;
-  } else xp=minutes*2;
+  // Unified, duration-based reward curve for every focus timer mode.
+  // The curve is defined in the additive XP economy layer at the end of this file.
+  let xp=vkXPForMinutes(minutes);
 
   if(xp>0) grantXP(xp, t.mode==='stopwatch'?'Stopwatch session':'Focus session', 'focus', sid, true);
   tryGoalBonus();
@@ -1620,7 +1665,7 @@ function tryGoalBonus(){
   const k=dayKey();
   if(todayTotal()>=g.minutes && !data.goalBonusDays.includes(k)){
     data.goalBonusDays.push(k);
-    grantXP(100,'Daily goal complete','goal', 'goal-'+k, true);
+    grantXP(20,'Daily goal complete','goal', 'goal-'+k, true);
   }
 }
 
@@ -1724,8 +1769,12 @@ function recoverTimerOnBoot(){
     }
   }
   if(t.status==='RUNNING'){
-    // keep running — segmentStartedAt already wall clock based
-    if(!t.segmentStartedAt) t.segmentStartedAt=Date.now();
+    // Persisted wall time accounts for device sleep/reload; in-page time then uses a monotonic baseline.
+    if(t.mode==='custom'){
+      const now=Date.now();
+      if(t.segmentStartedAt)t.accumulatedMs=(Number(t.accumulatedMs)||0)+Math.max(0,now-Number(t.segmentStartedAt));
+      t.segmentStartedAt=now;setRevisionPerfSegment(t);
+    } else if(!t.segmentStartedAt) t.segmentStartedAt=Date.now();
     $('#timerStatus').textContent='Recovered — still focusing';
     $('#startBtn').textContent='Ⅱ PAUSE';
     startTicker();
@@ -1775,7 +1824,7 @@ $$('.mode button').forEach(b=>{
     if(mode==='stopwatch') ensureIdleTimer('stopwatch',0);
     else if(mode==='pomodoro') ensureIdleTimer('pomodoro',25,'focus');
     else if(mode==='custom'){
-      const m=Math.max(1,Math.min(240,+$('#customMins').value||45));
+      const m=Math.max(1,Math.min(1440,+$('#customMins').value||45));
       ensureIdleTimer('custom',m,'focus');
     } else ensureIdleTimer(mode,25,'focus');
     persist(true);
@@ -1806,7 +1855,7 @@ if(_finishBtn) _finishBtn.onclick=()=>{
 const _applyCustomMins=$('#applyCustomMins');
 if(_applyCustomMins) _applyCustomMins.onclick=()=>{
   if(data.timer&&(data.timer.status==='RUNNING'||data.timer.status==='PAUSED')){toast('Finish current session first');return;}
-  const m=Math.max(1,Math.min(240,+$('#customMins').value||45));
+  const m=Math.max(1,Math.min(1440,+$('#customMins').value||45));
   $('#customMins').value=m;
   ensureIdleTimer('custom',m,'focus');
   persist(true);toast(m+' min revision set');
@@ -1848,6 +1897,7 @@ setInterval(tickClock,1000);tickClock();
 
 /* ===== THEMES ===== */
 function applyTheme(id){
+  if(!THEMES.some(t=>t.id===id)) id='clean-light';
   data.theme=id;
   document.documentElement.setAttribute('data-theme',id);
   $$('.themeBtn').forEach(b=>b.classList.toggle('active',b.dataset.theme===id));
@@ -2098,7 +2148,7 @@ function renderTasks(){
   box.querySelectorAll('[data-tid]').forEach(b=>b.onclick=()=>{
     const t=data.tasks.find(x=>x.id===b.dataset.tid);if(!t)return;
     t.done=!t.done;
-    if(t.done&&!t.xpGiven){t.xpGiven=true;grantXP(10,'Task complete','task',t.id);markStudyDay();toast('Task done • +10 XP');}
+    if(t.done&&!t.xpGiven){t.xpGiven=true;grantXP(15,'Task complete','task',t.id);markStudyDay();toast('Task done • +15 XP');}
     persist(true);renderTasks();renderDash();
   });
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!==b.dataset.del);persist(true);renderTasks();});
@@ -2189,7 +2239,7 @@ function renderChapters(){
   const visible=data.chapters.filter(c=>!sub||c.subject===sub);
   if(!visible.length){box.innerHTML='<div class="empty">No chapters for '+esc(sub||'this subject')+'. Selecting a Class 10 subject auto-loads its helper list.</div>';return;}
   box.innerHTML=visible.map(c=>`<div class="task ${c.done?'done':''}"><button class="check ${c.done?'done':''}" type="button" data-cid="${c.id}">${c.done?'✓':''}</button><div style="flex:1;min-width:0"><div class="taskText" title="${esc(c.text)}">${esc(c.text)}</div>${c.topics?`<div class="mini">Topics: ${esc(c.topics)}</div>`:''}<div class="mini">${esc(c.subject)}</div></div><button class="linkbtn" type="button" data-cdel="${c.id}">×</button></div>`).join('');
-  box.querySelectorAll('[data-cid]').forEach(btn=>btn.onclick=()=>{const c=data.chapters.find(x=>x.id===btn.dataset.cid);if(!c)return;c.done=!c.done;if(c.done&&!c.xpGiven){c.xpGiven=true;grantXP(15,'Chapter complete','chapter',c.id);markStudyDay();toast('Chapter done • +15 XP');}persist(true);renderChapters();});
+  box.querySelectorAll('[data-cid]').forEach(btn=>btn.onclick=()=>{const c=data.chapters.find(x=>x.id===btn.dataset.cid);if(!c)return;c.done=!c.done;if(c.done&&!c.xpGiven){c.xpGiven=true;grantXP(20,'Chapter revision complete','chapter',c.id);markStudyDay();toast('Chapter done • +20 XP');}persist(true);renderChapters();});
   box.querySelectorAll('[data-cdel]').forEach(btn=>btn.onclick=()=>{data.chapters=data.chapters.filter(x=>x.id!==btn.dataset.cdel);persist(true);renderChapters();});
 }
 
@@ -3871,7 +3921,7 @@ function renderAll(){
   $('#planText').value=data.planNotes||'';
   renderGoal();
   try{renderStats();}catch(e){}
-  applyTheme(data.theme||'demon-core');
+  applyTheme(THEMES.some(t=>t.id===data.theme)?data.theme:'clean-light');
   $$('.themeBtn').forEach(b=>b.classList.toggle('active',b.dataset.theme===data.theme));
 }
 
@@ -3957,8 +4007,8 @@ function runOnboarding(){
     } else if(step===1){
       title.textContent='Look';
       sub.textContent='Raat padhai ke liye dark, din ke liye paper.';
-      body.innerHTML='<button class="primary" type="button" id="obDark">DARK (Demon Core)</button><button class="btn" type="button" id="obPaper" style="width:100%;margin-top:8px">STUDY PAPER (light)</button>';
-      $('#obDark').onclick=()=>{data.theme='demon-core';applyTheme(data.theme);persist(true);toast('Dark');};
+      body.innerHTML='<button class="primary" type="button" id="obDark">VELKORE DARK</button><button class="btn" type="button" id="obPaper" style="width:100%;margin-top:8px">STUDY PAPER (light)</button>';
+      $('#obDark').onclick=()=>{data.theme='navy-study';applyTheme(data.theme);persist(true);toast('Navy Study');};
       $('#obPaper').onclick=()=>{data.theme='study-paper';applyTheme(data.theme);persist(true);toast('Paper');};
     } else if(step===2){
       title.textContent='Board date + subjects';
@@ -5795,7 +5845,7 @@ function renderTracker(){
   host.querySelectorAll('[data-vkf-done]').forEach(b=>b.onclick=()=>{
     const c=(data.chapters||[]).find(x=>String(x.id)===String(b.dataset.vkfDone)); if(!c)return;
     c.done=!c.done;
-    if(c.done&&!c.xpGiven){c.xpGiven=true; if(typeof grantXP==='function')grantXP(15,'Chapter complete','chapter',c.id); if(typeof markStudyDay==='function')markStudyDay();}
+    if(c.done&&!c.xpGiven){c.xpGiven=true; if(typeof grantXP==='function')grantXP(20,'Chapter revision complete','chapter',c.id); if(typeof markStudyDay==='function')markStudyDay();}
     if(typeof persist==='function')persist(true); renderTracker(); renderFinalChapterStats();
   });
   host.querySelectorAll('[data-vkf-del]').forEach(b=>b.onclick=()=>{
@@ -6947,6 +6997,8 @@ function launchQueueItem(it){
   ensureIdleTimer('custom', mins, 'focus');
   const t=data.timer;
   t.mode='custom';
+  delete t.revisionContent;delete t.revisionSelectionUpdatedAt;delete t.chapterList;
+  t.sessionSnapshot=null;
   t.plannedMinutes=mins;
   t.subject=it.subject||'General';
   t.chapter=it.chapter||'Focus';
@@ -9298,7 +9350,7 @@ setTimeout(bootMaza, 1200);
   display:grid;grid-template-columns:1fr 1fr;gap:8px;
 }
 .vkSubChip{
-  border:1px solid var(--line);background:var(--btn);color:var(--text);
+  border:1px solid #38383a;background:#17181b;color:#e5e0d6;
   border-radius:12px;padding:10px 8px;font-weight:800;font-size:12px;cursor:pointer;min-height:44px;
 }
 .vkSubChip:hover,.vkSubChip.on{border-color:var(--p);background:linear-gradient(135deg,var(--p2),color-mix(in srgb,var(--p2) 40%,#000));color:#fff}
@@ -9379,7 +9431,7 @@ function bindRows(host){
     const c=(window.data&&data.chapters||[]).find(x=>String(x.id)===String(b.dataset.vkfDone));
     if(!c) return;
     c.done=!c.done;
-    if(c.done && !c.xpGiven && typeof grantXP==='function'){ c.xpGiven=true; grantXP(15,'Chapter complete','chapter',c.id); }
+    if(c.done && !c.xpGiven && typeof grantXP==='function'){ c.xpGiven=true; grantXP(20,'Chapter revision complete','chapter',c.id); }
     if(typeof persist==='function') persist(true);
     renderPlanTracker();
   });
@@ -17391,8 +17443,8 @@ function fmt(ms){
 }
 function paintCarry(){
   var d=window.data, t=d&&d.timer, st=document.getElementById('timerStatus');
-  if(!t || t.mode==='stopwatch' || (t.status&&t.status!=='IDLE')) return;
-  var sub=subjectNow(t), c=carry(), fm=document.getElementById('flowMins');
+  if(!t || t.mode==='stopwatch' || (t.mode==='custom'&&!t.queueId) || (t.status&&t.status!=='IDLE')) return;
+  var sub=subjectNow(t), c=carry(), fm=document.getElementById(t.mode==='custom'&&t.queueId?'customMins':'flowMins');
   if(c && c.subject===sub && c.remainingMs>=1000){
     t.plannedMinutes=c.remainingMs/60000;
     t.blockMs=c.blockMs||c.remainingMs;
@@ -17412,7 +17464,7 @@ function install(){
     var orig=window.completeSession;
     var wrapped=function(reason){
       var t=window.data&&window.data.timer, snap=null;
-      if(t && t.mode!=='stopwatch' && t.phase!=='break' && t.phase!=='longBreak'){
+      if(t && t.mode!=='stopwatch' && !(t.mode==='custom'&&!t.queueId) && t.phase!=='break' && t.phase!=='longBreak'){
         var done=t.accumulatedMs||0;
         if(t.status==='RUNNING' && t.segmentStartedAt) done+=Date.now()-t.segmentStartedAt;
         var planned=(Number(t.plannedMinutes)||25)*60000;
@@ -17436,13 +17488,17 @@ function install(){
     var wrappedS=function(){
       var d=window.data, t=d&&d.timer, sub=subjectNow(t);
       var c=carry();
-      if(t && t.mode!=='stopwatch' && (!t.status || t.status==='IDLE') && c && c.subject===sub && c.remainingMs>=1000){
+      if(t && (!t.status || t.status==='IDLE') && t.mode==='custom' && !t.queueId){
+        /* Revision duration is authoritative; Flow carry/input must never overwrite it. */
+        var revisionMins=Number(t.plannedMinutes);
+        if(Number.isInteger(revisionMins)&&revisionMins>=1&&revisionMins<=1440){t.blockMs=revisionMins*60000;t.resumeFromCarry=false;}
+      } else if(t && t.mode!=='stopwatch' && (!t.status || t.status==='IDLE') && c && c.subject===sub && c.remainingMs>=1000){
         t.plannedMinutes=c.remainingMs/60000;
         t.blockMs=c.blockMs||c.remainingMs;
         t.resumeFromCarry=true;
         try{ if(typeof window.paintTimeDisplay==='function') window.paintTimeDisplay(); }catch(e){}
       } else if(t && (!t.status || t.status==='IDLE') && t.mode!=='stopwatch'){
-        var fm=document.getElementById('flowMins');
+        var fm=document.getElementById(t.mode==='custom'&&t.queueId?'customMins':'flowMins');
         var mins=Number(fm&&fm.value)||Number(t.plannedMinutes)||25;
         t.plannedMinutes=mins;
         t.blockMs=mins*60000;
@@ -18434,6 +18490,7 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
   function snap(t,force){if(force||!t.sessionSnapshot||String(t.sessionSnapshot.sessionId||'')!==String(t.sessionId||''))t.sessionSnapshot=fields(t);}
   function elapsed(t){var ms=Math.max(0,Number(t.accumulatedMs)||0);if(t.status==='RUNNING'&&t.segmentStartedAt)ms+=(Number.isFinite(t.segmentPerfStartedAt)&&typeof performance!=='undefined'?Math.max(0,performance.now()-t.segmentPerfStartedAt):Math.max(0,Date.now()-Number(t.segmentStartedAt)));return ms;}
   function hms(s){s=Math.max(0,Math.floor(Number(s)||0));return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor((s%3600)/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function localStudyDay(value){var z=value instanceof Date?new Date(value.getTime()):new Date(value==null||value===''?Date.now():value);if(!Number.isFinite(z.getTime()))return '';return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0');}
   function commit(){localStorage.setItem(KEY_NAME,JSON.stringify(d));}
   function refresh(){['renderXP','renderDash','renderStats','renderTodayQueue','renderTasks','renderPlan','paintTimeDisplay'].forEach(function(k){try{if(typeof window[k]==='function')window[k]();}catch(e){}});}
   function updateLinkedTask(s,seconds,sid){
@@ -18462,21 +18519,27 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
     var sid=String(t.sessionId||'');if(!sid){say('Session ID missing; not saved.');return false;}
     if((d.sessions||[]).some(function(r){return r&&String(r.id)===sid;})){say('Duplicate save prevented.');return false;}
     var s=clone(t.sessionSnapshot||fields(t));if(String(s.sessionId||'')!==sid)s=fields(t);
+    if(String(t.mode||'')==='custom'&&!t.queueId&&t.revisionContent&&typeof t.revisionContent==='object'&&t.revisionContent.subject&&Array.isArray(t.revisionContent.chapters)){
+      var rc=clone(t.revisionContent),chapters=rc.chapters.filter(function(c){return c&&typeof c.chapter==='string';}),chapterNames=chapters.map(function(c){return c.chapter;}),revTopics=[],revSubtopics=[];
+      chapters.forEach(function(c){(Array.isArray(c.topics)?c.topics:[]).forEach(function(tp){if(!tp||typeof tp.topic!=='string')return;revTopics.push(tp.topic);(Array.isArray(tp.subtopics)?tp.subtopics:[]).forEach(function(st){if(typeof st==='string')revSubtopics.push(st);});});});
+      s=Object.assign({},s,{sessionId:sid,mode:'custom',subject:String(rc.subject),chapter:chapterNames.join(', '),chapterList:chapterNames,topics:revTopics,subtopics:revSubtopics,revisionContent:rc,plannedMinutes:Number(t.plannedMinutes)||Number(s.plannedMinutes)||0});
+    }
     var ms=elapsed(t);
     if(s.mode!=='stopwatch'){var cap=Math.max(0,Number(s.plannedMinutes||t.plannedMinutes||25)*60000);ms=(reason==='auto'||reason==='recover-complete')?Math.min(ms||cap,cap):Math.min(ms,cap);}
-    var seconds=Math.max(0,Math.floor(ms/1000));
+    var seconds=Math.max(0,Math.round(ms/1000));
     if(seconds<60){say('At least 1 minute is required. Session remains available to retry.');return false;}
     var minutes=Math.floor(seconds/60),now=Date.now(),topics=arr(s.topics),subs=arr(s.subtopics);
-    var day=typeof window.dayKey==='function'?window.dayKey(new Date(s.startedAt||now)):new Date(s.startedAt||now).toISOString().slice(0,10);
+    var day=localStudyDay(Number(s.startedAt||now));
     var rec={id:sid,day:day,startTime:Number(s.startedAt||t.startedAt||now),endTime:now,minutes:minutes,seconds:seconds,activeDurationMs:seconds*1000,subject:String(s.subject||'General').trim()||'General',chapter:String(s.chapter||'').trim()||(s.mode==='stopwatch'?'':'Focus'),topic:topics[0]||'',topics:topics.join(', '),topicList:topics.slice(),subtopics:subs.slice(),subtopicList:subs.slice(),mode:String(s.mode||t.mode||'flow'),sessionGoal:String(s.goal||''),queueKind:s.queueId!=null?s.queueKind:null,queueId:s.queueId!=null?s.queueId:null,status:'saved'};
-    if(t.revisionContent && typeof t.revisionContent==='object') rec.revisionContent=clone(t.revisionContent);
+    if(s.mode==='custom'&&Array.isArray(s.chapterList))rec.chapterList=s.chapterList.slice();
+    if(s.revisionContent && typeof s.revisionContent==='object') rec.revisionContent=clone(s.revisionContent);
     var oldTimer=clone(t),oldSessions=d.sessions.slice(),oldDays=Array.isArray(d.activeDays)?d.activeDays.slice():[],oldActive=clone(d.activeStudySession),q=null;
     try{
       t.accumulatedMs=ms;t.segmentStartedAt=null;t.status='PAUSED';
       if(typeof window.stopTicker==='function')window.stopTicker();
       d.sessions.push(rec);
       if(!Array.isArray(d.activeDays))d.activeDays=[];
-      if(day&&!d.activeDays.includes(day))d.activeDays.push(day);
+      /* markStudyDay(day) runs after the session record is committed so streak bonuses can detect a genuinely new study day. */
       q=updateLinkedTask(s,seconds,sid);
       if(typeof window.ensureIdleTimer==='function')window.ensureIdleTimer(s.mode==='stopwatch'?'flow':s.mode,s.mode==='custom'?(s.plannedMinutes||45):(s.mode==='exam'?(s.plannedMinutes||180):25),'focus');
       if(s.mode==='exam')d.timer.plannedMinutes=0;
@@ -18489,9 +18552,9 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
       try{if(typeof window.paintTimeDisplay==='function')window.paintTimeDisplay();}catch(ignore2){}
       return false;
     }
-    try{if(typeof window.markStudyDay==='function')window.markStudyDay();commit();}catch(e){}
+    try{if(typeof window.markStudyDay==='function')window.markStudyDay(day);commit();}catch(e){}
     try{
-      var xp=0;if(s.mode==='stopwatch'){if(minutes>=25&&minutes<50)xp=5;else if(minutes>=50&&minutes<120)xp=10;else if(minutes>=120&&minutes<180)xp=15;else if(minutes>=180)xp=20+Math.floor((minutes-180)/60)*5;}else xp=minutes*2;
+      var xp=typeof window.vkXPForMinutes==='function'?window.vkXPForMinutes(seconds/60):0;
       if(xp>0&&typeof window.grantXP==='function')window.grantXP(xp,s.mode==='stopwatch'?'Stopwatch session':'Focus session','focus',sid,true);
       if(typeof window.tryGoalBonus==='function')window.tryGoalBonus();
       if(typeof window.beep==='function')window.beep('focus');
@@ -18522,13 +18585,18 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
 
   function chooseMode(mode){
     var t=tmr();if(t.status==='RUNNING'||t.status==='PAUSED'){say('Save or reset the active session before switching modes.');return;}
+    var customMinutes=Number($id('customMins')&&$id('customMins').value);
+    if(mode==='custom'&&(!Number.isInteger(customMinutes)||customMinutes<1||customMinutes>1440)){say('Revision duration must be a whole number from 1 to 1,440 minutes.');return;}
     try{if(typeof window.stopTicker==='function')window.stopTicker();}catch(e){}
-    var mins=mode==='exam'?examSecs()/60:mode==='stopwatch'?0:mode==='pomodoro'?25:mode==='custom'?Math.max(1,Math.min(240,Number($id('customMins')&&$id('customMins').value)||45)):Math.max(1,Math.min(240,Number($id('flowMins')&&$id('flowMins').value)||25));
+    var mins=mode==='exam'?examSecs()/60:mode==='stopwatch'?0:mode==='pomodoro'?25:mode==='custom'?customMinutes:Math.max(1,Math.min(240,Number($id('flowMins')&&$id('flowMins').value)||25));
     if(typeof window.ensureIdleTimer==='function')window.ensureIdleTimer(mode,mins,'focus');
     d.focusQueue=null;t=tmr();t.queueKind=null;t.queueId=null;t.queueStartRemainingSeconds=null;t.status='IDLE';t.accumulatedMs=0;t.segmentStartedAt=null;t.startedAt=null;
-    t.topics=[];t.mainTopics=[];t.topicList=[];t.subtopics=[];t.subtopicList=[];t.goal='';
-    if(mode==='exam'){t.subject=examSub&&subjects.includes(examSub.value)?examSub.value:'English';t.chapter='Exam Practice';t.plannedMinutes=examSecs()/60;t.lockSubject=t.subject;}else{t.subject='';t.chapter='';t.lockSubject='';}d.activeStudySession=null;
-    snap(t,true);modeUI(mode);try{commit();}catch(e){say('Could not persist mode selection.');}
+    if(mode!=='custom'){t.topics=[];t.mainTopics=[];t.topicList=[];t.subtopics=[];t.subtopicList=[];t.goal='';}
+    if(mode==='exam'){t.subject=examSub&&subjects.includes(examSub.value)?examSub.value:'English';t.chapter='Exam Practice';t.plannedMinutes=examSecs()/60;t.lockSubject=t.subject;}
+    else if(mode!=='custom'){t.subject='';t.chapter='';t.lockSubject='';}
+    /* Revision is the exception: its subject/chapter tree is independent of duration and must survive mode setup. */
+    d.activeStudySession=null;
+    snap(t,true);try{commit();}catch(e){say('Could not persist mode selection.');}
     try{if(typeof window.paintTimeDisplay==='function')window.paintTimeDisplay();}catch(e){}
     if(mode==='exam')previewExam();
   }
@@ -18567,6 +18635,8 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
       var raw=itemFor(kind,id),left=itemSeconds(raw,Number(minsArg||25)*60);
       var result=baseQueueLaunch.apply(this,arguments),t=tmr();
       if(raw){
+        delete t.revisionContent;delete t.revisionSelectionUpdatedAt;delete t.chapterList;
+        t.sessionSnapshot=null;
         t.queueKind=kind;t.queueId=raw.id;t.queueStartRemainingSeconds=left;
         t.subject=String(raw.subject||'General');t.chapter=String(raw.chapter||raw.topic||'Focus');t.lockSubject=t.subject;
         t.mainTopics=arr(raw.mainTopics||raw.topicList||raw.topics);t.topicList=t.mainTopics.slice();t.topics=t.mainTopics.slice();
@@ -18930,6 +19000,9 @@ const style=document.createElement('style');style.id='VK_MEGA_ENGINEERING_REPAIR
 .vkr-preview{margin-top:8px;font-size:12px;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
 #vkRevisionSetup select{width:100%;max-width:100%;box-sizing:border-box;background:var(--card, #171717);color:var(--text, #f5f5f5);border:1px solid var(--line, #514735);border-radius:12px;padding:12px;font:inherit}#vkRevisionSetup select[multiple]{min-height:48px;padding:8px}#vkRevisionSetup .vkrSmartMulti{width:100%;min-width:0}#vkRevisionSetup .vkrSmartMulti .smartSelectMenu{max-height:min(280px,45vh);overscroll-behavior:contain}#vkRevisionSetup .vkrSmartMulti .smartSelectFace{font:inherit;font-size:12px}#vkRevisionSetup .vkrSmartMulti .smartSelectLabel{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vkRevisionSetup .vkrSmartMulti.open{z-index:130}#vkRevisionSetup .vkr-dropdown-panel{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel,rgba(255,255,255,.025))}#vkRevisionSetup .vkr-dropdown-panel h3{font-size:13px;margin:0 0 8px;color:var(--text)}#vkRevisionSetup .vkr-subtopic-dropdown{margin:8px 0 0 10px;padding-left:10px;border-left:2px solid var(--line)}#vkRevisionSetup .vkr-dropdown-field{margin:9px 0}
 #swBtns{flex-wrap:wrap}
+#sessionSetupCard.vkrRevisionDurationOnly{display:block!important}
+#sessionSetupCard.vkrRevisionDurationOnly>*:not(#customMinsRow){display:none!important}
+#sessionSetupCard.vkrRevisionDurationOnly #customMinsRow{display:block!important}
 #swBtns #resetBtn{flex:1 1 100%;max-width:180px;margin:0 auto}
 @media(max-width:420px){#vkRevisionSetup{padding:10px;margin-left:0;margin-right:0}.vkr-node{padding:8px}.vkr-topic{margin-left:5px}.vkr-subtopics{margin-left:5px;padding-left:7px}.vkr-expand{width:28px;min-width:28px}}
 #chart svg,#vkDaySubjectCard svg,#vk30Chart svg,#vkGodSheet svg,[id*="Chart"] svg,[id*="Graph"] svg,[class*="chart"] svg,[class*="graph"] svg{display:block;max-width:100%;height:auto;overflow:visible;shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
@@ -18955,11 +19028,101 @@ function asRevisionContent(){return {subject:sel.subject,chapters:Array.from(sel
 function restoreRevision(){const t=getTimer(),rc=t&&t.revisionContent;if(!rc||!rc.subject)return false;sel=freshSelection();sel.subject=rc.subject;hydratedSessionId=t.sessionId||null;for(const c of Array.isArray(rc.chapters)?rc.chapters:[]){if(!c||typeof c.chapter!=='string')continue;sel.chapters.add(c.chapter);const ts=new Set();for(const tp of Array.isArray(c.topics)?c.topics:[]){if(!tp||typeof tp.topic!=='string')continue;ts.add(tp.topic);sel.subs.set(key(c.chapter,tp.topic),new Set(Array.isArray(tp.subtopics)?tp.subtopics.filter(x=>typeof x==='string'):[]));}sel.topics.set(c.chapter,ts);sel.expandedChapters.add(c.chapter);for(const tp of ts)sel.expandedTopics.add(key(c.chapter,tp));}return true;}
 function selectedCounts(){const rc=asRevisionContent();let topics=0,subs=0;rc.chapters.forEach(c=>c.topics.forEach(t=>{topics++;subs+=t.subtopics.length;}));return {chapters:rc.chapters.length,topics,subs};}
 function updateSummary(){const box=$('#vkRevisionSummary'),preview=$('#vkRevisionPreview');if(!box)return;const n=selectedCounts(),rc=asRevisionContent(),t=getTimer(),mins=Number($('#customMins')&&$('#customMins').value||t&&t.plannedMinutes||45);box.innerHTML='<strong>'+esc(sel.subject||'Select a subject')+'</strong><div>'+n.chapters+' chapters · '+n.topics+' topics · '+n.subs+' subtopics</div><div>Planned: '+(Number.isFinite(mins)&&mins>0?Math.round(mins)+' min':'Not set')+'</div>';if(preview)preview.textContent='';}
+/* Revision academic state is committed independently of duration. The legacy
+   ensureIdleTimer() replaces data.timer, so duration-only controls must not call it. */
+function validatedRevisionSnapshot(){
+ const rc=asRevisionContent();
+ if(!rc.subject||!subjects().includes(rc.subject)||!Array.isArray(rc.chapters))return null;
+ const allowedChapters=new Set(chaptersFor(rc.subject)),seenChapters=new Set();
+ for(const ch of rc.chapters){
+  if(!ch||typeof ch.chapter!=='string'||!allowedChapters.has(ch.chapter)||seenChapters.has(ch.chapter)||!Array.isArray(ch.topics))return null;
+  seenChapters.add(ch.chapter);
+  const allowedTopics=new Set(topicsFor(rc.subject,ch.chapter)),seenTopics=new Set();
+  for(const tp of ch.topics){
+   if(!tp||typeof tp.topic!=='string'||!allowedTopics.has(tp.topic)||seenTopics.has(tp.topic)||!Array.isArray(tp.subtopics))return null;
+   seenTopics.add(tp.topic);
+   const allowedSubs=new Set(subsFor(rc.subject,ch.chapter,tp.topic)),seenSubs=new Set();
+   for(const st of tp.subtopics){if(typeof st!=='string'||!allowedSubs.has(st)||seenSubs.has(st))return null;seenSubs.add(st);}
+  }
+ }
+ return JSON.parse(JSON.stringify(rc));
+}
+function syncRevisionAcademicMetadata(){
+ const t=getTimer();
+ if(!t||t.mode!=='custom'||t.queueId||['RUNNING','PAUSED'].includes(t.status))return false;
+ const rc=validatedRevisionSnapshot();
+ if(!rc)return false;
+ const chapters=rc.chapters.map(c=>c.chapter);
+ const topics=rc.chapters.flatMap(c=>c.topics.map(tp=>tp.topic));
+ const subtopics=rc.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));
+ t.subject=rc.subject;t.lockSubject=rc.subject;t.chapter=chapters.join(', ');
+ t.chapterList=chapters.slice();t.topics=topics.slice();t.topicList=topics.slice();t.mainTopics=topics.slice();
+ t.subtopics=subtopics.slice();t.subtopicList=subtopics.slice();t.revisionContent=JSON.parse(JSON.stringify(rc));
+ const prior=t.sessionSnapshot&&typeof t.sessionSnapshot==='object'?t.sessionSnapshot:{};
+ t.sessionSnapshot=Object.assign({},prior,{
+  sessionId:String(t.sessionId||prior.sessionId||''),mode:'custom',subject:rc.subject,
+  chapter:t.chapter,chapterList:chapters.slice(),topics:topics.slice(),subtopics:subtopics.slice(),
+  revisionContent:JSON.parse(JSON.stringify(rc)),startedAt:Number(t.startedAt||prior.startedAt||0),
+  plannedMinutes:Math.max(1,Number(t.plannedMinutes)||Number(prior.plannedMinutes)||45),goal:String(t.goal||prior.goal||'')
+ });
+ persistSafe();return true;
+}
+function setRevisionDuration(value,showToast){
+ const t=getTimer();
+ if(t&&['RUNNING','PAUSED'].includes(t.status)){notify('Finish current session first');return false;}
+ const text=String(value==null?'':value).trim(),raw=text===''?NaN:Number(text);
+ if(!Number.isInteger(raw)||raw<1||raw>1440){notify('Enter a whole duration from 1 to 1,440 minutes');return false;}
+ const mins=raw,input=$('#customMins');
+ if(input){input.min='1';input.max='1440';input.step='1';input.value=String(mins);}
+ if(!t||t.mode!=='custom'){
+  if(typeof window.ensureIdleTimer==='function'){
+   const made=window.ensureIdleTimer('custom',mins,'focus');
+   if(made===false)return false;
+  }
+ }
+ const current=getTimer();
+ if(!current||current.mode!=='custom')return false;
+ current.plannedMinutes=mins;
+ if(current.sessionSnapshot&&typeof current.sessionSnapshot==='object')current.sessionSnapshot.plannedMinutes=mins;
+ syncRevisionAcademicMetadata();
+ persistSafe();
+ if(typeof window.paintTimeDisplay==='function')window.paintTimeDisplay();
+ updateSummary();
+ if(showToast)notify(mins+' min revision set');
+ return true;
+}
+function bindRevisionDurationControls(){
+ const apply=$('#applyCustomMins');
+ if(apply&&!apply.dataset.vkrDurationBound){
+  apply.dataset.vkrDurationBound='1';
+  apply.onclick=e=>{if(e)e.preventDefault();setRevisionDuration($('#customMins')&&$('#customMins').value,true);};
+ }
+ document.querySelectorAll('.quick').forEach(button=>{
+  if(button.dataset.goalQuick||button.dataset.min==null||button.dataset.vkrRevisionDurationBound)return;
+  const original=button.onclick;button.dataset.vkrRevisionDurationBound='1';
+  button.onclick=function(e){const t=getTimer();if(t&&t.mode==='custom'){if(e)e.preventDefault();setRevisionDuration(button.dataset.min,true);return;}if(typeof original==='function')return original.apply(this,arguments);};
+ });
+ const modeButton=document.querySelector('.mode button[data-mode="custom"]');
+ if(modeButton&&!modeButton.dataset.vkrRevisionModeBound){
+  const original=modeButton.onclick;modeButton.dataset.vkrRevisionModeBound='1';
+  modeButton.onclick=function(){const result=typeof original==='function'?original.apply(this,arguments):undefined;syncRevisionAcademicMetadata();return result;};
+  if(!modeButton.dataset.vkrRevisionModeCaptureBound){
+   modeButton.dataset.vkrRevisionModeCaptureBound='1';
+   modeButton.addEventListener('click',()=>setTimeout(()=>{const current=getTimer();if(current&&current.mode==='custom'&&current.status==='IDLE')syncRevisionAcademicMetadata();},0),true);
+  }
+ }
+ const reset=$('#resetBtn');
+ if(reset&&!reset.dataset.vkrRevisionResetBound){
+  const original=reset.onclick;reset.dataset.vkrRevisionResetBound='1';
+  reset.onclick=function(){const result=typeof original==='function'?original.apply(this,arguments):undefined;syncRevisionAcademicMetadata();return result;};
+ }
+}
+
 function makeNode(name,kind,checked,onChange,expanded,onExpand){const node=document.createElement('div');node.className='vkr-node '+(kind==='chapter'?'vkr-chapter':kind==='topic'?'vkr-topic':'vkr-subtopic');const head=document.createElement('div');head.className='vkr-node-head';const label=document.createElement('label'),cb=document.createElement('input'),text=document.createElement('span');cb.type='checkbox';cb.checked=!!checked;cb.setAttribute('aria-label','Select '+kind+' '+name);text.textContent=name;label.append(cb,text);head.append(label);let exp=null;if(onExpand){exp=document.createElement('button');exp.type='button';exp.className='btn vkr-expand';exp.textContent=expanded?'−':'+';exp.setAttribute('aria-label',(expanded?'Collapse ':'Expand ')+name);exp.setAttribute('aria-expanded',String(!!expanded));exp.addEventListener('click',onExpand);head.append(exp);}node.append(head);cb.addEventListener('change',()=>onChange(cb.checked));return {node,cb};}
 function buildTree(){
  const tree=$('#vkRevisionTree'),subHost=$('#vkRevisionSubjectWrap');if(!tree||!subHost)return;
  const active=getTimer(),locked=!!(active&&active.mode==='custom'&&['RUNNING','PAUSED'].includes(active.status));
- subHost.replaceChildren();const subWrap=document.createElement('div');subWrap.className='smartSelectWrap vkrSmartMulti';const subFace=document.createElement('button');subFace.type='button';subFace.id='vkRevisionSubjectFace';subFace.className='smartSelectFace';subFace.setAttribute('aria-haspopup','listbox');const subLabel=document.createElement('span');subLabel.className='smartSelectLabel';subLabel.textContent=sel.subject||'Choose subject';subFace.classList.toggle('isEmpty',!sel.subject);subFace.disabled=locked;const subMenu=document.createElement('div');subMenu.className='smartSelectMenu';subMenu.setAttribute('role','listbox');subjects().forEach(subject=>{const opt=document.createElement('button');opt.type='button';opt.className='smartSelectOption'+(subject===sel.subject?' selected':'');opt.setAttribute('role','option');opt.setAttribute('aria-selected',String(subject===sel.subject));opt.innerHTML='<span>'+esc(subject)+'</span>'+(subject===sel.subject?'<b>✓</b>':'');opt.addEventListener('click',()=>{sel=freshSelection();sel.subject=subject;hydratedSessionId=getTimer()&&getTimer().sessionId||null;const timer=getTimer();if(timer&&timer.status!=='RUNNING'){delete timer.revisionContent;delete timer.lockSubject;}buildTree();persistSafe();});subMenu.append(opt);});subFace.append(subLabel);subFace.addEventListener('click',e=>{e.preventDefault();if(subFace.disabled)return;const open=!subWrap.classList.contains('open');document.querySelectorAll('#vkRevisionSetup .smartSelectWrap.open').forEach(w=>w.classList.remove('open'));subWrap.classList.toggle('open',open);subFace.setAttribute('aria-expanded',String(open));});subWrap.append(subFace,subMenu);subHost.append(subWrap);if(!subWrap.dataset.vkrOutsideBound){subWrap.dataset.vkrOutsideBound='1';document.addEventListener('click',e=>{if(!subWrap.contains(e.target)){subWrap.classList.remove('open');subFace.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){subWrap.classList.remove('open');subFace.setAttribute('aria-expanded','false');}});}tree.replaceChildren();
+ subHost.replaceChildren();const subWrap=document.createElement('div');subWrap.className='smartSelectWrap vkrSmartMulti';const subFace=document.createElement('button');subFace.type='button';subFace.id='vkRevisionSubjectFace';subFace.className='smartSelectFace';subFace.setAttribute('aria-haspopup','listbox');const subLabel=document.createElement('span');subLabel.className='smartSelectLabel';subLabel.textContent=sel.subject||'Choose subject';subFace.classList.toggle('isEmpty',!sel.subject);subFace.disabled=locked;const subMenu=document.createElement('div');subMenu.className='smartSelectMenu';subMenu.setAttribute('role','listbox');subjects().forEach(subject=>{const opt=document.createElement('button');opt.type='button';opt.className='smartSelectOption'+(subject===sel.subject?' selected':'');opt.setAttribute('role','option');opt.setAttribute('aria-selected',String(subject===sel.subject));opt.innerHTML='<span>'+esc(subject)+'</span>'+(subject===sel.subject?'<b>✓</b>':'');opt.addEventListener('click',()=>{sel=freshSelection();sel.subject=subject;hydratedSessionId=getTimer()&&getTimer().sessionId||null;const timer=getTimer();if(timer&&timer.status!=='RUNNING'){delete timer.revisionContent;delete timer.lockSubject;}syncRevisionAcademicMetadata();buildTree();persistSafe();});subMenu.append(opt);});subFace.append(subLabel);subFace.addEventListener('click',e=>{e.preventDefault();if(subFace.disabled)return;const open=!subWrap.classList.contains('open');document.querySelectorAll('#vkRevisionSetup .smartSelectWrap.open').forEach(w=>w.classList.remove('open'));subWrap.classList.toggle('open',open);subFace.setAttribute('aria-expanded',String(open));});subWrap.append(subFace,subMenu);subHost.append(subWrap);if(!subWrap.dataset.vkrOutsideBound){subWrap.dataset.vkrOutsideBound='1';document.addEventListener('click',e=>{if(!subWrap.contains(e.target)){subWrap.classList.remove('open');subFace.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){subWrap.classList.remove('open');subFace.setAttribute('aria-expanded','false');}});}tree.replaceChildren();
 
  if(!sel.subject){tree.innerHTML='<div class="vkr-empty">Choose a subject to load its chapters.</div>';updateSummary();return;}
  const chapters=chaptersFor(sel.subject);if(!chapters.length){tree.innerHTML='<div class="vkr-empty">No chapters are available for this subject in the existing syllabus.</div>';updateSummary();return;}
@@ -18977,14 +19140,26 @@ function buildTree(){
   if(!dropdown.dataset.vkrOutsideBound){dropdown.dataset.vkrOutsideBound='1';document.addEventListener('click',e=>{if(!dropdown.contains(e.target)){dropdown.classList.remove('open');sync();}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){dropdown.classList.remove('open');sync();}});}
   dropdown.append(face,menu);wrap.append(lab,dropdown);if(multiple){const hint=document.createElement('div');hint.className='mini';hint.textContent='Choose multiple items; tap a selected item again to remove it.';wrap.append(hint);}tree.append(wrap);sync();return {wrap,refresh:sync};
  }
- const toolbar=document.createElement('div');toolbar.className='vkr-toolbar';const count=document.createElement('span');count.className='vkr-count';count.textContent=sel.chapters.size+' of '+chapters.length+' chapters selected';const all=document.createElement('button');all.type='button';all.className='btn';all.textContent='CLEAR SELECTION';all.disabled=locked;all.addEventListener('click',()=>{sel.chapters.clear();sel.topics.clear();sel.subs.clear();buildTree();persistSafe();});toolbar.append(count,all);tree.append(toolbar);
- makeField('CHAPTERS','vkRevisionChapters',chapters,sel.chapters,true,values=>{const next=new Set(values);for(const old of Array.from(sel.chapters))if(!next.has(old)){sel.topics.delete(old);for(const k of Array.from(sel.subs.keys()))if(JSON.parse(k)[0]===old)sel.subs.delete(k);}next.forEach(ch=>{if(!sel.topics.has(ch))sel.topics.set(ch,new Set());});sel.chapters=next;buildTree();persistSafe();},'Choose chapters');
+ const toolbar=document.createElement('div');toolbar.className='vkr-toolbar';const count=document.createElement('span');count.className='vkr-count';count.textContent=sel.chapters.size+' of '+chapters.length+' chapters selected';const all=document.createElement('button');all.type='button';all.className='btn';all.textContent='CLEAR SELECTION';all.disabled=locked;all.addEventListener('click',()=>{sel.chapters.clear();sel.topics.clear();sel.subs.clear();syncRevisionAcademicMetadata();buildTree();persistSafe();});toolbar.append(count,all);tree.append(toolbar);
+ makeField('CHAPTERS','vkRevisionChapters',chapters,sel.chapters,true,values=>{const next=new Set(values);for(const old of Array.from(sel.chapters))if(!next.has(old)){sel.topics.delete(old);for(const k of Array.from(sel.subs.keys()))if(JSON.parse(k)[0]===old)sel.subs.delete(k);}next.forEach(ch=>{if(!sel.topics.has(ch))sel.topics.set(ch,new Set());});sel.chapters=next;syncRevisionAcademicMetadata();buildTree();persistSafe();},'Choose chapters');
  if(!sel.chapters.size){const hint=document.createElement('div');hint.className='vkr-empty';hint.textContent='Choose one or more chapters to load their topics.';tree.append(hint);updateSummary();return;}
- Array.from(sel.chapters).forEach(ch=>{const panel=document.createElement('div');panel.className='vkr-dropdown-panel';const heading=document.createElement('h3');heading.textContent=ch;panel.append(heading);const topics=topicsFor(sel.subject,ch),selectedTopics=sel.topics.get(ch)||new Set();if(!topics.length){const empty=document.createElement('div');empty.className='vkr-empty';empty.textContent='No topics available for this chapter in the existing syllabus.';panel.append(empty);}else{const topicSelect=makeField('TOPICS — '+ch,'vkRevisionTopics'+Array.from(sel.chapters).indexOf(ch),topics,selectedTopics,true,values=>{const next=new Set(values);for(const old of Array.from(selectedTopics))if(!next.has(old))sel.subs.delete(key(ch,old));sel.topics.set(ch,next);buildTree();persistSafe();},'Choose topics');panel.append(topicSelect.wrap);}
- selectedTopics.forEach(topic=>{const k=key(ch,topic),subtopics=subsFor(sel.subject,ch,topic),selectedSubs=sel.subs.get(k)||new Set();const subWrap=document.createElement('div');subWrap.className='vkr-subtopic-dropdown';if(!subtopics.length){const empty=document.createElement('div');empty.className='vkr-empty';empty.textContent='No subtopics available for '+topic+' in the existing syllabus.';subWrap.append(empty);}else{const subField=makeField('SUBTOPICS — '+topic,'vkRevisionSubs'+Array.from(selectedTopics).indexOf(topic),subtopics,selectedSubs,true,values=>{sel.subs.set(k,new Set(values));updateSummary();persistSafe();},'Choose subtopics');subWrap.append(subField.wrap);}panel.append(subWrap);});tree.append(panel);});updateSummary();}
+ Array.from(sel.chapters).forEach(ch=>{const panel=document.createElement('div');panel.className='vkr-dropdown-panel';const heading=document.createElement('h3');heading.textContent=ch;panel.append(heading);const topics=topicsFor(sel.subject,ch),selectedTopics=sel.topics.get(ch)||new Set();if(!topics.length){const empty=document.createElement('div');empty.className='vkr-empty';empty.textContent='No topics available for this chapter in the existing syllabus.';panel.append(empty);}else{const topicSelect=makeField('TOPICS — '+ch,'vkRevisionTopics'+Array.from(sel.chapters).indexOf(ch),topics,selectedTopics,true,values=>{const next=new Set(values);for(const old of Array.from(selectedTopics))if(!next.has(old))sel.subs.delete(key(ch,old));sel.topics.set(ch,next);syncRevisionAcademicMetadata();buildTree();persistSafe();},'Choose topics');panel.append(topicSelect.wrap);}
+ selectedTopics.forEach(topic=>{const k=key(ch,topic),subtopics=subsFor(sel.subject,ch,topic),selectedSubs=sel.subs.get(k)||new Set();const subWrap=document.createElement('div');subWrap.className='vkr-subtopic-dropdown';if(!subtopics.length){const empty=document.createElement('div');empty.className='vkr-empty';empty.textContent='No subtopics available for '+topic+' in the existing syllabus.';subWrap.append(empty);}else{const subField=makeField('SUBTOPICS — '+topic,'vkRevisionSubs'+Array.from(selectedTopics).indexOf(topic),subtopics,selectedSubs,true,values=>{sel.subs.set(k,new Set(values));syncRevisionAcademicMetadata();updateSummary();persistSafe();},'Choose subtopics');subWrap.append(subField.wrap);}panel.append(subWrap);});tree.append(panel);});updateSummary();}
 function ensureSetup(){if($('#vkRevisionSetup'))return;const card=$('.card.timer');if(!card)return;const host=document.createElement('section');host.id='vkRevisionSetup';host.hidden=true;host.innerHTML='<h2>REVISION</h2><div class="field"><label for="vkRevisionSubjectFace">SUBJECT</label><div id="vkRevisionSubjectWrap"></div></div><div id="vkRevisionTree"></div><div id="vkRevisionSummary" class="vkr-summary"></div>';const mode=card.querySelector('.mode');card.insertAdjacentElement('afterend',host);buildTree();}
-function syncRevisionVisibility(){ensureSetup();updateStopwatchPlan();const host=$('#vkRevisionSetup'),t=getTimer(),mode=t&&t.mode||'flow';if(host)host.hidden=mode!=='custom';const commonSetup=$('#sessionSetupCard');if(commonSetup)commonSetup.hidden=mode==='custom';const mins=$('#customMinsRow');if(mins&&mode==='custom'){const lab=mins.querySelector('label');if(lab)lab.textContent='Planned revision duration (minutes)';}if(host&&mode==='custom'){const rc=t&&t.revisionContent;if(rc&&rc.subject&&(hydratedSessionId!==(t.sessionId||null)||!sel.subject))restoreRevision();buildTree();}renderRevisionActiveSummary();}
-function attachContentToTimer(){const t=getTimer();if(!t)return false;let rc=asRevisionContent();if(!rc.subject&&t.revisionContent&&t.revisionContent.subject)rc=JSON.parse(JSON.stringify(t.revisionContent));if(!rc.subject||!rc.chapters.length){notify('REVISION: select a subject and at least one chapter before starting.');return false;}t.mode='custom';t.revisionContent=JSON.parse(JSON.stringify(rc));t.subject=rc.subject;t.lockSubject=rc.subject;t.chapter=rc.chapters.map(c=>c.chapter).join(', ');const allTopics=[],allSubs=[];rc.chapters.forEach(c=>c.topics.forEach(tp=>{allTopics.push(tp.topic);tp.subtopics.forEach(st=>allSubs.push(st));}));t.topics=allTopics.slice();t.topicList=allTopics.slice();t.mainTopics=allTopics.slice();t.subtopics=allSubs.slice();t.subtopicList=allSubs.slice();t.revisionSelectionUpdatedAt=Date.now();const snap=t.sessionSnapshot&&typeof t.sessionSnapshot==='object'?t.sessionSnapshot:{};t.sessionSnapshot=Object.assign({},snap,{sessionId:String(t.sessionId||snap.sessionId||''),mode:'custom',subject:rc.subject,chapter:t.chapter,topics:allTopics.slice(),subtopics:allSubs.slice(),revisionContent:JSON.parse(JSON.stringify(rc)),startedAt:Number(t.startedAt||Date.now()),plannedMinutes:Math.max(0,Number(t.plannedMinutes)||Number($('#customMins')&&$('#customMins').value)||45),goal:String(t.goal||'')});persistSafe();return true;}
+function syncRevisionVisibility(){ensureSetup();updateStopwatchPlan();const host=$('#vkRevisionSetup'),t=getTimer(),mode=t&&t.mode||'flow',isRevision=mode==='custom'&&!(t&&t.queueId),active=!!(t&&['RUNNING','PAUSED'].includes(t.status));if(host)host.hidden=!isRevision;const commonSetup=$('#sessionSetupCard'),mins=$('#customMinsRow');if(commonSetup){if(isRevision){commonSetup.hidden=active;commonSetup.classList.add('vkrRevisionDurationOnly');}else{commonSetup.classList.remove('vkrRevisionDurationOnly');commonSetup.hidden=false;}}if(mins){if(isRevision&&!active)mins.style.display='block';const lab=mins.querySelector('label');if(lab)lab.textContent=isRevision?'Planned revision duration (minutes)':'Custom minutes';}if(host&&isRevision){const rc=t&&t.revisionContent;if(rc&&rc.subject&&(hydratedSessionId!==(t.sessionId||null)||!sel.subject))restoreRevision();buildTree();}renderRevisionActiveSummary();}
+function attachContentToTimer(){
+ const t=getTimer();if(!t)return false;
+ const rc=validatedRevisionSnapshot();
+ if(!rc||!rc.subject||!rc.chapters.length){notify('REVISION: select a valid subject and at least one chapter before starting.');return false;}
+ const mins=Number(t.plannedMinutes);
+ if(!Number.isInteger(mins)||mins<1||mins>1440){notify('REVISION: duration must be a whole number from 1 to 1,440 minutes.');return false;}
+ const chapters=rc.chapters.map(c=>c.chapter),allTopics=rc.chapters.flatMap(c=>c.topics.map(tp=>tp.topic)),allSubs=rc.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));
+ t.mode='custom';t.revisionContent=JSON.parse(JSON.stringify(rc));t.subject=rc.subject;t.lockSubject=rc.subject;t.chapter=chapters.join(', ');t.chapterList=chapters.slice();
+ t.topics=allTopics.slice();t.topicList=allTopics.slice();t.mainTopics=allTopics.slice();t.subtopics=allSubs.slice();t.subtopicList=allSubs.slice();t.revisionSelectionUpdatedAt=Date.now();
+ const snap=t.sessionSnapshot&&typeof t.sessionSnapshot==='object'?t.sessionSnapshot:{};
+ t.sessionSnapshot=Object.assign({},snap,{sessionId:String(t.sessionId||snap.sessionId||''),mode:'custom',subject:rc.subject,chapter:t.chapter,chapterList:chapters.slice(),topics:allTopics.slice(),subtopics:allSubs.slice(),revisionContent:JSON.parse(JSON.stringify(rc)),startedAt:Number(t.startedAt||Date.now()),plannedMinutes:mins,goal:String(t.goal||'')});
+ persistSafe();return true;
+}
 function renderRevisionActiveSummary(){
 /* Revision Timer already has the authoritative golden #vkActiveSessionMeta renderer.
    The old #vkActiveRevisionSummary rendered the same revisionContent a second time
@@ -18994,8 +19169,60 @@ const t=getTimer(),box=$('#vkActiveRevisionSummary');
 if(t&&t.mode==='custom'){if(box)box.remove();return;}
 if(!box)return;box.hidden=true;
 }
-function bindRevisionToHistory(){const base=window.completeSession;if(typeof base!=='function'||base.__vkRevisionWrapped)return;const wrapped=function(reason){const t=getTimer();if(t&&t.mode==='custom'&&t.revisionContent){const sid=t.sessionId;const result=base.apply(this,arguments);const records=window.data&&window.data.sessions;if(Array.isArray(records)){const rec=records.find(x=>x.id===sid);if(rec){rec.revisionContent=JSON.parse(JSON.stringify(t.revisionContent));rec.subject=t.revisionContent.subject;rec.chapter=t.revisionContent.chapters.map(c=>c.chapter).join(', ');rec.topicList=t.revisionContent.chapters.flatMap(c=>c.topics.map(tp=>tp.topic));rec.topics=rec.topicList.join(', ');rec.mainTopics=rec.topicList.slice();rec.subtopics=t.revisionContent.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));rec.subtopicList=rec.subtopics.slice();rec.mode='custom';persistSafe();}}return result;}return base.apply(this,arguments);};wrapped.__vkRevisionWrapped=true;window.completeSession=wrapped;try{completeSession=wrapped;}catch(e){}}
-function bindStart(){const base=window.startCountdown;if(typeof base!=='function'||base.__vkRevisionWrapped)return;const wrapped=function(){let t=getTimer(),isRevision=!!(t&&t.mode==='custom'&&t.status!=='RUNNING');if(isRevision){if(t.revisionContent&&t.revisionContent.subject&&hydratedSessionId!==(t.sessionId||null)&&!sel.subject)restoreRevision();if(!attachContentToTimer())return;}const result=base.apply(this,arguments);t=getTimer();if(isRevision&&t&&t.mode==='custom'&&['RUNNING','PAUSED'].includes(t.status)){const rc=t.revisionContent;if(rc&&rc.subject){t.subject=rc.subject;t.lockSubject=rc.subject;t.chapter=rc.chapters.map(c=>c.chapter).join(', ');const tops=rc.chapters.flatMap(c=>c.topics.map(tp=>tp.topic)),subs=rc.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));t.topics=tops.slice();t.topicList=tops.slice();t.mainTopics=tops.slice();t.subtopics=subs.slice();t.subtopicList=subs.slice();t.sessionSnapshot=Object.assign({},t.sessionSnapshot||{},{sessionId:String(t.sessionId||''),mode:'custom',subject:rc.subject,chapter:t.chapter,topics:tops.slice(),subtopics:subs.slice(),revisionContent:JSON.parse(JSON.stringify(rc)),startedAt:Number(t.startedAt||Date.now()),plannedMinutes:Math.max(0,Number(t.plannedMinutes)||45),goal:String(t.goal||'')});if(window.data&&window.data.activeStudySession){window.data.activeStudySession.subject=rc.subject;window.data.activeStudySession.chapter=t.chapter;window.data.activeStudySession.topics=tops.slice();window.data.activeStudySession.subtopics=subs.slice();window.data.activeStudySession.revisionContent=JSON.parse(JSON.stringify(rc));}persistSafe();renderRevisionActiveSummary();}}return result;};wrapped.__vkRevisionWrapped=true;window.startCountdown=wrapped;try{startCountdown=wrapped;}catch(e){}}
+function bindRevisionToHistory(){const base=window.completeSession;if(typeof base!=='function'||base.__vkRevisionWrapped)return;const wrapped=function(reason){const t=getTimer();if(t&&t.mode==='custom'&&!t.queueId&&t.revisionContent){const sid=t.sessionId;const result=base.apply(this,arguments);const records=window.data&&window.data.sessions;if(Array.isArray(records)){const rec=records.find(x=>x.id===sid);if(rec){rec.revisionContent=JSON.parse(JSON.stringify(t.revisionContent));rec.subject=t.revisionContent.subject;rec.chapterList=t.revisionContent.chapters.map(c=>c.chapter);rec.chapter=t.revisionContent.chapters.map(c=>c.chapter).join(', ');rec.topicList=t.revisionContent.chapters.flatMap(c=>c.topics.map(tp=>tp.topic));rec.topics=rec.topicList.join(', ');rec.mainTopics=rec.topicList.slice();rec.subtopics=t.revisionContent.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));rec.subtopicList=rec.subtopics.slice();rec.mode='custom';persistSafe();}}return result;}return base.apply(this,arguments);};wrapped.__vkRevisionWrapped=true;window.completeSession=wrapped;try{completeSession=wrapped;}catch(e){}}
+/* Preserve Revision academic metadata whenever the custom duration recreates an idle timer.
+   Root cause: ensureIdleTimer replaces data.timer wholesale; the legacy duration Apply button
+   and custom-mode selector both call it, discarding revisionContent and subject/chapter metadata. */
+function bindEnsureIdleRevision(){
+ const base=window.ensureIdleTimer;
+ if(typeof base!=='function'||base.__vkRevisionMetadataPreserver)return;
+ const cloneRevision=rc=>{try{return JSON.parse(JSON.stringify(rc));}catch(e){return null;}};
+ const wrapped=function(mode,minutes,phase){
+  const old=getTimer();
+  let rc=null;
+  if(mode==='custom'&&!(old&&old.queueId)){
+   if(sel&&sel.subject)rc=validatedRevisionSnapshot();
+   else rc=old&&old.revisionContent&&old.revisionContent.subject?cloneRevision(old.revisionContent):null;
+  }
+  const result=base.apply(this,arguments);
+  const t=getTimer();
+  if(mode==='custom'&&t&&!t.queueId&&rc&&rc.subject){
+   const safe=cloneRevision(rc);
+   if(safe){
+    const chapters=Array.isArray(safe.chapters)?safe.chapters.filter(c=>c&&typeof c.chapter==='string'):[];
+    const topics=chapters.flatMap(c=>(Array.isArray(c.topics)?c.topics:[]).filter(x=>x&&typeof x.topic==='string').map(x=>x.topic));
+    const subtopics=chapters.flatMap(c=>(Array.isArray(c.topics)?c.topics:[]).flatMap(x=>x&&Array.isArray(x.subtopics)?x.subtopics.filter(v=>typeof v==='string'):[]));
+    const chapterNames=chapters.map(c=>c.chapter);
+    t.mode='custom';
+    t.revisionContent=safe;
+    t.subject=String(safe.subject);
+    t.lockSubject=String(safe.subject);
+    t.chapter=chapterNames.join(', ');
+    t.topics=topics.slice();
+    t.topicList=topics.slice();
+    t.mainTopics=topics.slice();
+    t.subtopics=subtopics.slice();
+    t.subtopicList=subtopics.slice();
+    t.revisionSelectionUpdatedAt=Number(old&&old.revisionSelectionUpdatedAt)||Date.now();
+    t.sessionSnapshot=Object.assign({},t.sessionSnapshot||{}, {
+     sessionId:String(t.sessionId||''), mode:'custom', subject:String(safe.subject),
+     chapter:t.chapter, chapterList:chapterNames.slice(), topics:topics.slice(), subtopics:subtopics.slice(),
+     revisionContent:cloneRevision(safe), startedAt:Number(t.startedAt||0),
+     plannedMinutes:Math.max(1,Number(t.plannedMinutes)||Number(minutes)||45), goal:String(t.goal||'')
+    });
+    const active=window.data&&window.data.activeStudySession;
+    if(active){active.subject=t.subject;active.chapter=t.chapter;active.chapterList=chapterNames.slice();active.topics=topics.slice();active.subtopics=subtopics.slice();active.revisionContent=cloneRevision(safe);}
+    persistSafe();
+   }
+  }
+  return result;
+ };
+ wrapped.__vkRevisionMetadataPreserver=true;
+ window.ensureIdleTimer=wrapped;
+ try{ensureIdleTimer=wrapped;}catch(e){}
+}
+
+function bindStart(){const base=window.startCountdown;if(typeof base!=='function'||base.__vkRevisionWrapped)return;const wrapped=function(){let t=getTimer(),isRevision=!!(t&&t.mode==='custom'&&!t.queueId&&t.status!=='RUNNING');if(isRevision){if(t.revisionContent&&t.revisionContent.subject&&hydratedSessionId!==(t.sessionId||null)&&!sel.subject)restoreRevision();if(!attachContentToTimer())return;}const result=base.apply(this,arguments);t=getTimer();if(isRevision&&t&&t.mode==='custom'&&['RUNNING','PAUSED'].includes(t.status)){const rc=t.revisionContent;if(rc&&rc.subject){t.subject=rc.subject;t.lockSubject=rc.subject;t.chapter=rc.chapters.map(c=>c.chapter).join(', ');const tops=rc.chapters.flatMap(c=>c.topics.map(tp=>tp.topic)),subs=rc.chapters.flatMap(c=>c.topics.flatMap(tp=>tp.subtopics));t.topics=tops.slice();t.topicList=tops.slice();t.mainTopics=tops.slice();t.subtopics=subs.slice();t.subtopicList=subs.slice();t.sessionSnapshot=Object.assign({},t.sessionSnapshot||{},{sessionId:String(t.sessionId||''),mode:'custom',subject:rc.subject,chapter:t.chapter,topics:tops.slice(),subtopics:subs.slice(),revisionContent:JSON.parse(JSON.stringify(rc)),startedAt:Number(t.startedAt||Date.now()),plannedMinutes:Math.max(0,Number(t.plannedMinutes)||45),goal:String(t.goal||'')});if(window.data&&window.data.activeStudySession){window.data.activeStudySession.subject=rc.subject;window.data.activeStudySession.chapter=t.chapter;window.data.activeStudySession.topics=tops.slice();window.data.activeStudySession.subtopics=subs.slice();window.data.activeStudySession.revisionContent=JSON.parse(JSON.stringify(rc));}persistSafe();renderRevisionActiveSummary();}}return result;};wrapped.__vkRevisionWrapped=true;window.startCountdown=wrapped;try{startCountdown=wrapped;}catch(e){}}
 /* Existing setModeUI owns mode mechanics; wrap it rather than creating another timer loop. */
 function bindMode(){const base=window.setModeUI;if(typeof base!=='function'||base.__vkRevisionModeWrapped)return;const wrapped=function(mode){const r=base.apply(this,arguments);setTimeout(()=>{syncRevisionVisibility();updateStopwatchPlan();},0);return r;};wrapped.__vkRevisionModeWrapped=true;window.setModeUI=wrapped;try{setModeUI=wrapped;}catch(e){}}
 
@@ -19009,13 +19236,713 @@ function updateStopwatchPlan(){const t=getTimer(),wrap=$('#vkSwPlanWrap'),input=
 function syncTimerControls(){const t=getTimer(),cd=$('#cdBtns'),sw=$('#swBtns'),reset=$('#resetBtn'),start=$('#swStartBtn');if(!t)return;const isSw=t.mode==='stopwatch';if(reset&&cd&&sw){if(isSw&&reset.parentElement!==sw)sw.appendChild(reset);else if(!isSw&&reset.parentElement!==cd)cd.appendChild(reset);}if(start&&isSw){start.textContent=t.status==='IDLE'?'▶ START':t.status==='RUNNING'?'● RUNNING':'▶ RESUME';start.disabled=t.status==='RUNNING';}if(start&&!isSw)start.disabled=false;}
 function bindStopwatchControlRefresh(){[['swStart',window.swStart],['swPause',window.swPause]].forEach(function(pair){const name=pair[0],base=pair[1];if(typeof base!=='function'||base.__vkControlRefreshWrapped)return;const wrapped=function(){const r=base.apply(this,arguments);setTimeout(syncTimerControls,0);return r;};wrapped.__vkControlRefreshWrapped=true;window[name]=wrapped;try{if(name==='swStart')swStart=wrapped;else swPause=wrapped;}catch(e){}});}
 function wrapPlanDisplay(){const base=window.paintTimeDisplay;if(typeof base!=='function'||base.__vkPlanDisplayWrapped)return;const wrapped=function(){const r=base.apply(this,arguments);updateStopwatchPlan();return r;};wrapped.__vkPlanDisplayWrapped=true;window.paintTimeDisplay=wrapped;try{paintTimeDisplay=wrapped;}catch(e){}}
-setupStopwatchPlan();wrapPlanDisplay();bindStart();bindMode();bindRevisionToHistory();bindStopwatchControlRefresh();ensureSetup();window.vkDailyPdf=finalDailyPdf;setupDailyPdfButton();const dailyPdfObserver=new MutationObserver(setupDailyPdfButton);dailyPdfObserver.observe(document.body,{childList:true,subtree:true});setTimeout(()=>{setupDailyPdfButton();dailyPdfObserver.disconnect();},1600);syncTimerControls();if($('#customMins'))$('#customMins').addEventListener('input',updateSummary);
+setupStopwatchPlan();wrapPlanDisplay();bindEnsureIdleRevision();bindStart();bindMode();bindRevisionToHistory();bindStopwatchControlRefresh();ensureSetup();bindRevisionDurationControls();window.vkDailyPdf=finalDailyPdf;setupDailyPdfButton();const dailyPdfObserver=new MutationObserver(setupDailyPdfButton);dailyPdfObserver.observe(document.body,{childList:true,subtree:true});setTimeout(()=>{setupDailyPdfButton();dailyPdfObserver.disconnect();},1600);syncTimerControls();if($('#customMins'))$('#customMins').addEventListener('input',updateSummary);
 /* Rebind safely after navigation/state restoration without adding per-click timer loops. */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.mode button'))setTimeout(()=>{if(getTimer()&&getTimer().mode==='custom'&&getTimer().revisionContent)restoreRevision();syncRevisionVisibility();},0);},true);
-const origEnsure=window.ensureIdleTimer;if(typeof origEnsure==='function'&&!origEnsure.__vkRevisionModeWrapped){const wrap=function(){const r=origEnsure.apply(this,arguments);setTimeout(syncRevisionVisibility,0);return r;};wrap.__vkRevisionModeWrapped=true;window.ensureIdleTimer=wrap;try{ensureIdleTimer=wrap;}catch(e){}}
+const origEnsure=window.ensureIdleTimer;if(typeof origEnsure==='function'&&!origEnsure.__vkRevisionModeWrapped){const wrap=function(){const r=origEnsure.apply(this,arguments);setTimeout(()=>{syncRevisionAcademicMetadata();syncRevisionVisibility();},0);return r;};wrap.__vkRevisionModeWrapped=true;window.ensureIdleTimer=wrap;try{ensureIdleTimer=wrap;}catch(e){}}
 syncRevisionVisibility();
 })();
 </script>
 <!-- VELKORE REVISION LAYOUT + PDF LINE AXIS REPAIR -->
+
+<script id="VK_ENGINE_REPAIR_V1">
+/* ===== VELKORE XP / STREAK / TIMER ENGINE REPAIR V1 =====
+   Additive, backward-compatible repair. Keeps velkore_v2 and existing UI/data schema. */
+(function(){
+  'use strict';
+  if (window.__VK_ENGINE_REPAIR_V1__) return;
+  window.__VK_ENGINE_REPAIR_V1__ = true;
+
+  var KEY = 'velkore_v2';
+  function getData(){ return window.data && typeof window.data === 'object' ? window.data : null; }
+  function localKey(value){
+    var d;
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    if (value instanceof Date) d = new Date(value.getTime());
+    else if (value != null && value !== '') d = new Date(value);
+    else d = new Date();
+    if (!d || isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function dateAtNoon(key){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key||''));
+    return m ? new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), 12, 0, 0, 0) : null;
+  }
+  function shiftDay(key, amount){
+    var d = dateAtNoon(key); if(!d) return '';
+    d.setDate(d.getDate()+amount);
+    return localKey(d);
+  }
+  function collectStudyDays(d){
+    var set = Object.create(null);
+    (Array.isArray(d.activeDays) ? d.activeDays : []).forEach(function(v){
+      var k = localKey(String(v||'').slice(0,10)); if(k) set[k] = true;
+    });
+    (Array.isArray(d.sessions) ? d.sessions : []).forEach(function(s){
+      if(!s || s.deleted || s.cancelled || Number(s.minutes||s.min||0) <= 0) return;
+      var k = localKey(s.day || s.startTime || s.startedAt || s.createdAt);
+      if(k) set[k] = true;
+    });
+    return set;
+  }
+  function currentFromSet(set){
+    var today = localKey(new Date());
+    var start = set[today] ? today : shiftDay(today,-1);
+    if(!set[start]) return 0;
+    var count = 0, cursor = start;
+    while(cursor && set[cursor] && count < 5000){ count++; cursor = shiftDay(cursor,-1); }
+    return count;
+  }
+  function longestFromSet(set){
+    var keys = Object.keys(set).sort();
+    if(!keys.length) return 0;
+    var best = 1, run = 1, prev = keys[0];
+    for(var i=1;i<keys.length;i++){
+      if(keys[i] === shiftDay(prev,1)) run++;
+      else run = 1;
+      if(run > best) best = run;
+      prev = keys[i];
+    }
+    return best;
+  }
+  function repairedGetStreak(){
+    var d = getData(); if(!d) return 0;
+    return currentFromSet(collectStudyDays(d));
+  }
+  function repairedMarkStudyDay(dayValue){
+    var d = getData(); if(!d) return 0;
+    if(!Array.isArray(d.activeDays)) d.activeDays = [];
+    var key = localKey(dayValue == null ? new Date() : dayValue);
+    if(!key) return repairedGetStreak();
+    var wasPresent = d.activeDays.indexOf(key) !== -1;
+    if(!wasPresent) d.activeDays.push(key);
+    var set = collectStudyDays(d);
+    var streak = currentFromSet(set);
+    var longest = Math.max(Number(d.longestStreak)||0, longestFromSet(set), streak);
+    var changed = !wasPresent || longest !== Number(d.longestStreak||0);
+    d.longestStreak = longest;
+    if(changed){
+      try{ if(typeof window.persist === 'function') window.persist(true); else localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+      try{ if(typeof window.renderXP === 'function') window.renderXP(); }catch(e){}
+      try{ if(typeof window.renderDash === 'function') window.renderDash(); }catch(e){}
+    }
+    if(!wasPresent && [3,7,14,30,50,100].indexOf(streak) !== -1){
+      try{ setTimeout(function(){ if(typeof window.toast === 'function') window.toast('🔥 '+streak+' DAY STREAK — keep going!'); },400); }catch(e){}
+    }
+    return streak;
+  }
+  try{ window.getStreak = repairedGetStreak; }catch(e){}
+  try{ getStreak = repairedGetStreak; }catch(e){}
+  try{ window.markStudyDay = repairedMarkStudyDay; }catch(e){}
+  try{ markStudyDay = repairedMarkStudyDay; }catch(e){}
+
+  /* Recompute longest from preserved history without ever lowering the stored record. */
+  try{
+    var bootData = getData();
+    if(bootData){
+      if(!Array.isArray(bootData.activeDays)) bootData.activeDays = [];
+      if(!Array.isArray(bootData.sessions)) bootData.sessions = [];
+      var bootSet = collectStudyDays(bootData);
+      bootData.longestStreak = Math.max(Number(bootData.longestStreak)||0, longestFromSet(bootSet));
+      if(typeof window.persist === 'function') window.persist(true);
+    }
+  }catch(e){}
+
+  /* Reconcile with the same unified duration curve used by live completion. */
+  function xpForSession(session){
+    if(!session) return 0;
+    var minutes = Math.max(0, Number(session.minutes||session.min||0));
+    var seconds = Number(session.seconds);
+    if(Number.isFinite(seconds) && seconds >= 0 && seconds > 0) minutes = seconds/60;
+    else {
+      var ms = Number(session.activeDurationMs);
+      if(Number.isFinite(ms) && ms > 0) minutes = ms/60000;
+    }
+    return typeof window.vkXPForMinutes === 'function' ? window.vkXPForMinutes(minutes) : 0;
+  }
+  function hasSessionXp(d, id){
+    return Array.isArray(d.xpEvents) && d.xpEvents.some(function(e){ return e && String(e.refId||'') === String(id) && e.type === 'focus'; });
+  }
+  var grantBase = window.grantXP;
+  if(typeof grantBase === 'function' && !grantBase.__vkEngineIdempotent){
+    var safeGrant = function(amount, reason, type, refId, celebrate){
+      var d = getData(); if(!d) return false;
+      if(!Array.isArray(d.xpEvents)) d.xpEvents = [];
+      if(refId && d.xpEvents.some(function(e){return e && String(e.refId||'')===String(refId) && e.type===(type||'other');})) return false;
+      return grantBase.apply(this, arguments);
+    };
+    safeGrant.__vkEngineIdempotent = true;
+    window.grantXP = safeGrant;
+    try{ grantXP = safeGrant; }catch(e){}
+  }
+  function reconcileSessionXp(session){
+    var d = getData(); if(!d || !session || !session.id) return false;
+    if(!Array.isArray(d.xpEvents)) d.xpEvents = [];
+    if(hasSessionXp(d, session.id)) return false;
+    var amount = xpForSession(session);
+    if(amount <= 0 || typeof window.grantXP !== 'function') return false;
+    return window.grantXP(amount, session.mode === 'stopwatch' ? 'Stopwatch session' : 'Focus session', 'focus', session.id, true) !== false;
+  }
+  var completeBase = window.completeSession;
+  if(typeof completeBase === 'function' && !completeBase.__vkEngineRepair){
+    var completeLock = Object.create(null);
+    var repairedComplete = function(reason){
+      var d = getData(), t = d && d.timer;
+      var sid = t && t.sessionId != null ? String(t.sessionId) : '';
+      if(sid && completeLock[sid]) return false;
+      if(sid) completeLock[sid] = true;
+      var result;
+      try{ result = completeBase.apply(this, arguments); }
+      catch(err){ console.error('[VELKORE Engine Repair] Session completion failed safely.',err); result = false; }
+      try{
+        var list = d && Array.isArray(d.sessions) ? d.sessions : [];
+        var rec = sid ? list.find(function(s){return s && String(s.id)===sid;}) : null;
+        if(!rec && result !== false && list.length) rec = list[list.length-1];
+        if(rec && Number(rec.minutes||rec.min||0) > 0){
+          if(!rec.seconds && rec.activeDurationMs) rec.seconds = Math.floor(Number(rec.activeDurationMs)/1000);
+          reconcileSessionXp(rec);
+          repairedMarkStudyDay(rec.day || rec.startTime || rec.startedAt || new Date());
+          try{ if(typeof window.persist === 'function') window.persist(true); }catch(e){}
+        }
+      }catch(err){ console.warn('[VELKORE Engine Repair] Post-save reconciliation skipped.',err); }
+      if(sid) delete completeLock[sid];
+      return result;
+    };
+    repairedComplete.__vkEngineRepair = true;
+    window.completeSession = repairedComplete;
+    try{ completeSession = repairedComplete; }catch(e){}
+  }
+
+  /* Single timestamp-driven ticker. Display cadence is independent from elapsed-time math. */
+  var tickerHandle = null, tickerGeneration = 0, lastCheckpoint = 0;
+  var oldStopTicker = window.stopTicker;
+  try{ if(typeof oldStopTicker === 'function') oldStopTicker(); }catch(e){}
+  function stopTickerRepair(){
+    tickerGeneration++;
+    if(tickerHandle !== null){ clearTimeout(tickerHandle); tickerHandle = null; }
+  }
+  function scheduleTick(generation){
+    if(tickerHandle !== null) clearTimeout(tickerHandle);
+    var delay = document.hidden ? 1000 : 250;
+    tickerHandle = setTimeout(function(){
+      tickerHandle = null;
+      if(generation !== tickerGeneration) return;
+      var d = getData(), t = d && d.timer;
+      if(!t || t.status !== 'RUNNING') { stopTickerRepair(); return; }
+      try{ if(typeof window.paintTimeDisplay === 'function') window.paintTimeDisplay(); }catch(e){ console.warn('[VELKORE Engine Repair] Timer display update skipped.',e); }
+      var now = Date.now();
+      if(now - lastCheckpoint >= 30000){
+        lastCheckpoint = now;
+        try{ if(typeof window.persist === 'function') window.persist(true); else localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){}
+      }
+      var latest = getData(), latestTimer = latest && latest.timer;
+      if(latestTimer && latestTimer.status === 'RUNNING' && generation === tickerGeneration) scheduleTick(generation);
+      else stopTickerRepair();
+    }, delay);
+  }
+  function startTickerRepair(){
+    var d = getData(), t = d && d.timer;
+    if(!t || t.status !== 'RUNNING'){ stopTickerRepair(); return; }
+    stopTickerRepair();
+    var generation = tickerGeneration;
+    lastCheckpoint = Date.now();
+    scheduleTick(generation);
+  }
+  window.startTicker = startTickerRepair;
+  window.stopTicker = stopTickerRepair;
+  try{ startTicker = startTickerRepair; }catch(e){}
+  try{ stopTicker = stopTickerRepair; }catch(e){}
+
+  /* Use wall-clock segment timestamps across Android sleep/background transitions. */
+  function removePerfSegment(){
+    var d = getData(), t = d && d.timer;
+    if(!t)return;
+    if(t.mode==='custom'&&t.status==='RUNNING'&&t.segmentStartedAt){
+      var now=Date.now(),perf=Number(t.segmentPerfStartedAt),hasPerf=Number.isFinite(perf)&&typeof performance!=='undefined';
+      if(hasPerf){t.accumulatedMs=(Number(t.accumulatedMs)||0)+Math.max(0,performance.now()-perf);t.segmentStartedAt=now;}
+      else if(!document.hidden){t.accumulatedMs=(Number(t.accumulatedMs)||0)+Math.max(0,now-Number(t.segmentStartedAt));t.segmentStartedAt=now;}
+      try{delete t.segmentPerfStartedAt;}catch(e){}
+      if(!document.hidden){try{Object.defineProperty(t,'segmentPerfStartedAt',{value:performance.now(),writable:true,configurable:true,enumerable:false});}catch(e){}}
+      return;
+    }
+    try{ delete t.segmentPerfStartedAt; }catch(e){}
+  }
+  var swStartBase = window.swStart;
+  if(typeof swStartBase === 'function' && !swStartBase.__vkWallClock){
+    var wallSwStart = function(){ var r = swStartBase.apply(this,arguments); removePerfSegment(); return r; };
+    wallSwStart.__vkWallClock = true; window.swStart = wallSwStart;
+    try{ swStart = wallSwStart; }catch(e){}
+  }
+  var swPauseBase = window.swPause;
+  if(typeof swPauseBase === 'function' && !swPauseBase.__vkWallClock){
+    var wallSwPause = function(){ removePerfSegment(); var r = swPauseBase.apply(this,arguments); removePerfSegment(); return r; };
+    wallSwPause.__vkWallClock = true; window.swPause = wallSwPause;
+    try{ swPause = wallSwPause; }catch(e){}
+  }
+  function refreshTimerAfterVisibility(){
+    var d = getData(), t = d && d.timer;
+    if(t && t.status === 'RUNNING'){
+      removePerfSegment();
+      try{ if(typeof window.paintTimeDisplay === 'function') window.paintTimeDisplay(); }catch(e){}
+      startTickerRepair();
+    } else {
+      stopTickerRepair();
+      try{ if(typeof window.paintTimeDisplay === 'function') window.paintTimeDisplay(); }catch(e){}
+    }
+    try{ if(d && typeof window.persist === 'function') window.persist(true); }catch(e){}
+  }
+  document.addEventListener('visibilitychange', refreshTimerAfterVisibility, {passive:true});
+  window.addEventListener('pageshow', refreshTimerAfterVisibility, {passive:true});
+  window.addEventListener('pagehide', function(){
+    try{ var d=getData(); if(d && typeof window.persist==='function') window.persist(true); }catch(e){}
+  }, {passive:true});
+
+  /* Recover a running timer into the one ticker after all legacy wrappers initialize. */
+  setTimeout(function(){
+    try{
+      var d=getData(), t=d&&d.timer;
+      if(t && t.status==='RUNNING'){
+        removePerfSegment();
+        if(typeof window.paintTimeDisplay==='function') window.paintTimeDisplay();
+        startTickerRepair();
+      }
+      if(d){
+        var st=repairedGetStreak();
+        d.longestStreak=Math.max(Number(d.longestStreak)||0,longestFromSet(collectStudyDays(d)),st);
+        if(typeof window.persist==='function')window.persist(true);
+      }
+    }catch(e){ console.warn('[VELKORE Engine Repair] Boot reconciliation skipped.',e); }
+  },0);
+})();
+
+
+
+/* ===== VELKORE XP ECONOMY V2 — ADDITIVE & BACKWARD-COMPATIBLE ===== */
+(function(){
+  'use strict';
+  if(window.__VK_XP_ECONOMY_V2__) return;
+  window.__VK_XP_ECONOMY_V2__ = true;
+  var KEY='velkore_v2';
+  function d(){ return window.data && typeof window.data==='object' ? window.data : null; }
+  function persist(){ try{ if(typeof window.persist==='function') window.persist(true); else { var x=d(); if(x) localStorage.setItem(KEY,JSON.stringify(x)); } }catch(e){} }
+  function interpolate(minutes){
+    var m=Math.max(0,Number(minutes)||0);
+    if(m<5) return 0;
+    var points=[[5,2],[15,5],[25,10],[45,18],[60,25],[90,35],[120,45]];
+    for(var i=1;i<points.length;i++){
+      if(m<=points[i][0]){
+        var a=points[i-1],b=points[i];
+        return Math.max(0,Math.round(a[1]+(m-a[0])*(b[1]-a[1])/(b[0]-a[0])));
+      }
+    }
+    return 45+Math.floor((m-120)/30)*10;
+  }
+  window.vkXPForMinutes=interpolate;
+  try{ vkXPForMinutes=interpolate; }catch(e){}
+
+  function award(amount,reason,type,ref,celebrate){
+    var x=d(); if(!x) return false;
+    if(!Array.isArray(x.xpEvents)) x.xpEvents=[];
+    if(ref && x.xpEvents.some(function(e){return e && String(e.refId||'')===String(ref) && e.type===(type||'other');})) return false;
+    if(typeof window.grantXP==='function') return window.grantXP(amount,reason,type,ref,celebrate===true);
+    return false;
+  }
+  function dayKey(v){
+    if(typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    var z=v instanceof Date?new Date(v.getTime()):new Date(v||Date.now());
+    if(isNaN(z.getTime())) return '';
+    return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0')+'-'+String(z.getDate()).padStart(2,'0');
+  }
+
+  /* First valid saved focus session each local calendar day: +5 XP. */
+  var completeBase=window.completeSession;
+  if(typeof completeBase==='function' && !completeBase.__vkXPBonusV2){
+    var wrappedComplete=function(reason){
+      var before=d(), timer=before&&before.timer, sessionId=timer&&timer.sessionId?String(timer.sessionId):'';
+      var result=completeBase.apply(this,arguments);
+      try{
+        var x=d(), rec=x&&Array.isArray(x.sessions)&&sessionId?x.sessions.find(function(s){return s&&String(s.id)===sessionId;}):null;
+        if(result !== false && rec && Number(rec.minutes||0)>0){
+          var k=String(rec.day||dayKey());
+          award(5,'First study session of the day','daily_first_session','daily-first-'+k,false);
+          if(typeof window.renderXP==='function') window.renderXP();
+          if(typeof window.renderDash==='function') window.renderDash();
+          persist();
+        }
+      }catch(e){ console.warn('[VELKORE XP] Daily first-session bonus skipped.',e); }
+      return result;
+    };
+    wrappedComplete.__vkXPBonusV2=true;
+    window.completeSession=wrappedComplete;
+    try{ completeSession=wrappedComplete; }catch(e){}
+  }
+
+  /* Streak milestones and Phoenix Rising are granted once per milestone / return date. */
+  var markBase=window.markStudyDay;
+  if(typeof markBase==='function' && !markBase.__vkXPRewardsV2){
+    var wrappedMark=function(dayValue){
+      var x=d(); if(!x) return 0;
+      var beforeDays=Array.isArray(x.activeDays)?x.activeDays.slice():[];
+      var k=dayKey(dayValue==null?new Date():dayValue);
+      var hadDay=beforeDays.indexOf(k)!==-1;
+      var history=Array.isArray(x.sessions)?x.sessions:[];
+      var hadOlder=beforeDays.some(function(v){return String(v)<k;}) || history.some(function(v){return v && Number(v.minutes||v.min||0)>0 && String(v.day||'')<k;});
+      var result=markBase.apply(this,arguments);
+      try{
+        var streak=typeof window.getStreak==='function'?window.getStreak():0;
+        var milestone={3:15,7:40,14:80,30:200};
+        if(milestone[streak]) award(milestone[streak],streak+' day consistency milestone','streak_milestone','streak-milestone-'+streak,false);
+        if(!hadDay && hadOlder){
+          var yesterday=new Date(k+'T12:00:00'); yesterday.setDate(yesterday.getDate()-1);
+          var y=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');
+          var hadYesterday=beforeDays.indexOf(y)!==-1 || history.some(function(v){return v && Number(v.minutes||v.min||0)>0 && String(v.day||'')===y;});
+          if(!hadYesterday) award(15,'Phoenix Rising — returned to study','special','phoenix-rising-'+k,false);
+        }
+        persist();
+      }catch(e){ console.warn('[VELKORE XP] Streak reward skipped.',e); }
+      return result;
+    };
+    wrappedMark.__vkXPRewardsV2=true;
+    window.markStudyDay=wrappedMark;
+    try{ markStudyDay=wrappedMark; }catch(e){}
+  }
+
+  /* Repair historical under-awarded focus sessions without duplicating existing XP.
+     Existing awards are preserved; only a missing positive difference is credited. */
+  function reconcileSavedSessionXP(){
+    var x=d(); if(!x || !Array.isArray(x.sessions)) return;
+    if(!Array.isArray(x.xpEvents)) x.xpEvents=[];
+    var changed=false;
+    x.sessions.forEach(function(session){
+      if(!session || session.deleted || session.cancelled || !session.id) return;
+      var minutes=Number(session.minutes||session.min||0);
+      var seconds=Number(session.seconds);
+      var activeMs=Number(session.activeDurationMs);
+      if(Number.isFinite(seconds) && seconds>0) minutes=seconds/60;
+      else if(Number.isFinite(activeMs) && activeMs>0) minutes=activeMs/60000;
+      if(!(minutes>0)) return;
+      var expected=interpolate(minutes); if(expected<=0) return;
+      var sid=String(session.id), adjustmentPrefix='focus-reconcile-'+sid+'-', paid=x.xpEvents.reduce(function(sum,event){
+        if(!event) return sum;
+        var ref=String(event.refId||'');
+        var isOriginal=ref===sid && event.type==='focus';
+        var isAdjustment=event.type==='focus_adjustment' && ref.indexOf(adjustmentPrefix)===0;
+        if(!isOriginal && !isAdjustment) return sum;
+        return sum+Math.max(0,Number(event.amount)||0);
+      },0);
+      var difference=expected-paid; if(difference<=0) return;
+      var ref='focus-reconcile-'+sid+'-'+expected;
+      if(x.xpEvents.some(function(event){return event && String(event.refId||'')===ref && event.type==='focus_adjustment';})) return;
+      if(award(difference,'Study duration XP correction','focus_adjustment',ref,false)) changed=true;
+    });
+    if(changed){persist();if(typeof window.renderXP==='function')window.renderXP();if(typeof window.renderDash==='function')window.renderDash();}
+  }
+  setTimeout(reconcileSavedSessionXP,0);
+
+  /* Restore the original XP badge interaction.
+     No achievement claiming UI is attached to the XP badge. */
+  var badge=document.getElementById('xpBadge');
+  if(badge){
+    badge.onclick=function(){
+      var recent=[...data.xpEvents].reverse().slice(0,15);
+      document.getElementById('detailSheet').innerHTML=`<h2>⚡ XP</h2>
+        <p><b>Level ${levelOf(data.xpTotal)}</b> · ${data.xpTotal} XP · ${100-xpInto(data.xpTotal)} to next</p>
+        <div class="progress"><i style="width:${xpInto(data.xpTotal)}%"></i></div>
+        <h2 style="margin-top:14px">Recent</h2>
+        ${recent.length?recent.map(e=>`<div class="reportRow"><span>${esc(e.reason)}<br><span class="mini">${new Date(e.ts).toLocaleString('en-IN')}</span></span><span class="reportVal">+${e.amount}</span></div>`).join(''):'<div class="empty">No XP events yet.</div>'}
+        <button class="primary" type="button" id="closeModal">CLOSE</button>`;
+      document.getElementById('detailModal').classList.add('show');
+      document.getElementById('closeModal').onclick=()=>document.getElementById('detailModal').classList.remove('show');
+    };
+  }
+  /* Ensure legacy Stats XP card and dashboard refresh use the same current totals. */
+  var renderBase=window.renderXP;
+  if(typeof renderBase==='function'&&!renderBase.__vkXpEconomyV2){
+    var render=function(){renderBase.apply(this,arguments);}; render.__vkXpEconomyV2=true; window.renderXP=render;
+    try{renderXP=render;}catch(e){}
+  }
+  persist();
+})();
+
+</script>
 </body>
 </html>
+<script id="VELKORE_ENGINE_REPAIR_V2">
+/* VELKORE ENGINE REPAIR V2
+   Final integration layer: fixes save-button bypass, local-date handling,
+   session XP reconciliation, and UI refresh after lifecycle transitions.
+   Additive only; retains velkore_v2 and the existing data schema. */
+(function(){
+  'use strict';
+  if (window.__VK_ENGINE_REPAIR_V2__) return;
+  window.__VK_ENGINE_REPAIR_V2__ = true;
+  var STORE_KEY = 'velkore_v2';
+  function getData(){
+    if (window.data && typeof window.data === 'object') return window.data;
+    try { if (typeof data !== 'undefined' && data && typeof data === 'object') return data; } catch(e) {}
+    return null;
+  }
+  function localDateKey(value){
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+    var d = value instanceof Date ? new Date(value.getTime()) : new Date(value == null || value === '' ? Date.now() : value);
+    if (!Number.isFinite(d.getTime())) return '';
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function dateAtNoon(key){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key||''));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), 12, 0, 0, 0);
+    return d.getFullYear()===Number(m[1]) && d.getMonth()===Number(m[2])-1 && d.getDate()===Number(m[3]) ? d : null;
+  }
+  function shiftDay(key, offset){
+    var d = dateAtNoon(key); if (!d) return '';
+    d.setDate(d.getDate()+offset);
+    return localDateKey(d);
+  }
+  function studyDaySet(d){
+    var set = Object.create(null);
+    (Array.isArray(d.activeDays) ? d.activeDays : []).forEach(function(v){
+      var k = localDateKey(String(v == null ? '' : v).slice(0,10));
+      if (k) set[k] = true;
+    });
+    (Array.isArray(d.sessions) ? d.sessions : []).forEach(function(s){
+      if (!s || s.deleted || s.cancelled) return;
+      var duration = Number(s.activeDurationMs) > 0 ? Number(s.activeDurationMs) :
+        (Number(s.seconds) > 0 ? Number(s.seconds)*1000 : Number(s.minutes || s.min || 0)*60000);
+      if (!(duration > 0)) return;
+      var k = localDateKey(s.day || s.startTime || s.startedAt || s.createdAt);
+      if (k) set[k] = true;
+    });
+    return set;
+  }
+  function currentStreakFrom(set){
+    var today = localDateKey(new Date());
+    var cursor = set[today] ? today : shiftDay(today,-1);
+    if (!cursor || !set[cursor]) return 0;
+    var count = 0;
+    while (cursor && set[cursor] && count < 10000) { count++; cursor = shiftDay(cursor,-1); }
+    return count;
+  }
+  function longestFrom(set){
+    var keys = Object.keys(set).sort();
+    var best = 0, run = 0, prev = '';
+    keys.forEach(function(k){
+      run = prev && shiftDay(prev,1) === k ? run+1 : 1;
+      if (run > best) best = run;
+      prev = k;
+    });
+    return best;
+  }
+  function persistNow(){
+    var d = getData(); if (!d) return false;
+    try {
+      if (typeof window.persist === 'function') window.persist(true);
+      else localStorage.setItem(STORE_KEY, JSON.stringify(d));
+      return true;
+    } catch(e) { console.warn('[VELKORE Repair V2] Persistence failed; in-memory data retained.',e); return false; }
+  }
+
+  /* Correct date-only values before they reach the earlier XP/streak wrapper.
+     Date-only strings are calendar dates, not UTC timestamps. */
+  var markBase = window.markStudyDay;
+  if (typeof markBase === 'function' && !markBase.__vkLocalDateV2) {
+    var markLocalDate = function(value){
+      var key = localDateKey(value == null ? new Date() : value);
+      if (!key) return typeof window.getStreak === 'function' ? window.getStreak() : 0;
+      return markBase.call(this, key);
+    };
+    markLocalDate.__vkLocalDateV2 = true;
+    window.markStudyDay = markLocalDate;
+    try { markStudyDay = markLocalDate; } catch(e) {}
+  }
+  function getCurrentStreak(){
+    var d = getData(); if (!d) return 0;
+    return currentStreakFrom(studyDaySet(d));
+  }
+  window.getStreak = getCurrentStreak;
+  try { getStreak = getCurrentStreak; } catch(e) {}
+
+  /* Reconcile XP against saved active duration. Never remove historical XP;
+     only credit a missing positive difference, with a deterministic ledger ref. */
+  function sessionDurationMs(s){
+    if (!s) return 0;
+    var ms = Number(s.activeDurationMs);
+    if (Number.isFinite(ms) && ms > 0) return ms;
+    var sec = Number(s.seconds);
+    if (Number.isFinite(sec) && sec > 0) return sec*1000;
+    var min = Number(s.minutes != null ? s.minutes : s.min);
+    return Number.isFinite(min) && min > 0 ? min*60000 : 0;
+  }
+  function reconcileSessionXP(s){
+    var d = getData();
+    if (!d || !s || !s.id || s.deleted || s.cancelled || !Array.isArray(d.sessions)) return false;
+    var ms = sessionDurationMs(s);
+    if (!(ms > 0) || typeof window.vkXPForMinutes !== 'function') return false;
+    if (!Array.isArray(d.xpEvents)) d.xpEvents = [];
+    var expected = Math.max(0, Number(window.vkXPForMinutes(ms/60000)) || 0);
+    if (!(expected > 0)) return false;
+    var sid = String(s.id), prefix = 'focus-reconcile-'+sid+'-';
+    var paid = d.xpEvents.reduce(function(total, ev){
+      if (!ev) return total;
+      var ref = String(ev.refId || ''), amount = Math.max(0, Number(ev.amount) || 0);
+      if ((ev.type === 'focus' && ref === sid) || (ev.type === 'focus_adjustment' && ref.indexOf(prefix) === 0)) return total + amount;
+      return total;
+    },0);
+    var missing = expected - paid;
+    if (missing <= 0) return false;
+    var refId = prefix + expected;
+    if (d.xpEvents.some(function(ev){ return ev && ev.type === 'focus_adjustment' && String(ev.refId||'') === refId; })) return false;
+    if (typeof window.grantXP !== 'function') return false;
+    var ok = window.grantXP(missing, 'Study duration XP correction', 'focus_adjustment', refId, false);
+    if (ok !== false) {
+      persistNow();
+      try { if (typeof window.renderXP === 'function') window.renderXP(); } catch(e) {}
+      try { if (typeof window.renderDash === 'function') window.renderDash(); } catch(e) {}
+      return true;
+    }
+    return false;
+  }
+  function reconcileAllSavedXP(){
+    var d = getData(); if (!d || !Array.isArray(d.sessions)) return;
+    var changed = false;
+    d.sessions.forEach(function(s){ if (reconcileSessionXP(s)) changed = true; });
+    if (changed) persistNow();
+  }
+
+  /* Ensure every completion route (including the visible SAVE buttons) passes
+     through the same wrappers, daily-session bonus, idempotency and reconciliation. */
+  var completeBase = window.completeSession;
+  if (typeof completeBase === 'function' && !completeBase.__vkCompletionV2) {
+    var completeUnified = function(reason){
+      var d = getData(), timer = d && d.timer;
+      var sid = timer && timer.sessionId != null ? String(timer.sessionId) : '';
+      var result;
+      try { result = completeBase.apply(this, arguments); }
+      catch(err) { console.error('[VELKORE Repair V2] Completion failed.',err); return false; }
+      try {
+        var latest = getData();
+        var rec = latest && Array.isArray(latest.sessions) && sid ? latest.sessions.find(function(s){ return s && String(s.id)===sid; }) : null;
+        if (rec) {
+          if (!Array.isArray(latest.activeDays)) latest.activeDays = [];
+          var day = localDateKey(rec.day || rec.startTime || rec.startedAt);
+          if (day && typeof window.markStudyDay === 'function') window.markStudyDay(day);
+          reconcileSessionXP(rec);
+          persistNow();
+        }
+      } catch(err) { console.warn('[VELKORE Repair V2] Post-completion reconciliation deferred.',err); }
+      return result;
+    };
+    completeUnified.__vkCompletionV2 = true;
+    window.completeSession = completeUnified;
+    try { completeSession = completeUnified; } catch(e) {}
+  }
+  function bindSaveButton(id){
+    var old = document.getElementById(id); if (!old || old.__vkUnifiedSave) return;
+    var btn = old.cloneNode(true);
+    btn.__vkUnifiedSave = true;
+    old.parentNode.replaceChild(btn,old);
+    btn.addEventListener('click',function(ev){
+      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      if (typeof window.completeSession === 'function') window.completeSession('save');
+    });
+  }
+  bindSaveButton('finishBtn');
+  bindSaveButton('swStopBtn');
+
+  /* Recompute longest streak from all preserved history, but never lower it. */
+  try {
+    var boot = getData();
+    if (boot) {
+      if (!Array.isArray(boot.activeDays)) boot.activeDays = [];
+      if (!Array.isArray(boot.sessions)) boot.sessions = [];
+      var set = studyDaySet(boot);
+      boot.longestStreak = Math.max(Number(boot.longestStreak)||0, longestFrom(set));
+      persistNow();
+    }
+  } catch(e) { console.warn('[VELKORE Repair V2] Streak boot reconciliation skipped.',e); }
+  setTimeout(reconcileAllSavedXP,0);
+
+  /* Refresh derived counters after returning from background or crossing midnight.
+     Timer elapsed time remains timestamp-derived by the existing single ticker. */
+  var lastDate = localDateKey(new Date());
+  function refreshDerived(){
+    var d = getData(); if (!d) return;
+    var today = localDateKey(new Date());
+    if (today !== lastDate) {
+      lastDate = today;
+      try { if (typeof window.ensureDayRollover === 'function') window.ensureDayRollover(); } catch(e) {}
+    }
+    try { if (typeof window.renderDash === 'function') window.renderDash(); } catch(e) {}
+    try { if (typeof window.renderStats === 'function') window.renderStats(); } catch(e) {}
+    try { if (typeof window.paintTimeDisplay === 'function') window.paintTimeDisplay(); } catch(e) {}
+    if (d.timer && d.timer.status === 'RUNNING' && typeof window.startTicker === 'function') window.startTicker();
+  }
+  document.addEventListener('visibilitychange',function(){ if (!document.hidden) refreshDerived(); },{passive:true});
+  window.addEventListener('pageshow',refreshDerived,{passive:true});
+  window.addEventListener('pagehide',persistNow,{passive:true});
+  (function watchLocalDate(){
+    setTimeout(function(){
+      try { var today = localDateKey(new Date()); if (today !== lastDate) refreshDerived(); }
+      finally { watchLocalDate(); }
+    },60000);
+  })();
+})();
+</script>
+
+<script id="VK_REFERRAL_AND_CONTACT_V1">
+(function(){
+ 'use strict';
+ if(window.__VK_REFERRAL_AND_CONTACT_V1__)return;
+ window.__VK_REFERRAL_AND_CONTACT_V1__=true;
+ const REFERRAL_URL='https://phoenix-cbse-hub.vercel.app/';
+ let dismissed=false,shown=false,lastFocus=null;
+ const style=document.createElement('style');style.id='VK_REFERRAL_POPUP_STYLE';style.textContent=`
+ #vkReferralOverlay{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,3,8,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .22s ease}
+ #vkReferralOverlay.vk-referral-open{display:flex;opacity:1}
+ #vkReferralOverlay.vk-referral-closing{display:flex;opacity:0;pointer-events:none}
+ #vkReferralDialog{position:relative;width:min(100%,410px);padding:24px 21px 20px;border:1px solid rgba(198,167,94,.4);border-radius:21px;background:linear-gradient(145deg,#171716,#090a0d);box-shadow:0 24px 70px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.055);color:#f2eee5;transform:translateY(9px) scale(.985);opacity:0;transition:transform .22s ease,opacity .22s ease}
+ #vkReferralOverlay.vk-referral-open #vkReferralDialog{transform:translateY(0) scale(1);opacity:1}
+ #vkReferralDialog .vk-referral-kicker{font-size:9px;font-weight:900;letter-spacing:.2em;color:#c9aa68;margin:0 34px 11px 0}
+ #vkReferralDialog h2{font-size:clamp(19px,5vw,23px);line-height:1.2;letter-spacing:-.025em;margin:0 28px 10px 0;color:#f2eee5}
+ #vkReferralDialog p{font-size:13px;line-height:1.65;color:#b7b1a5;margin:0 0 19px}
+ #vkReferralDialog .vk-referral-close{position:absolute;right:13px;top:13px;width:34px;height:34px;border:1px solid rgba(198,167,94,.28);border-radius:50%;background:#191a1d;color:#eee9df;font-size:19px;line-height:1;cursor:pointer}
+ #vkReferralDialog .vk-referral-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #vkReferralDialog .vk-referral-visit,#vkReferralDialog .vk-referral-later{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:10px 12px;font:inherit;font-size:12px;font-weight:900;text-decoration:none;cursor:pointer}
+ #vkReferralDialog .vk-referral-visit{border:1px solid rgba(198,167,94,.62);background:linear-gradient(135deg,rgba(198,167,94,.18),#1b1a17);color:#e0c17a}
+ #vkReferralDialog .vk-referral-later{border:1px solid #38383a;background:#17181b;color:#e5e0d6}
+ #vkReferralDialog .vk-referral-foot{margin:13px 0 0;font-size:10px;color:#9e988d;text-align:center}
+ #vkReferralDialog button:focus-visible,#vkReferralDialog a:focus-visible{outline:2px solid #d0b16d;outline-offset:3px}
+ @media(max-width:360px){#vkReferralDialog{padding:21px 16px 17px}#vkReferralDialog .vk-referral-actions{grid-template-columns:1fr}}
+ @media(prefers-reduced-motion:reduce){#vkReferralOverlay{transition:none}#vkReferralDialog{transition:none;transform:none}#vkReferralOverlay.vk-referral-open #vkReferralDialog{transform:none}}
+ `;document.head.appendChild(style);
+ const overlay=document.createElement('div');overlay.id='vkReferralOverlay';overlay.setAttribute('aria-hidden','true');
+ overlay.innerHTML='<section id="vkReferralDialog" role="dialog" aria-modal="true" aria-labelledby="vkReferralTitle" aria-describedby="vkReferralDescription" tabindex="-1"><button class="vk-referral-close" type="button" aria-label="Close referral popup" data-vk-referral-close>×</button><div class="vk-referral-kicker">EDUCATIONAL DISCOVERY</div><h2 id="vkReferralTitle">Discover Phoenix CBSE Hub</h2><p id="vkReferralDescription">Explore another educational platform designed to support your learning journey.</p><div class="vk-referral-actions"><a class="vk-referral-visit" href="https://phoenix-cbse-hub.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a><button class="vk-referral-later" type="button" data-vk-referral-close>Maybe Later</button></div><div class="vk-referral-foot">Opens in a new tab · VELKORE stays open</div></section>';
+ overlay.querySelector('.vk-referral-visit').href=REFERRAL_URL;
+ document.body.appendChild(overlay);
+ const dialog=overlay.querySelector('#vkReferralDialog');
+ function overlayBlocking(id){const el=document.getElementById(id);return !!(el&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden');}
+ function activeTimer(){const t=window.data&&window.data.timer;return !!(t&&['RUNNING','PAUSED'].includes(t.status));}
+ function homeActive(){const page=document.querySelector('.page.active');return !!(page&&page.id==='focus');}
+ function close(){if(!overlay.classList.contains('vk-referral-open'))return;overlay.classList.remove('vk-referral-open');overlay.classList.add('vk-referral-closing');overlay.setAttribute('aria-hidden','true');dismissed=true;const reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);setTimeout(()=>overlay.classList.remove('vk-referral-closing'),reduced?0:230);if(lastFocus&&lastFocus.isConnected)try{lastFocus.focus({preventScroll:true});}catch(e){lastFocus.focus();}}
+ function maybeShow(){if(dismissed||shown||!homeActive()||activeTimer()||overlayBlocking('onboardOverlay')||overlayBlocking('pinOverlay'))return;shown=true;lastFocus=document.activeElement;overlay.classList.add('vk-referral-open');overlay.setAttribute('aria-hidden','false');const visit=overlay.querySelector('.vk-referral-visit');setTimeout(()=>{if(overlay.classList.contains('vk-referral-open'))visit.focus({preventScroll:true});},0);}
+ overlay.querySelectorAll('[data-vk-referral-close]').forEach(b=>b.addEventListener('click',close));
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ overlay.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();close();return;}
+  if(e.key==='Tab'){
+   const items=Array.from(dialog.querySelectorAll('a[href],button:not([disabled])')).filter(x=>x.offsetParent!==null);
+   if(!items.length)return;const first=items[0],last=items[items.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+ });
+ const pages=Array.from(document.querySelectorAll('.page'));
+ const observer=new MutationObserver(()=>{if(homeActive())setTimeout(maybeShow,0);});
+ pages.forEach(page=>observer.observe(page,{attributes:true,attributeFilter:['class']}));
+ ['onboardOverlay','pinOverlay'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(()=>setTimeout(maybeShow,0)).observe(el,{attributes:true,attributeFilter:['class','style']});});
+ const timerStatus=document.getElementById('timerStatus');if(timerStatus)new MutationObserver(()=>setTimeout(maybeShow,0)).observe(timerStatus,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('nav button'))setTimeout(maybeShow,0);},true);
+ window.addEventListener('pageshow',()=>setTimeout(maybeShow,80));
+ setTimeout(maybeShow,700);
+})();
+</script>
