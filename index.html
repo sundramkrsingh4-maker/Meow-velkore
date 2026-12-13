@@ -708,8 +708,30 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
   <iframe id="vkSongsFrame" title="Songs" data-src="https://hq.cinemaz.workers.dev" style="display:block;width:100%;height:min(72vh,760px);min-height:520px;border:0;border-radius:12px;background:var(--bg)" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
 </div>
 </section>
+<section class="page" id="studyHistory">
+  <div class="eyebrow">Session archive</div><h1>Study History</h1>
+  <p class="muted">Saved sessions, newest first. Duration corrections update the original session record.</p>
+  <div class="card">
+    <div class="statgrid"><div class="stat"><b id="vkHistoryCount">0</b><span>Sessions</span></div><div class="stat"><b id="vkHistoryMinutes">0m</b><span>Recorded time</span></div><div class="stat"><b id="vkHistoryCorrected">0</b><span>Corrected</span></div></div>
+    <div class="field" style="margin-top:12px"><label for="vkHistorySearch">Search</label><input id="vkHistorySearch" type="search" placeholder="Subject, chapter, topic or note"/></div>
+    <div class="grid">
+      <div class="field"><label for="vkHistoryRange">Date range</label><select id="vkHistoryRange"><option value="all">All time</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="custom">Custom range</option></select></div>
+      <div class="field"><label for="vkHistorySubject">Subject</label><select id="vkHistorySubject"><option value="all">All subjects</option></select></div>
+      <div class="field"><label for="vkHistoryTimer">Timer type</label><select id="vkHistoryTimer"><option value="all">All timers</option><option value="flow">Flow</option><option value="custom">Revision</option><option value="pomodoro">Pomodoro</option><option value="exam">Exam</option><option value="stopwatch">Stopwatch</option></select></div>
+      <div class="field"><label for="vkHistoryFrom">From</label><input id="vkHistoryFrom" type="date"/></div>
+      <div class="field"><label for="vkHistoryTo">To</label><input id="vkHistoryTo" type="date"/></div>
+    </div>
+    <button class="btn" id="vkHistoryClear" type="button" style="width:100%">CLEAR FILTERS</button>
+  </div>
+  <div id="vkHistoryList"></div>
+  <button class="btn" id="vkHistoryBack" type="button" style="width:100%;margin-top:8px">← BACK TO MORE</button>
+</section>
 <section class="page" id="more">
 <div class="eyebrow">Control room</div><h1>More</h1>
+<div class="card" id="vkStudyHistoryEntry">
+  <div class="row" style="align-items:center"><div style="flex:1"><div class="eyebrow">Session archive</div><h2 style="margin:4px 0">Study History</h2><p class="muted" style="margin:0">Review recorded sessions and correct accidental timer extensions.</p></div><span style="font-size:25px;color:var(--accent)">◷</span></div>
+  <button class="primary" id="vkOpenStudyHistory" type="button">OPEN STUDY HISTORY →</button>
+</div>
 <div class="card">
 <h2>Display name</h2>
 <p class="muted">Independent of XP, streak, goals, and themes.</p>
@@ -742,8 +764,6 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 </div>
 
 <button class="primary" id="applyCustom" type="button">APPLY CUSTOM</button>
-</div>
-</div>
 <div class="card chiApiBox">
 <div class="row" style="align-items:center">
 <div style="flex:1"><h2 style="margin-bottom:3px">Chikara AI Engine</h2><div class="chiApiBadge" id="chiApiBadge">OFFLINE BRAIN</div></div>
@@ -823,6 +843,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 </a>
 </div>
 </section>
+
 </main>
 <nav>
 <button class="active" data-page="focus" type="button"><span class="ico">◉</span>FOCUS</button>
@@ -1002,6 +1023,7 @@ function validateData(raw){
     if(typeof raw.boardDate==='string') d.boardDate=raw.boardDate;
     d.pomoCount=Math.max(0,Number(raw.pomoCount)||0);
     d.pomoDay=typeof raw.pomoDay==='string'?raw.pomoDay:'';
+    d.lastBackupAt=Math.max(0,Number(raw.lastBackupAt)||0);
     if(raw.chikara&&typeof raw.chikara==='object'){
       d.chikara.activeId=raw.chikara.activeId||null;
       d.chikara.mode=raw.chikara.mode||'ask';
@@ -3796,22 +3818,107 @@ function chiBindAiUpgrade(){
 }
 
 /* ===== BACKUP / RESTORE / RESET ===== */
-$('#backupBtn').onclick=()=>{
-  const blob=new Blob([JSON.stringify({...data,appDataVersion:APP_VERSION},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='VELKORE-Backup.json';a.click();
-  data.lastBackupAt=Date.now();persist(true);updateBackupHint();toast('Backup downloaded');
-};
-$('#restoreBtn').onclick=()=>$('#restoreFile').click();
-$('#restoreFile').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
+/* ===== BACKUP / RESTORE / RESET ===== */
+const backupButton=$('#backupBtn');
+const restoreButton=$('#restoreBtn');
+const restoreInput=$('#restoreFile');
+function backupLocalDate(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function deepMergeBackup(source,normalised){
+  if(source&&normalised&&typeof source==='object'&&typeof normalised==='object'&&!Array.isArray(source)&&!Array.isArray(normalised)){
+    const out={};
+    Object.keys(source).forEach(k=>{if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')out[k]=source[k];});
+    Object.keys(normalised).forEach(k=>{if(k==='__proto__'||k==='constructor'||k==='prototype')return;out[k]=Object.prototype.hasOwnProperty.call(source,k)?deepMergeBackup(source[k],normalised[k]):normalised[k];});
+    return out;
+  }
+  // Arrays and primitive values come from the validated/migrated representation.
+  return normalised;
+}
+function validateBackupShape(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('The selected file is not a VELKORE backup object.');
+  const known=['profile','goal','sessions','tasks','chapters','planBlocks','xpEvents','xpTotal','activeDays','theme','timer','quizHistory','boardDate','chikara','appDataVersion'];
+  if(!known.some(k=>Object.prototype.hasOwnProperty.call(raw,k)))throw new Error('This JSON does not contain recognised VELKORE data.');
+  ['sessions','tasks','chapters','planBlocks','xpEvents','activeDays','goalBonusDays','quizHistory'].forEach(k=>{
+    if(raw[k]!=null&&!Array.isArray(raw[k]))throw new Error('Backup field '+k+' is not a valid list.');
+  });
+  ['profile','goal','timer','chikara'].forEach(k=>{
+    if(raw[k]!=null&&(typeof raw[k]!=='object'||Array.isArray(raw[k])))throw new Error('Backup field '+k+' is invalid.');
+  });
+  if(raw.appDataVersion!=null&&(!Number.isFinite(Number(raw.appDataVersion))||Number(raw.appDataVersion)>APP_VERSION))throw new Error('This backup was created by a newer VELKORE version. Update VELKORE before restoring it.');
+}
+if(backupButton)backupButton.onclick=()=>{
+  let objectUrl='';
   try{
-    const raw=JSON.parse(await f.text());
-    if(!raw||typeof raw!=='object') throw new Error('Invalid file');
-    const next=validateData(raw);
-    if(!confirm('Replace current study data with this backup?')) return;
-    data=next;persist(true);renderAll();recoverTimerOnBoot();toast('Backup restored');
-  }catch(err){toast('Restore failed: invalid backup');}
-  e.target.value='';
+    const source=window.data||data;
+    const stamp=Date.now();
+    const snapshot=JSON.parse(JSON.stringify(source));
+    if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))throw new Error('Application data could not be serialised.');
+    snapshot.appDataVersion=APP_VERSION;
+    snapshot.lastBackupAt=stamp;
+    const json=JSON.stringify(snapshot,null,2);
+    if(typeof json!=='string'||!json.length)throw new Error('Backup JSON is empty.');
+    const blob=new Blob([json],{type:'application/json;charset=utf-8'});
+    objectUrl=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=objectUrl;a.download='VELKORE-Backup-'+backupLocalDate()+'.json';a.rel='noopener';
+    a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+    // The downloaded file is already safe. Persist the reminder timestamp separately.
+    const previous=source.lastBackupAt;
+    try{
+      source.lastBackupAt=stamp;
+      const stored=JSON.stringify(source);
+      localStorage.setItem('velkore_v2',stored);
+      const check=JSON.parse(localStorage.getItem('velkore_v2')||'null');
+      if(!check||Number(check.lastBackupAt)!==stamp)throw new Error('Backup reminder timestamp could not be verified.');
+      data=source;window.data=data;
+    }catch(storageError){source.lastBackupAt=previous;console.warn('[VELKORE Backup] File downloaded, but reminder timestamp could not be persisted:',storageError);}
+    updateBackupHint();toast('VELKORE backup downloaded');
+  }catch(err){
+    console.error('[VELKORE Backup] Download failed:',err);
+    toast('Backup failed. Check device storage and try again.');
+  }finally{
+    if(objectUrl)setTimeout(()=>{try{URL.revokeObjectURL(objectUrl);}catch(e){}},1500);
+  }
+};
+if(restoreButton&&restoreInput)restoreButton.onclick=()=>restoreInput.click();
+if(restoreInput)restoreInput.onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  let committed=false;
+  try{
+    if(file.size>25*1024*1024)throw new Error('This backup is larger than the safe 25 MB import limit.');
+    const raw=JSON.parse(await file.text());
+    validateBackupShape(raw);
+    const nextValidated=validateData(raw);
+    if(Array.isArray(raw.sessions)&&(nextValidated.sessions||[]).length!==raw.sessions.length)throw new Error('Some session records are not compatible with this version. Existing data was not changed.');
+    const next=deepMergeBackup(raw,nextValidated);
+    next.appDataVersion=APP_VERSION;
+    if(!Array.isArray(next.sessions)||!Array.isArray(next.xpEvents))throw new Error('Backup validation did not produce required VELKORE records.');
+    const sessionCount=next.sessions.length;
+    if(!confirm('Restore this VELKORE backup and replace the current study data?\n\nSessions in backup: '+sessionCount+'\n\nCurrent data will be replaced only after validation and storage verification.'))return;
+    const nextText=JSON.stringify(next);
+    if(typeof nextText!=='string'||!nextText.length)throw new Error('Restored data could not be prepared.');
+    const oldData=data;
+    const oldStored=localStorage.getItem('velkore_v2');
+    if(persistTimer)clearTimeout(persistTimer);
+    try{
+      localStorage.setItem('velkore_v2',nextText);
+      const verified=localStorage.getItem('velkore_v2');
+      if(verified!==nextText)throw new Error('Storage read-back verification failed.');
+      data=next;window.data=data;committed=true;
+    }catch(writeError){
+      data=oldData;window.data=data;
+      try{if(oldStored===null)localStorage.removeItem('velkore_v2');else localStorage.setItem('velkore_v2',oldStored);}catch(rollbackError){console.error('[VELKORE Restore] Storage rollback could not be verified:',rollbackError);}
+      throw writeError;
+    }
+    try{renderAll();if(typeof recoverTimerOnBoot==='function')recoverTimerOnBoot();updateBackupHint();toast('VELKORE backup restored successfully');}
+    catch(renderError){console.error('[VELKORE Restore] Data restored, but the interface needs a refresh:',renderError);toast('Backup restored. Refresh VELKORE to update the display.');}
+  }catch(err){
+    console.error('[VELKORE Restore] Import failed:',err);
+    toast('Restore failed: '+String(err&&err.message||'invalid backup').slice(0,110));
+    if(!committed)console.warn('[VELKORE Restore] Current application data was left unchanged.');
+  }finally{e.target.value='';}
 };
 function doResetStudy(){
   const name=data.profile.displayName;
@@ -4059,26 +4166,34 @@ function afterBootFixes(){
     if(!face){
       face=document.createElement('button');face.type='button';face.className='smartSelectFace';
       const label=document.createElement('span');label.className='smartSelectLabel';face.appendChild(label);wrap.appendChild(face);
+      face.setAttribute('aria-haspopup','listbox');
       face.addEventListener('click',e=>{
         e.preventDefault();
         const open=wrap.classList.toggle('open');
-        document.querySelectorAll('.smartSelectWrap.open').forEach(w=>{if(w!==wrap)w.classList.remove('open');});
-        if(open)buildMenu();
+        face.setAttribute('aria-expanded',open?'true':'false');
+        document.querySelectorAll('.smartSelectWrap.open').forEach(w=>{if(w!==wrap){w.classList.remove('open');w.classList.remove('opensUp');const f=w.querySelector('.smartSelectFace');if(f)f.setAttribute('aria-expanded','false');}});
+        if(open){
+          buildMenu();
+          const rect=wrap.getBoundingClientRect(),spaceBelow=window.innerHeight-rect.bottom,spaceAbove=rect.top;
+          wrap.classList.toggle('opensUp',spaceBelow<220 && spaceAbove>spaceBelow);
+        }else wrap.classList.remove('opensUp');
       });
-      document.addEventListener('click',e=>{if(!wrap.contains(e.target))wrap.classList.remove('open');});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')wrap.classList.remove('open');});
+      document.addEventListener('click',e=>{if(!wrap.contains(e.target)){wrap.classList.remove('open');wrap.classList.remove('opensUp');face.setAttribute('aria-expanded','false');}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');wrap.classList.remove('opensUp');face.setAttribute('aria-expanded','false');}});
     }
     const label=face.querySelector('.smartSelectLabel');
     let menu=wrap.querySelector('.smartSelectMenu');
     if(!menu){menu=document.createElement('div');menu.className='smartSelectMenu';wrap.appendChild(menu);}
+    menu.id=sel.id+'SmartSelectMenu';menu.setAttribute('role','listbox');face.setAttribute('aria-controls',menu.id);
     function buildMenu(){
       menu.innerHTML='';
       [...sel.options].forEach((opt,idx)=>{
         if(!opt.value)return;
         const b=document.createElement('button');b.type='button';b.className='smartSelectOption'+(opt.value===sel.value?' selected':'');
+        b.setAttribute('role','option');b.setAttribute('aria-selected',opt.value===sel.value?'true':'false');
         b.innerHTML='<span>'+esc(opt.text)+'</span>'+(opt.value===sel.value?'<b>✓</b>':'');
         b.onclick=e=>{
-          e.preventDefault();sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));wrap.classList.remove('open');sync();
+          e.preventDefault();sel.value=opt.value;sel.dispatchEvent(new Event('change',{bubbles:true}));wrap.classList.remove('open');wrap.classList.remove('opensUp');face.setAttribute('aria-expanded','false');sync();
         };
         menu.appendChild(b);
       });
@@ -4092,8 +4207,10 @@ function afterBootFixes(){
     if(!sel._vkSync){sel.addEventListener('change',sync);sel._vkSync=sync;}
     sync();
   }
+  // Expose the same established component for the dynamically populated History filters.
+  window.vkDecorateSelect=decorateSelect;
   function decorateAll(){
-    $$('#sessionSubject,#sessionChapter,#taskSubject,#taskChapter,#planSubject,#planChapter,#chapterSubject,#chapterInput,#examSubject,#examDuration').forEach(decorateSelect);
+    $$('#sessionSubject,#sessionChapter,#taskSubject,#taskChapter,#planSubject,#planChapter,#chapterSubject,#chapterInput,#examSubject,#examDuration,#vkHistoryRange,#vkHistorySubject,#vkHistoryTimer').forEach(decorateSelect);
   }
 
   // Replace selector rendering with alias-safe, data-preserving versions.
@@ -10401,9 +10518,12 @@ function paintDeep(){
 }
 
 function currentPage(){
-  try{ if(window.data && data.page) return data.page; }catch(e){}
+  // The rendered DOM is authoritative: legacy data.page may be stale after
+  // navigation to an auxiliary page such as Study History.
   const on=document.querySelector('section.page.active, section.page.on');
-  return on?on.id:'focus';
+  if(on&&on.id) return on.id;
+  try{ if(window.data && typeof window.data.page==='string') return window.data.page; }catch(e){}
+  return 'focus';
 }
 function keepStatsVisible(){
   const stats=Q('#stats'); if(!stats) return;
@@ -19530,8 +19650,9 @@ syncRevisionVisibility();
         var ref=String(event.refId||'');
         var isOriginal=ref===sid && event.type==='focus';
         var isAdjustment=event.type==='focus_adjustment' && ref.indexOf(adjustmentPrefix)===0;
-        if(!isOriginal && !isAdjustment) return sum;
-        return sum+Math.max(0,Number(event.amount)||0);
+        var isCorrection=event.type==='focus_correction' && String(event.sessionId||'')===sid;
+        if(!isOriginal && !isAdjustment && !isCorrection) return sum;
+        return sum+(isCorrection?(Number(event.amount)||0):Math.max(0,Number(event.amount)||0));
       },0);
       var difference=expected-paid; if(difference<=0) return;
       var ref='focus-reconcile-'+sid+'-'+expected;
@@ -19689,6 +19810,7 @@ syncRevisionVisibility();
       if (!ev) return total;
       var ref = String(ev.refId || ''), amount = Math.max(0, Number(ev.amount) || 0);
       if ((ev.type === 'focus' && ref === sid) || (ev.type === 'focus_adjustment' && ref.indexOf(prefix) === 0)) return total + amount;
+      if (ev.type === 'focus_correction' && String(ev.sessionId || '') === sid) return total + (Number(ev.amount) || 0);
       return total;
     },0);
     var missing = expected - paid;
@@ -19906,6 +20028,7 @@ syncRevisionVisibility();
        var ref=String(event.refId||'');
        if((event.type==='focus'&&ref===sid)||(event.type==='focus_adjustment'&&ref.indexOf('focus-reconcile-'+sid+'-')===0))
          return total+Math.max(0,Number(event.amount)||0);
+       if(event.type==='focus_correction'&&String(event.sessionId||'')===sid) return total+(Number(event.amount)||0);
        return total;
      },0);
      var missing=expected-paid;
@@ -20023,4 +20146,219 @@ syncRevisionVisibility();
  window.addEventListener('pageshow',start,{passive:true});
 })();
 </script>
+
+
+
+
+<style id="VK_HISTORY_SYNC_DROPDOWN_FINISH">
+/* Shared Night Ink dropdown finish: consistent with VELKORE's established controls. */
+select,.field select,.vkFinalFilter select{appearance:none!important;-webkit-appearance:none!important;max-width:100%;min-height:44px;padding:10px 34px 10px 12px!important;border:1px solid rgba(218,190,132,.28)!important;border-radius:12px!important;background-color:#101116!important;background-image:linear-gradient(45deg,transparent 50%,#d9c18c 50%),linear-gradient(135deg,#d9c18c 50%,transparent 50%),linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.005))!important;background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px,0 0!important;background-size:5px 5px,5px 5px,100% 100%!important;background-repeat:no-repeat!important;color:#f0e5cb!important;box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 14px rgba(0,0,0,.13)!important;font-weight:700;box-sizing:border-box}
+select:focus,.field select:focus{border-color:#d7b66e!important;box-shadow:0 0 0 3px rgba(215,182,110,.13),0 5px 14px rgba(0,0,0,.13)!important;outline:none!important}
+option,optgroup{background:#101116!important;color:#f0e5cb!important}
+#statsChartSwitcher{gap:8px!important}
+#statsChartSwitcher .btn{border:1px solid rgba(218,190,132,.22)!important;background:linear-gradient(145deg,#17181d,#0d0e12)!important;color:#c8cbd1!important;border-radius:12px!important;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+#statsChartSwitcher .btn.on{border-color:#d7b66e!important;background:linear-gradient(145deg,rgba(215,182,110,.18),rgba(16,17,22,.98))!important;color:#f2dfb4!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 0 0 1px rgba(215,182,110,.12)!important}
+@media(max-width:520px){select,.field select,.vkFinalFilter select{min-height:43px;padding-left:10px!important;padding-right:30px!important;font-size:12px!important}}
+</style>
+
+
+<style id="VK_GRAPHICS_DROPDOWN_NIGHT_INK">
+#statsChartSwitcher{display:block!important;position:relative!important;width:100%!important;z-index:40;overflow:visible!important}
+#statsChartSwitcher .vkGraphDropdownTrigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:48px!important;padding:11px 14px!important;border:1px solid rgba(218,190,132,.30)!important;border-radius:13px!important;background:linear-gradient(145deg,#17181d,#0d0e12)!important;color:#e9dfc9!important;text-align:left!important;box-shadow:inset 0 1px rgba(255,255,255,.045),0 7px 18px rgba(0,0,0,.20)!important}
+#statsChartSwitcher .vkGraphDropdownTrigger small{display:block;color:#9299a4;font-size:8px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+#statsChartSwitcher .vkGraphDropdownTrigger strong{display:block;margin-top:3px;color:#f0d9a7;font-size:12px;font-weight:950;letter-spacing:.08em}
+#statsChartSwitcher .vkGraphDropdownTrigger .vkGraphChevron{color:#d9c18c;font-size:15px;transition:transform .18s ease}
+#statsChartSwitcher.vkGraphOpen .vkGraphDropdownTrigger .vkGraphChevron{transform:rotate(180deg)}
+#statsChartSwitcher #vkGraphDropdownMenu{display:none!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;margin-top:8px;padding:9px;border:1px solid rgba(218,190,132,.24);border-radius:14px;background:linear-gradient(145deg,#15161b,#0b0c10);box-shadow:0 14px 30px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.035)}
+#statsChartSwitcher.vkGraphOpen #vkGraphDropdownMenu{display:grid!important}
+#statsChartSwitcher #vkGraphDropdownMenu .btn{width:100%!important;min-width:0!important;min-height:42px!important;padding:10px 9px!important;border:1px solid rgba(218,190,132,.18)!important;border-radius:10px!important;background:#111217!important;color:#bfc4cc!important;font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important}
+#statsChartSwitcher #vkGraphDropdownMenu .btn.active{border-color:#d7b66e!important;background:linear-gradient(145deg,rgba(215,182,110,.19),rgba(16,17,22,.98))!important;color:#f2dfb4!important;box-shadow:inset 0 1px rgba(255,255,255,.05),0 0 0 1px rgba(215,182,110,.10)!important}
+@media(max-width:520px){#statsChartSwitcher .vkGraphDropdownTrigger{min-height:46px!important}#statsChartSwitcher #vkGraphDropdownMenu{gap:6px!important;padding:8px}}
+@media(prefers-reduced-motion:reduce){#statsChartSwitcher .vkGraphDropdownTrigger .vkGraphChevron{transition:none}}
+</style>
+<script id="VK_GRAPHICS_DROPDOWN_NIGHT_INK_JS">
+(function(){
+ 'use strict';
+ if(window.__VK_GRAPHICS_DROPDOWN_NIGHT_INK__)return;
+ window.__VK_GRAPHICS_DROPDOWN_NIGHT_INK__=true;
+ function selectedLabel(){
+  var active=document.querySelector('#vkGraphDropdownMenu [data-chart].active')||document.querySelector('#statsChartSwitcher [data-chart].active');
+  var type=active?String(active.getAttribute('data-chart')||'donut'):'donut';
+  return type==='heat'?'SPIDER':type.toUpperCase();
+ }
+ function mount(){
+  var host=document.getElementById('statsChartSwitcher');
+  if(!host||host.dataset.vkDropdownMounted)return;
+  var options=Array.prototype.filter.call(host.children,function(el){return el.matches&&el.matches('[data-chart]')});
+  if(!options.length)return;
+  host.dataset.vkDropdownMounted='1';
+  var menu=document.createElement('div');menu.id='vkGraphDropdownMenu';menu.setAttribute('role','group');menu.setAttribute('aria-label','Graphics styles');
+  options.forEach(function(option){menu.appendChild(option);});
+  if(window.MutationObserver){var observer=new MutationObserver(sync);observer.observe(menu,{subtree:true,attributes:true,attributeFilter:['class']});}
+  var trigger=document.createElement('button');trigger.type='button';trigger.className='vkGraphDropdownTrigger';trigger.id='vkGraphDropdownTrigger';trigger.setAttribute('aria-haspopup','true');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','vkGraphDropdownMenu');
+  trigger.innerHTML='<span><small>GRAPHICS · SELECT STYLE</small><strong id="vkGraphDropdownValue">'+selectedLabel()+'</strong></span><span class="vkGraphChevron" aria-hidden="true">⌄</span>';
+  host.appendChild(trigger);host.appendChild(menu);
+ }
+ function close(){var host=document.getElementById('statsChartSwitcher'),trigger=document.getElementById('vkGraphDropdownTrigger');if(host)host.classList.remove('vkGraphOpen');if(trigger)trigger.setAttribute('aria-expanded','false');}
+ function sync(){var value=document.getElementById('vkGraphDropdownValue');if(value)value.textContent=selectedLabel();}
+ function start(){mount();sync();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ window.addEventListener('click',function(e){
+  var trigger=e.target&&e.target.closest&&e.target.closest('#vkGraphDropdownTrigger');
+  if(trigger){e.preventDefault();var host=document.getElementById('statsChartSwitcher');if(!host)return;var open=!host.classList.contains('vkGraphOpen');host.classList.toggle('vkGraphOpen',open);trigger.setAttribute('aria-expanded',open?'true':'false');return;}
+  var option=e.target&&e.target.closest&&e.target.closest('#vkGraphDropdownMenu [data-chart]');
+  if(option){setTimeout(function(){sync();close();},0);return;}
+  if(!e.target.closest||!e.target.closest('#statsChartSwitcher'))close();
+ },true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ window.addEventListener('pageshow',function(){mount();sync();});
+})();
+</script>
+
+<style id="VK_STUDY_HISTORY_STYLE">
+#studyHistory .vk-history-card{padding:13px;margin-bottom:9px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--card2),var(--card))}
+#studyHistory .vk-history-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+#studyHistory .vk-history-title{font-size:13px;font-weight:900;min-width:0;overflow-wrap:anywhere}
+#studyHistory .vk-history-meta{font-size:10px;color:var(--muted);line-height:1.55;margin-top:5px}
+#studyHistory .vk-history-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#studyHistory .vk-history-actions .btn{font-size:10px;min-height:38px;padding:8px 10px}
+#vkHistoryModal{position:fixed;inset:0;z-index:10020;display:none;align-items:flex-end;justify-content:center;padding:12px;background:rgba(0,0,0,.78)}
+#vkHistoryModal.open{display:flex}
+#vkHistoryModal .vk-history-sheet{width:min(540px,100%);max-height:92dvh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card2);box-shadow:0 20px 60px #0009}
+#vkHistoryModal .vk-history-sheet h2{margin:0 0 10px}
+#vkHistoryModal .vk-history-preview{padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--in);margin:10px 0;font-size:12px;line-height:1.7}
+#vkHistoryModal .vk-history-audit{font-size:10px;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){#vkHistoryModal{align-items:center}}
+
+<style id="VK_HISTORY_DROPDOWN_NIGHT_INK_FINISH">
+#studyHistory .smartSelectWrap{position:relative;display:block;width:100%;min-width:0;z-index:1}
+#studyHistory .smartSelectWrap.open{z-index:10030}
+#studyHistory .smartSelectFace{min-height:46px;border:1px solid rgba(218,190,132,.28);border-radius:12px;background:linear-gradient(145deg,#17181d,#0d0e12);color:#eee3cb;box-shadow:inset 0 1px rgba(255,255,255,.04),0 5px 14px rgba(0,0,0,.18)}
+#studyHistory .smartSelectFace:after{color:#d9c18c}
+#studyHistory .smartSelectWrap.open .smartSelectFace{border-color:#d7b66e;box-shadow:0 0 0 3px rgba(215,182,110,.12)}
+#studyHistory .smartSelectMenu{max-height:min(280px,42vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(218,190,132,.28);border-radius:13px;background:linear-gradient(145deg,#17181d,#0b0c10);box-shadow:0 18px 42px rgba(0,0,0,.48);z-index:10031}
+#studyHistory .smartSelectWrap.opensUp .smartSelectMenu{top:auto;bottom:calc(100% + 6px)}
+#studyHistory .smartSelectOption{min-height:42px;padding:10px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c9cdd4;text-align:left;font-family:inherit;font-size:12px;line-height:1.35;font-weight:700}
+#studyHistory .smartSelectOption:hover,#studyHistory .smartSelectOption:focus-visible{border-color:rgba(215,182,110,.32);background:rgba(215,182,110,.08);outline:none}
+#studyHistory .smartSelectOption.selected{border-color:rgba(215,182,110,.38);background:linear-gradient(145deg,rgba(215,182,110,.17),rgba(16,17,22,.98));color:#f2dfb4}
+#studyHistory .smartSelectOption b{color:#e3c27e}
+@media(max-width:520px){#studyHistory .smartSelectFace{min-height:46px;font-size:11px}#studyHistory .smartSelectMenu{max-height:38vh}}
+@media(prefers-reduced-motion:reduce){#studyHistory .smartSelectMenu{animation:none!important}}
+</style>
+</style>
+<script id="VK_STUDY_HISTORY_TIME_CORRECTION_V1">
+(function(){
+ 'use strict';
+ if(window.__VK_STUDY_HISTORY_TIME_CORRECTION_V1__)return;
+ window.__VK_STUDY_HISTORY_TIME_CORRECTION_V1__=true;
+ var $=function(id){return document.getElementById(id)};
+ var d=function(){return window.data&&typeof window.data==='object'?window.data:null};
+ var esc=function(v){return String(v==null?'':v).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})};
+ var pad=function(n){return String(n).padStart(2,'0')};
+ var dayKey=function(date){var x=date instanceof Date?date:new Date(date);if(isNaN(x))return '';return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+ var mins=function(s){var n=Number(s&&(s.minutes!=null?s.minutes:s.min));return Number.isFinite(n)&&n>0?n:0};
+ var dateOf=function(s){var k=String(s&&s.day||'').slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(k))return k;var raw=s&&(s.startTime||s.start);if(raw){var dt=new Date(raw);if(!isNaN(dt))return dayKey(dt)}return ''};
+ var timerOf=function(s){var raw=String(s&&(s.timerType||s.timerMode||s.mode||s.type)||'').toLowerCase();if(raw==='revision'||raw==='custom')return 'custom';if(raw.indexOf('pomo')>=0)return 'pomodoro';if(raw.indexOf('exam')>=0)return 'exam';if(raw.indexOf('stop')>=0||raw==='sw')return 'stopwatch';if(raw.indexOf('flow')>=0)return 'flow';return raw||'unknown'};
+ var timerLabel=function(s){var t=timerOf(s);return ({flow:'Flow',custom:'Revision',pomodoro:'Pomodoro',exam:'Exam',stopwatch:'Stopwatch',unknown:'Not recorded'})[t]||t};
+ var fmt=function(m){m=Math.max(0,Math.round(Number(m)||0));return Math.floor(m/60)+'h '+pad(m%60)+'m'};
+ var sessions=function(){var x=d();return x&&Array.isArray(x.sessions)?x.sessions.filter(function(s){return !!s&&typeof s==='object'&&!Array.isArray(s)}):[]};
+ var findSession=function(id){return sessions().filter(function(s){return s&&String(s.id)===String(id)})};
+ var isActive=function(s){var t=d()&&d().timer;return !!(t&&t.sessionId&&String(t.sessionId)===String(s.id)&&['RUNNING','PAUSED'].indexOf(String(t.status||'').toUpperCase())>=0)};
+ var eligible=function(s){return !!(s&&s.id&&!s.deleted&&!s.cancelled&&!isActive(s)&&['completed','stopped','interrupted','recovered','finished','saved',''].indexOf(String(s.status||'').toLowerCase())>=0)};
+ var save=function(sessionId,expectedMinutes){try{var current=d();if(!current||!Array.isArray(current.sessions))throw new Error('Application session data is unavailable');var payload=JSON.stringify(current);if(typeof payload!=='string')throw new Error('Application data could not be serialised');localStorage.setItem('velkore_v2',payload);var stored=localStorage.getItem('velkore_v2');if(stored!==payload)throw new Error('Storage read-back did not match the saved payload');var check=JSON.parse(stored);if(sessionId!=null){var matches=(Array.isArray(check.sessions)?check.sessions:[]).filter(function(item){return item&&String(item.id)===String(sessionId)});if(matches.length!==1||Number(matches[0].minutes!=null?matches[0].minutes:matches[0].min)!==Number(expectedMinutes))throw new Error('Saved session verification failed');if(Number(check.xpTotal||0)!==Number(current.xpTotal||0))throw new Error('Saved XP balance verification failed');}return true}catch(e){console.error('[VELKORE History] Persistent save verification failed:',e);return false}};
+ var refresh=function(){var calls=['renderAll','renderDash','renderStats','renderGoal','renderXP','renderTodayQueue','renderPlan','renderTasks','renderChapterStats','renderTracker','renderAnalytics','renderFinalStatsOverview','renderFinalChapterStats','paintSubject','renderFinalChapterStats'];calls.forEach(function(name){try{if(typeof window[name]==='function')window[name]()}catch(e){console.warn('[VELKORE History] refresh '+name,e)}});try{if(typeof window.renderBoard==='function')window.renderBoard()}catch(e){};};
+ function injectModal(){if($('vkHistoryModal'))return;var el=document.createElement('div');el.id='vkHistoryModal';el.innerHTML='<div class="vk-history-sheet" role="dialog" aria-modal="true" aria-labelledby="vkHistoryModalTitle"><div id="vkHistoryModalBody"></div></div>';document.body.appendChild(el);el.addEventListener('click',function(e){if(e.target===el)closeModal()})}
+ function closeModal(){var m=$('vkHistoryModal');if(m)m.classList.remove('open')}
+ function showModal(html){injectModal();$('vkHistoryModalBody').innerHTML=html;$('vkHistoryModal').classList.add('open')}
+ function historyFor(s){return Array.isArray(s.correctionHistory)?s.correctionHistory:[]}
+ function xpPaid(session){var x=d(),sid=String(session.id),prefix='focus-reconcile-'+sid+'-';return (Array.isArray(x.xpEvents)?x.xpEvents:[]).reduce(function(total,e){if(!e)return total;var ref=String(e.refId||'');if((e.type==='focus'&&ref===sid)||(e.type==='focus_adjustment'&&ref.indexOf(prefix)===0)||(e.type==='focus_correction'&&String(e.sessionId||'')===sid))return total+Number(e.amount||0);return total},0)}
+ function xpFor(m){return Math.max(0,Math.floor(Number(m)||0)*2)}
+ function value(id,fallback){var el=$(id);return el&&el.value!=null?String(el.value):fallback}
+ function renderFilters(){
+   var sub=$('vkHistorySubject');if(!sub)return;
+   var old=sub.value,names=Array.from(new Set(sessions().map(function(s){return String(s.subject||'General')}))).sort();
+   sub.innerHTML='<option value="all">All subjects</option>'+names.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
+   if(names.indexOf(old)>=0)sub.value=old;
+   if(typeof window.vkDecorateSelect==='function')window.vkDecorateSelect(sub);
+ }
+ function filtered(){
+   var q=value('vkHistorySearch','').trim().toLowerCase(),range=value('vkHistoryRange','all'),subject=value('vkHistorySubject','all'),timer=value('vkHistoryTimer','all'),from=value('vkHistoryFrom',''),to=value('vkHistoryTo','');
+   var now=dayKey(new Date()),y=new Date();y.setDate(y.getDate()-1);var yesterday=dayKey(y),cut=null;
+   if(range==='7'||range==='30'){var dt=new Date();dt.setDate(dt.getDate()-Number(range)+1);cut=dayKey(dt)}
+   return sessions().filter(function(s){
+     try{
+       if(s.deleted||s.cancelled)return false;
+       var day=dateOf(s);
+       if(range==='today'&&day!==now)return false;
+       if(range==='yesterday'&&day!==yesterday)return false;
+       if(cut&&(!day||day<cut||day>now))return false;
+       if(range==='custom'&&((from&&(!day||day<from))||(to&&(!day||day>to))))return false;
+       if(subject!=='all'&&String(s.subject||'General')!==subject)return false;
+       if(timer!=='all'&&timerOf(s)!==timer)return false;
+       if(q){var hay=[s.subject,s.chapter,s.topic,s.topics,s.note,s.goal,s.subtopic,Array.isArray(s.topicList)?s.topicList.join(' '):'',Array.isArray(s.subtopics)?s.subtopics.join(' '):''].join(' ').toLowerCase();if(hay.indexOf(q)<0)return false;}
+       return true;
+     }catch(recordError){console.warn('[VELKORE History] Skipped malformed session during filtering',recordError);return false;}
+   }).sort(function(a,b){
+     function stamp(s){var v=Number(s.endTime||s.completedAt||s.updatedAt||s.startTime||0);return Number.isFinite(v)?v:0;}
+     var aa=stamp(a),bb=stamp(b);if(aa&&bb)return bb-aa;return dateOf(b).localeCompare(dateOf(a));
+   });
+ }
+ function safeTime(value){if(value==null||value==='')return '';var dt=new Date(value);return Number.isNaN(dt.getTime())?'':dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});}
+ function render(){
+   var list=$('vkHistoryList');if(!list)return;
+   try{
+     var all=sessions(),rows=filtered(),total=rows.reduce(function(a,s){return a+mins(s)},0),corrected=rows.filter(function(s){return historyFor(s).length>0}).length;
+     var count=$('vkHistoryCount'),minutes=$('vkHistoryMinutes'),corrections=$('vkHistoryCorrected');
+     if(count)count.textContent=String(rows.length);if(minutes)minutes.textContent=fmt(total);if(corrections)corrections.textContent=String(corrected);
+     if(!all.length){list.innerHTML='<div class="card empty">No saved study sessions are available yet. Completed sessions will appear here.</div>';return;}
+     if(!rows.length){list.innerHTML='<div class="card empty">No saved sessions match these filters. Try clearing the filters.</div>';return;}
+     list.innerHTML=rows.map(function(s){
+       try{
+         var day=dateOf(s)||'Date unavailable',start=safeTime(s.startTime),end=safeTime(s.endTime),topics=Array.isArray(s.topicList)?s.topicList.join(', '):(s.topic||s.topics||''),subtopics=Array.isArray(s.subtopics)?s.subtopics.join(', '):(s.subtopic||''),status=s.status||'saved',sid=s.id==null?'':String(s.id),canIdentify=!!sid;
+         var actions=canIdentify?'<button class="btn" data-vk-detail="'+esc(sid)+'" type="button">VIEW DETAILS</button><button class="btn" data-vk-edit="'+esc(sid)+'" type="button" '+(eligible(s)?'':'disabled')+'>EDIT TIME</button><button class="btn" data-vk-edit="'+esc(sid)+'" type="button" '+(eligible(s)?'':'disabled')+'>I FORGOT TO STOP</button>':'<span class="mini">Details unavailable: session ID missing.</span>';
+         return '<article class="vk-history-card"><div class="vk-history-top"><div style="min-width:0"><div class="vk-history-title">'+esc(s.subject||'General')+' · '+esc(s.chapter||'Study session')+'</div><div class="vk-history-meta">'+esc(day)+(start?' · '+esc(start):'')+(end?' – '+esc(end):'')+'<br>'+esc(timerLabel(s))+' · '+esc(status)+' · '+esc(fmt(mins(s)))+(topics?'<br>'+esc(topics):'')+(subtopics?'<br>'+esc(subtopics):'')+'</div></div><span class="pill">'+esc(fmt(mins(s)))+'</span></div><div class="vk-history-actions">'+actions+'</div></article>';
+       }catch(recordError){console.warn('[VELKORE History] Skipped malformed session during rendering',recordError);return '';}
+     }).join('')||'<div class="card empty">Some session records could not be displayed. Other valid records remain available.</div>';
+   }catch(err){
+     console.error('[VELKORE History] Rendering failed',err);
+     list.innerHTML='<div class="card empty"><b>Study History could not be rendered.</b><p class="muted">Your saved study data has not been reset. Return to More and reopen History, or refresh VELKORE.</p><button class="btn" type="button" id="vkHistoryRetry">RETRY LOADING</button></div>';
+     var retry=$('vkHistoryRetry');if(retry)retry.onclick=function(){renderFilters();render();};
+   }
+ }
+ function details(id){var matches=findSession(id);if(matches.length!==1){notify('Session ID is missing or duplicated. No changes are allowed.');return}var s=matches[0],aud=historyFor(s);showModal('<h2 id="vkHistoryModalTitle">Session details</h2><p class="muted">'+esc(s.subject||'General')+' · '+esc(s.chapter||'—')+'</p><div class="vk-history-preview"><b>Recorded duration:</b> '+esc(fmt(mins(s)))+'<br><b>Date:</b> '+esc(dateOf(s)||'Unavailable')+'<br><b>Timer:</b> '+esc(timerLabel(s))+'<br><b>Status:</b> '+esc(s.status||'saved')+'<br><b>Session ID:</b> '+esc(s.id)+'</div><h2>Correction history</h2>'+(aud.length?aud.slice().reverse().map(function(a){return '<div class="vk-history-audit">'+esc(new Date(a.at||0).toLocaleString('en-IN'))+' · '+esc(fmt(a.fromMinutes))+' → '+esc(fmt(a.toMinutes))+' · '+(Number(a.xpAdjustment)>=0?'+':'')+Number(a.xpAdjustment||0)+' XP</div>'}).join(''):'<div class="empty">No corrections recorded.</div>')+'<div class="vk-history-actions"><button class="primary" id="vkDetailEdit" type="button" '+(eligible(s)?'':'disabled')+'>EDIT TIME</button><button class="btn" id="vkModalClose" type="button">CLOSE</button></div>');$('vkModalClose').onclick=closeModal;if($('vkDetailEdit'))$('vkDetailEdit').onclick=function(){edit(id)}}
+ function notify(msg){if(typeof window.toast==='function')window.toast(msg);else alert(msg)}
+ function edit(id){var matches=findSession(id);if(matches.length!==1){notify('Session ID is missing or duplicated.');return}var s=matches[0];if(!eligible(s)){notify('This session is not eligible for historical editing.');return}var original=mins(s),h=Math.floor(original/60),m=Math.round(original%60);if(m>=60){h++;m=0}var oldXp=xpPaid(s),targetXp=xpFor(original);showModal('<h2 id="vkHistoryModalTitle">Correct recorded time</h2><p class="muted">'+esc(s.subject||'General')+' · '+esc(dateOf(s)||'Date unavailable')+' · '+esc(timerLabel(s))+'</p><div class="vk-history-preview"><b>Original duration</b><br>'+esc(fmt(original))+'<br><span class="muted">Original session record remains unchanged until confirmation.</span></div><div class="grid"><div class="field"><label for="vkCorrectHours">Actual hours</label><input id="vkCorrectHours" type="number" min="0" max="24" step="1" inputmode="numeric" value="'+h+'"/></div><div class="field"><label for="vkCorrectMinutes">Additional minutes</label><input id="vkCorrectMinutes" type="number" min="0" max="59" step="1" inputmode="numeric" value="'+m+'"/></div></div><div class="vk-history-preview" id="vkCorrectionPreview"></div><p class="mini">XP uses VELKORE’s existing 2 XP per whole recorded minute rule. Existing independent bonuses are not changed.</p><div class="vk-history-actions"><button class="primary" id="vkCorrectionSave" type="button">CONFIRM &amp; SAVE</button><button class="btn" id="vkCorrectionCancel" type="button">CANCEL</button></div>');
+ function read(){var hv=$('vkCorrectHours').value,mv=$('vkCorrectMinutes').value;if(hv===''||mv===''||!/^[0-9]+$/.test(hv)||!/^[0-9]+$/.test(mv))return null;var hh=Number(hv),mm=Number(mv);if(!Number.isSafeInteger(hh)||!Number.isSafeInteger(mm)||hh<0||hh>24||mm<0||mm>59||hh*60+mm>1440)return null;return hh*60+mm}
+ function preview(){var v=read(),box=$('vkCorrectionPreview');if(v===null){box.textContent='Enter valid hours (0–24) and minutes (0–59). Maximum duration: 24 hours.';return}var xp=xpFor(v),delta=xp-oldXp;box.innerHTML='<b>Corrected duration:</b> '+esc(fmt(v))+'<br><b>Time adjustment:</b> '+(v-original>=0?'+':'')+esc(fmt(Math.abs(v-original)))+(v<original?' reduction':' increase')+'<br><b>Current session XP:</b> '+oldXp+'<br><b>Corrected session XP:</b> '+xp+'<br><b>XP adjustment:</b> '+(delta>=0?'+':'')+delta}
+ $('vkCorrectHours').addEventListener('input',preview);$('vkCorrectMinutes').addEventListener('input',preview);preview();$('vkCorrectionCancel').onclick=closeModal;$('vkCorrectionSave').onclick=function(){var saveButton=$('vkCorrectionSave');if(saveButton.disabled)return;var v=read();if(v===null){notify('Invalid duration. Use 0–24 hours and 0–59 minutes.');return}if(v===0&&!s.allowZeroDuration){notify('Zero duration is not permitted for this saved session.');return}var fresh=findSession(id);if(fresh.length!==1||fresh[0]!==s||!eligible(s)){notify('Session changed or is no longer eligible. Reload the history and try again.');return}var before;try{before=JSON.stringify(d());if(typeof before!=='string')throw new Error('Snapshot serialisation returned no data')}catch(snapshotError){console.error('[VELKORE History] Could not create a safe pre-save snapshot:',snapshotError);notify('Save could not start because application data could not be safely prepared. No changes were made.');return}var from=mins(s),oldPaid=xpPaid(s),desired=xpFor(v),adjustment=desired-oldPaid,tx='time-correction-'+String(id)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);saveButton.disabled=true;saveButton.textContent='SAVING…';try{var now=Date.now(),audit=historyFor(s).slice();audit.push({id:tx,transactionId:tx,at:now,fromMinutes:from,toMinutes:v,differenceMinutes:v-from,xpAdjustment:adjustment});s.minutes=v;if(Object.prototype.hasOwnProperty.call(s,'min'))s.min=v;if(Object.prototype.hasOwnProperty.call(s,'seconds'))s.seconds=v*60;if(Object.prototype.hasOwnProperty.call(s,'activeDurationMs'))s.activeDurationMs=v*60000;s.correctionHistory=audit;s.lastCorrectedAt=now;s.lastCorrectionId=tx;if(adjustment!==0){if(!Array.isArray(d().xpEvents))d().xpEvents=[];d().xpEvents.push({id:tx,ts:now,amount:adjustment,reason:'Study duration correction · '+String(id),type:'focus_correction',refId:tx,sessionId:String(id),correctionId:tx});d().xpTotal=Math.max(0,Number(d().xpTotal||0)+adjustment)}if(!save(id,v))throw new Error('Persistent save or read-back verification failed');closeModal();render();refresh();notify('Session corrected, verified and saved.');}catch(err){try{var restored=JSON.parse(before);Object.keys(d()).forEach(function(k){delete d()[k]});Object.keys(restored).forEach(function(k){d()[k]=restored[k]});if(!save())console.error('[VELKORE History] in-memory rollback completed, but storage rollback could not be verified.')}catch(rollbackErr){console.error('[VELKORE History] rollback failed',rollbackErr)}console.error('[VELKORE History] correction failed',err);saveButton.disabled=false;saveButton.textContent='CONFIRM & SAVE';notify('Save failed. Your previous session data was restored where storage permitted. Check available device storage and retry.')}}}
+ function forcePage(id){
+   var target=$(id);if(!target){console.error('[VELKORE History] Missing page element:',id);return false;}
+   try{
+     if(typeof window.setPage==='function')window.setPage(id);
+     else{
+       document.querySelectorAll('.page').forEach(function(page){page.classList.toggle('active',page===target);});
+       document.querySelectorAll('nav button[data-page]').forEach(function(button){button.classList.toggle('active',button.getAttribute('data-page')===id);});
+     }
+     // Keep the history page in the same main-page layout as every other page.
+     target.style.removeProperty('display');
+     target.setAttribute('aria-hidden','false');
+     var main=document.querySelector('body > main');if(main)main.scrollTop=0;
+     if(id==='studyHistory'){
+       try{renderFilters();render();}catch(renderError){console.error('[VELKORE History] Open render failed',renderError);var host=$('vkHistoryList');if(host)host.innerHTML='<div class="card empty">History opened, but records could not be loaded. Your saved data remains unchanged. Refresh and retry.</div>';}
+     }
+     return true;
+   }catch(navError){
+     console.error('[VELKORE History] Navigation failed',navError);
+     target.classList.add('active');target.setAttribute('aria-hidden','false');
+     var host=$('vkHistoryList');if(host)host.innerHTML='<div class="card empty">Navigation encountered an error. Your study data has not been changed.</div>';
+     return false;
+   }
+ }
+ function bind(){var open=$('vkOpenStudyHistory');if(open&&!open.dataset.vkBound){open.dataset.vkBound='1';open.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}forcePage('studyHistory')}}var back=$('vkHistoryBack');if(back&&!back.dataset.vkBound){back.dataset.vkBound='1';back.onclick=function(e){if(e){e.preventDefault();e.stopPropagation()}forcePage('more')}}['vkHistorySearch','vkHistoryRange','vkHistorySubject','vkHistoryTimer','vkHistoryFrom','vkHistoryTo'].forEach(function(id){var el=$(id);if(el&&!el.dataset.vkBound){el.dataset.vkBound='1';el.addEventListener('input',render);el.addEventListener('change',render)}});var clear=$('vkHistoryClear');if(clear&&!clear.dataset.vkBound){clear.dataset.vkBound='1';clear.onclick=function(){[['vkHistorySearch',''],['vkHistoryRange','all'],['vkHistorySubject','all'],['vkHistoryTimer','all'],['vkHistoryFrom',''],['vkHistoryTo','']].forEach(function(pair){var el=$(pair[0]);if(el){el.value=pair[1];el.dispatchEvent(new Event('change',{bubbles:true}));}});render()}}var list=$('vkHistoryList');if(list&&!list.dataset.vkBound){list.dataset.vkBound='1';list.addEventListener('click',function(e){var editBtn=e.target.closest('[data-vk-edit]'),detailBtn=e.target.closest('[data-vk-detail]');if(editBtn)edit(editBtn.getAttribute('data-vk-edit'));else if(detailBtn)details(detailBtn.getAttribute('data-vk-detail'))})}}
+ function start(){injectModal();bind();['vkHistoryRange','vkHistorySubject','vkHistoryTimer'].forEach(function(id){var el=$(id);if(el&&typeof window.vkDecorateSelect==='function')window.vkDecorateSelect(el)});renderFilters();render();document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
+
 
