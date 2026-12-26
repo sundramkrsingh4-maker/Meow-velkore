@@ -10,7 +10,7 @@
 <meta content="#09050b" name="theme-color"/>
 <meta content="VELKORE — Class 10 CBSE Study Command Center" name="description"/>
 <title>VELKORE</title>
-<meta content="7.4-trophy-room-2-advanced-legacy-vault" name="velkore-build"/>
+<meta content="8.0-session-history-xp-streak-hhmmss" name="velkore-build"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="VELKORE" name="apple-mobile-web-app-title"/>
@@ -350,38 +350,38 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <button class="btn" data-mode="exam">EXAM</button>
 <button class="btn" data-mode="stopwatch">STOPWATCH</button>
 </div>
-<div class="time" id="time">25:00</div>
+<div class="time" id="time">00:25:00</div>
 <div id="flowEditWrap" style="display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 2px">
 <label class="mini" for="flowMins" style="margin:0">Minutes</label>
 <input id="flowMins" max="240" min="1" step="1" style="width:92px;text-align:center;font-weight:800" type="number" value="25"/>
 </div>
-<div id="examSetup" class="examSetup" hidden>
-  <div class="grid2">
-    <div class="field"><label for="examSubject">Exam subject</label>
-      <select id="examSubject">
-        <option value="English" selected>English</option>
-        <option value="Hindi">Hindi</option>
-        <option value="Science">Science</option>
-        <option value="Maths">Maths</option>
-        <option value="SST">SST</option>
-        <option value="Computer Application">Computer Application</option>
-        <option value="Information Technology">Information Technology</option>
-        <option value="Artificial Intelligence">Artificial Intelligence</option>
-      </select>
-    </div>
-    <div class="field"><label for="examDuration">Exam duration</label>
-      <select id="examDuration">
-        <option value="3600">1 Hour</option>
-        <option value="5400">1 Hour 30 Minutes</option>
-        <option value="7200">2 Hours</option>
-        <option value="9000">2 Hours 30 Minutes</option>
-        <option value="10800" selected>3 Hours</option>
-        <option value="11700">3 Hours 15 Minutes</option>
-      </select>
-    </div>
-  </div>
-  <div class="examPreview" id="examPreview">English · 03:00:00</div>
-  <p class="mini">Selecting an option does not start the timer. Press START when ready.</p>
+<div class="examSetup" hidden="" id="examSetup">
+<div class="grid2">
+<div class="field"><label for="examSubject">Exam subject</label>
+<select id="examSubject">
+<option selected="" value="English">English</option>
+<option value="Hindi">Hindi</option>
+<option value="Science">Science</option>
+<option value="Maths">Maths</option>
+<option value="SST">SST</option>
+<option value="Computer Application">Computer Application</option>
+<option value="Information Technology">Information Technology</option>
+<option value="Artificial Intelligence">Artificial Intelligence</option>
+</select>
+</div>
+<div class="field"><label for="examDuration">Exam duration</label>
+<select id="examDuration">
+<option value="3600">1 Hour</option>
+<option value="5400">1 Hour 30 Minutes</option>
+<option value="7200">2 Hours</option>
+<option value="9000">2 Hours 30 Minutes</option>
+<option selected="" value="10800">3 Hours</option>
+<option value="11700">3 Hours 15 Minutes</option>
+</select>
+</div>
+</div>
+<div class="examPreview" id="examPreview">English · 03:00:00</div>
+<p class="mini">Selecting an option does not start the timer. Press START when ready.</p>
 </div>
 <div hidden="" id="focusNowCard"></div>
 <small id="timerStatus">Ready</small>
@@ -407,7 +407,6 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <div class="field"><label>Session note</label><input id="sessionGoal" maxlength="140" placeholder="Kya padha / page / exercise"/></div>
 <div class="row vkFocusActions" style="margin:8px 0">
 <button class="btn" id="switchSubjectBtn" type="button">SWITCH SUBJECT</button>
-
 </div>
 <div class="grid3" id="quickMins">
 <button class="btn quick" data-min="25" type="button">25 MIN</button>
@@ -417,7 +416,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <div class="field" id="customMinsRow" style="display:none;margin-top:10px">
 <label>Custom minutes</label>
 <div class="row">
-<input id="customMins" max="1440" min="1" step="1" inputmode="numeric" placeholder="45" type="number" value="45"/>
+<input id="customMins" inputmode="numeric" max="1440" min="1" placeholder="45" step="1" type="number" value="45"/>
 <button class="btn" id="applyCustomMins" type="button">SET</button>
 </div>
 </div>
@@ -705,7 +704,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <section class="page" id="songs">
 <div class="eyebrow">Focus sanctuary</div><h1>Songs</h1>
 <div class="card" id="vkSongsPlayerCard" style="padding:8px;overflow:hidden;border-radius:18px">
-  <iframe id="vkSongsFrame" title="Songs" data-src="https://hq.cinemaz.workers.dev" style="display:block;width:100%;height:min(72vh,760px);min-height:520px;border:0;border-radius:12px;background:var(--bg)" loading="lazy" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+<iframe allow="autoplay; fullscreen; encrypted-media; picture-in-picture" data-src="https://hq.cinemaz.workers.dev" id="vkSongsFrame" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:min(72vh,760px);min-height:520px;border:0;border-radius:12px;background:var(--bg)" title="Songs"></iframe>
 </div>
 </section>
 <section class="page" id="more">
@@ -740,10 +739,8 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 </div>
 <button class="primary" id="saveGoal" type="button">SAVE GOAL → DASHBOARD</button>
 </div>
-
 <button class="primary" id="applyCustom" type="button">APPLY CUSTOM</button>
-</div>
-</div>
+</section></main></div>
 <div class="card chiApiBox">
 <div class="row" style="align-items:center">
 <div style="flex:1"><h2 style="margin-bottom:3px">Chikara AI Engine</h2><div class="chiApiBadge" id="chiApiBadge">OFFLINE BRAIN</div></div>
@@ -802,7 +799,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <h2>Data</h2>
 <div class="grid">
 <button class="btn" id="backupBtn" type="button">BACKUP JSON</button>
-<button class="btn" id="restoreBtn" type="button">RESTORE</button>
+<button class="btn" id="restoreBtn" type="button">RESTORE JSON</button>
 </div>
 <input accept="application/json" id="restoreFile" style="display:none" type="file"/>
 <button class="btn" id="resetBtn2" style="width:100%;margin-top:8px" type="button">RESET STUDY DATA</button>
@@ -817,13 +814,11 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <div class="card" id="velkoreDeveloperFooter" style="text-align:center;padding:13px;margin-top:14px">
 <div class="muted" style="font-size:10px;line-height:1.8">DEVELOPER: SUNDRAM KUMAR</div>
 <div style="margin-top:9px;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--muted)">CONTACT</div>
-<a class="vkInstagramContact" href="https://www.instagram.com/sundram_kr._/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile sundram_kr._">
-<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.7" r="1.15" fill="currentColor"/></svg>
+<a aria-label="Open Instagram profile sundram_kr._" class="vkInstagramContact" href="https://www.instagram.com/sundram_kr._/" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" focusable="false" height="19" viewbox="0 0 24 24" width="19"><rect fill="none" height="18" rx="5" stroke="currentColor" stroke-width="1.8" width="18" x="3" y="3"></rect><circle cx="12" cy="12" fill="none" r="4" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.6" cy="6.7" fill="currentColor" r="1.15"></circle></svg>
 <span>sundram_kr._</span>
 </a>
 </div>
-</section>
-</main>
 <nav>
 <button class="active" data-page="focus" type="button"><span class="ico">◉</span>FOCUS</button>
 <button data-page="stats" type="button"><span class="ico">⌁</span>STATS</button>
@@ -868,7 +863,6 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <div class="xpPop" id="xpPop"><span id="xpPopTitle">XP</span><b id="xpPopAmt">+0</b><span class="muted" id="xpPopSub">Nice</span></div>
 <div class="modal" id="detailModal"><div class="sheet" id="detailSheet"></div></div>
 <div class="modal" id="chiSheet"><div class="sheet" id="chiSheetBody"></div></div>
-</div>
 <script>
 (function(){
 'use strict';
@@ -1247,14 +1241,16 @@ function formatRevisionClock(totalSeconds){
   const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),r=sec%60;
   return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');
 }
+window.toHHMMSS = formatRevisionClock;
+window.vkToHHMMSS = formatRevisionClock;
 function paintTimeDisplay(){
   const t=data.timer;
   if(!t||t.status==='IDLE'){
-    if(t&&t.mode==='stopwatch'){$('#time').textContent='00:00';}
+    if(t&&t.mode==='stopwatch'){$('#time').textContent='00:00:00';}
     else {
       const m=Number(t&&t.plannedMinutes?t.plannedMinutes:25)||25;
       const sec=Math.round(m*60);
-      $('#time').textContent=t&&t.mode==='custom'?formatRevisionClock(sec):String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+      $('#time').textContent=formatRevisionClock(sec);
       const fm=document.getElementById('flowMins'); if(fm && (!t||t.mode!=='custom') && document.activeElement!==fm) fm.value=String(Math.max(1,Math.round(m)));
     }
     document.title='VELKORE';
@@ -1272,11 +1268,7 @@ function paintTimeDisplay(){
     elapsedMs=Math.max(0,(t.plannedMinutes||25)*60000-done);
   }
   const totalSec=Math.max(0,Math.floor(elapsedMs/1000));
-  const h=Math.floor(totalSec/3600),m=Math.floor((totalSec%3600)/60),s=totalSec%60;
-  let txt;
-  if(t.mode==='custom') txt=formatRevisionClock(totalSec);
-  else if(t.mode==='stopwatch'&&h>0) txt=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-  else txt=String(Math.floor(totalSec/60)).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const txt=formatRevisionClock(totalSec);
   $('#time').textContent=txt;
   if(t.status==='RUNNING') document.title=txt+' • VELKORE';
   else document.title='VELKORE';
@@ -5501,14 +5493,14 @@ setTimeout(paint,300);setTimeout(paint,1000);
 @media(prefers-reduced-motion:reduce){#vkTrophyRoom .vk-tr-picker-chevron,#vkTrophyRoom .vk-tr-picker-menu{animation:none!important;transition:none!important}}
 
 </style>
-<div id="vkTrophyRoom" role="dialog" aria-modal="true" aria-label="VELKORE Achievement Trophy Room">
- <div class="vk-tr-wrap">
-  <header class="vk-tr-top"><div><div class="vk-tr-brand">VELKORE <span style="color:#c7cdd5">/ TROPHY ROOM</span></div><div class="vk-tr-kicker">YOUR DISCIPLINE. YOUR LEGACY.</div></div><button class="vk-tr-close" id="vkTrophyClose" type="button">← DASHBOARD</button></header>
-  <section class="vk-tr-hero"><div class="vk-tr-crown" aria-hidden="true">♛</div><div class="vk-tr-kicker">CURRENT RANK</div><div class="vk-tr-rank" id="vkTRRank">Initiate</div><div class="vk-tr-sub" id="vkTRLevelLine">Level 1 · Your journey starts here</div><div class="vk-tr-metrics"><div class="vk-tr-metric"><b id="vkTRXP">0</b><span>Total XP</span></div><div class="vk-tr-metric"><b id="vkTRSessions">0</b><span>Sessions</span></div><div class="vk-tr-metric"><b id="vkTRHours">0h</b><span>Study time</span></div></div><div class="vk-tr-progress"><i id="vkTRProgress" style="width:0%"></i></div><div class="vk-tr-progress-label" id="vkTRNext">100 XP to next level</div></section>
-  <div class="vk-tr-section"><h2>Achievement Collection</h2><span id="vkTRUnlockedCount">0 unlocked</span></div>
-  <div class="vk-tr-grid" id="vkTRAchievements"></div>
-  <p class="vk-tr-note">Achievements are calculated from your existing VELKORE records. No sessions, XP, levels or streaks are reset or re-awarded by opening this room.</p>
- </div>
+<div aria-label="VELKORE Achievement Trophy Room" aria-modal="true" id="vkTrophyRoom" role="dialog">
+<div class="vk-tr-wrap">
+<header class="vk-tr-top"><div><div class="vk-tr-brand">VELKORE <span style="color:#c7cdd5">/ TROPHY ROOM</span></div><div class="vk-tr-kicker">YOUR DISCIPLINE. YOUR LEGACY.</div></div><button class="vk-tr-close" id="vkTrophyClose" type="button">← DASHBOARD</button></header>
+<section class="vk-tr-hero"><div aria-hidden="true" class="vk-tr-crown">♛</div><div class="vk-tr-kicker">CURRENT RANK</div><div class="vk-tr-rank" id="vkTRRank">Initiate</div><div class="vk-tr-sub" id="vkTRLevelLine">Level 1 · Your journey starts here</div><div class="vk-tr-metrics"><div class="vk-tr-metric"><b id="vkTRXP">0</b><span>Total XP</span></div><div class="vk-tr-metric"><b id="vkTRSessions">0</b><span>Sessions</span></div><div class="vk-tr-metric"><b id="vkTRHours">0h</b><span>Study time</span></div></div><div class="vk-tr-progress"><i id="vkTRProgress" style="width:0%"></i></div><div class="vk-tr-progress-label" id="vkTRNext">100 XP to next level</div></section>
+<div class="vk-tr-section"><h2>Achievement Collection</h2><span id="vkTRUnlockedCount">0 unlocked</span></div>
+<div class="vk-tr-grid" id="vkTRAchievements"></div>
+<p class="vk-tr-note">Achievements are calculated from your existing VELKORE records. No sessions, XP, levels or streaks are reset or re-awarded by opening this room.</p>
+</div>
 </div>
 <script id="VK_TROPHY_ROOM_INTEGRATION">
 (function(){
@@ -5615,7 +5607,6 @@ setTimeout(paint,300);setTimeout(paint,1000);
  window.openVELKORETrophyRoom=open;window.closeVELKORETrophyRoom=close;window.renderVELKORETrophyRoom=render;window.VK_TROPHY_CATALOG=catalog.map(function(a){return {id:a.id,name:a.name,category:a.cat,rarity:a.rarity,requirement:a.req};});
 })();
 </script>
-
 <script id="VK_PHOENIX_MONTHLY_REPORT_REPAIR">
 (function(){
 'use strict';
@@ -5663,7 +5654,6 @@ function init(){ensurePicker();addMonthlyButton();syncPicker();}
 init();var root=document.getElementById('stats')||document.body;var mo=new MutationObserver(function(){ensurePicker();addMonthlyButton();});mo.observe(root,{childList:true,subtree:true});document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('#vkMonthPrev,#vkMonthNext,#vkMonthThis'))setTimeout(syncPicker,0);},true);window.addEventListener('pageshow',syncPicker);window.vkMonthlyPdf=monthlyPdf;
 })();
 </script>
-
 </body>
 </html>
 <!-- VELKORE FINAL INTEGRATION PATCH -->
@@ -7308,9 +7298,8 @@ window.vkGo=function(kind,id,minsArg){
       startedAt:Date.now()
     };
     persist(true);
-    const mm=Math.floor(mins), ss=Math.round((mins-mm)*60);
     const timeEl=document.getElementById('time');
-    if(timeEl) timeEl.textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+    if(timeEl) timeEl.textContent=formatRevisionClock(Math.round(mins*60));
     const st=document.getElementById('timerStatus');
     if(st) st.textContent=String(subject).toUpperCase()+' IN PROGRESS';
     const sb=document.getElementById('startBtn');
@@ -18163,7 +18152,6 @@ setInterval(function(){
 <!-- VK_AUDIO_ONCE_PER_PAGE_LOAD: play each of the three audios once in sequence; refresh resets the sequence -->
 <!-- VK_AUDIO_HARD_ONCE_PER_LOAD_FINAL: each coordinated audio can successfully start once until refresh -->
 <!-- Replaced by the single strict VELKORE audio controller -->
-
 <!-- VK_AUDIO_SINGLE_CONTROLLER: explicit user gesture only; each track once until refresh -->
 <script id="VK_AUDIO_SINGLE_CONTROLLER">
 (function(){
@@ -18271,7 +18259,6 @@ setInterval(function(){
   else init();
 })();
 </script>
-
 <!-- USER REQUEST: third Padhai audio disabled/removed until a replacement is supplied. -->
 <script id="VK_DISABLE_THIRD_AUDIO_UNTIL_REPLACED">
 (function(){
@@ -18290,8 +18277,6 @@ setInterval(function(){
   };
 })();
 </script>
-
-
 <script>
 /* VELKORE Songs availability: always accessible; no daily-goal dependency. */
 (function(){
@@ -18319,7 +18304,6 @@ setInterval(function(){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true}); else bind();
 })();
 </script>
-
 <!-- VELKORE PATCH: keep all seven bottom navigation items on one row; style Songs shell with native theme tokens only. -->
 <style id="vk-seven-nav-and-songs-theme-fix">
 nav{
@@ -18381,10 +18365,6 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
   keepSeven();
 })();
 </script>
-
-
-
-
 <script id="VELKORE_DATA_INTEGRITY_PATCH_V1">
 (function(){
   'use strict';
@@ -18612,7 +18592,6 @@ nav .ico{font-size:15px !important;margin-bottom:1px !important;line-height:1.1}
   modeUI(tmr().mode||'flow');previewExam();
 })();
 </script>
-
 <script id="VELKORE_CRITICAL_QUEUE_WEEK_LEVEL_PATCH_V1">
 (function(){
 'use strict';
@@ -18782,9 +18761,6 @@ if(typeof grantBase==='function'&&!grantBase.__vkLevelWatch){
 }
 })();
 </script>
-
-
-
 <!-- VELKORE EVENT HORIZON: additive focus surface; existing timer/session engine remains authoritative. -->
 <style id="VK_EVENT_HORIZON_STYLE">
 #vkEventHorizon{--eh-gold:#e6c98e;--eh-gold2:#a9854d;--eh-silver:#d8dee6;--eh-muted:#8f98a4;position:fixed;inset:0;z-index:100000;display:none;overflow:auto;overscroll-behavior:contain;color:#f5f1e9;background:radial-gradient(ellipse at 50% 42%,rgba(190,150,79,.10),transparent 26%),radial-gradient(ellipse at 50% 45%,#111217 0%,#08090d 43%,#030406 100%);font-family:Inter,system-ui,-apple-system,sans-serif;padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box}
@@ -18800,21 +18776,21 @@ if(typeof grantBase==='function'&&!grantBase.__vkLevelWatch){
 
 #vkEventHorizon .eh-dock{position:relative;z-index:5;pointer-events:auto}#vkEventHorizon .eh-dock .eh-btn{position:relative;z-index:6;pointer-events:auto}#vkEventHorizon .eh-disk,#vkEventHorizon .eh-hud,#vkEventHorizon .eh-orbit{pointer-events:none}
 </style>
-<div id="vkEventHorizon" role="dialog" aria-modal="true" aria-label="VELKORE Event Horizon cosmic focus interface" data-state="IDLE">
- <header class="eh-top"><div><div class="eh-brand">VELKORE <span>EVENT HORIZON</span></div><div class="eh-eyebrow">COSMIC FOCUS ENVIRONMENT · SOVEREIGN SERIES</div></div><button type="button" class="eh-btn eh-exit" id="ehDashboard">↙ DASHBOARD</button></header>
- <main class="eh-body">
-  <div class="eh-status"><span class="eh-led"></span><span id="ehStatus">FOCUS STANDBY</span><span aria-hidden="true">·</span><span id="ehMode">FLOW</span></div>
-  <section class="eh-core" aria-label="Live study timer cosmic core">
-   <div class="eh-disk" aria-hidden="true"></div><div class="eh-hud" aria-hidden="true"></div>
-   <svg class="eh-orbit" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ehGoldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9e0e7"/><stop offset=".42" stop-color="#f4dba3"/><stop offset=".72" stop-color="#a7834b"/><stop offset="1" stop-color="#d8dee6"/></linearGradient></defs><circle class="eh-ring eh-ring-silver" cx="50" cy="50" r="48"/><circle class="eh-ring eh-ring-dim" cx="50" cy="50" r="44.5"/><circle class="eh-ring eh-ring-gold" cx="50" cy="50" r="41.5"/><circle class="eh-ring eh-ring-dim" cx="50" cy="50" r="37"/><circle class="eh-ring eh-ring-silver" cx="50" cy="50" r="31"/><circle id="ehProgressArc" cx="50" cy="50" r="41.5" fill="none" stroke="url(#ehGoldGrad)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="260.75" stroke-dashoffset="260.75" transform="rotate(-90 50 50)"/></svg>
-   <div class="eh-inner"><div class="eh-time" id="ehTime">00:00</div><div class="eh-time-label" id="ehTimeLabel">TIME REMAINING</div><div class="eh-state-label" id="ehCoreState">DEEP WORK</div></div>
-  </section>
-  <section class="eh-panel" aria-label="Active study mission"><div class="eh-panel-head"><div class="eh-panel-kicker">Active study mission</div><div class="eh-mode-pill" id="ehModePill">FLOW SESSION</div></div><div class="eh-subject" id="ehSubject">Ready for focus</div><div class="eh-meta" id="ehChapter"></div><div class="eh-meta" id="ehTopics"></div><div class="eh-meta" id="ehDuration"></div><div class="eh-goal" id="ehGoal"></div><div class="eh-progress-wrap" id="ehProgressWrap" aria-label="Session progress"><div class="eh-progress" id="ehProgress"></div></div></section>
-  <div class="eh-dock"><button type="button" class="eh-btn eh-primary" id="ehPause">Ⅱ PAUSE</button><button type="button" class="eh-btn eh-save" id="ehSave">■ SAVE SESSION</button><button type="button" class="eh-btn" id="ehReturn">EXIT FOCUS</button></div>
-  <div class="eh-foot">TIMESTAMP-SYNCED · EXISTING SESSION ENGINE · NO PARALLEL TIMER</div>
- </main>
+<div aria-label="VELKORE Event Horizon cosmic focus interface" aria-modal="true" data-state="IDLE" id="vkEventHorizon" role="dialog">
+<header class="eh-top"><div><div class="eh-brand">VELKORE <span>EVENT HORIZON</span></div><div class="eh-eyebrow">COSMIC FOCUS ENVIRONMENT · SOVEREIGN SERIES</div></div><button class="eh-btn eh-exit" id="ehDashboard" type="button">↙ DASHBOARD</button></header>
+<main class="eh-body">
+<div class="eh-status"><span class="eh-led"></span><span id="ehStatus">FOCUS STANDBY</span><span aria-hidden="true">·</span><span id="ehMode">FLOW</span></div>
+<section aria-label="Live study timer cosmic core" class="eh-core">
+<div aria-hidden="true" class="eh-disk"></div><div aria-hidden="true" class="eh-hud"></div>
+<svg aria-hidden="true" class="eh-orbit" viewbox="0 0 100 100"><defs><lineargradient id="ehGoldGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9e0e7"></stop><stop offset=".42" stop-color="#f4dba3"></stop><stop offset=".72" stop-color="#a7834b"></stop><stop offset="1" stop-color="#d8dee6"></stop></lineargradient></defs><circle class="eh-ring eh-ring-silver" cx="50" cy="50" r="48"></circle><circle class="eh-ring eh-ring-dim" cx="50" cy="50" r="44.5"></circle><circle class="eh-ring eh-ring-gold" cx="50" cy="50" r="41.5"></circle><circle class="eh-ring eh-ring-dim" cx="50" cy="50" r="37"></circle><circle class="eh-ring eh-ring-silver" cx="50" cy="50" r="31"></circle><circle cx="50" cy="50" fill="none" id="ehProgressArc" r="41.5" stroke="url(#ehGoldGrad)" stroke-dasharray="260.75" stroke-dashoffset="260.75" stroke-linecap="round" stroke-width="1.2" transform="rotate(-90 50 50)"></circle></svg>
+<div class="eh-inner"><div class="eh-time" id="ehTime">00:00</div><div class="eh-time-label" id="ehTimeLabel">TIME REMAINING</div><div class="eh-state-label" id="ehCoreState">DEEP WORK</div></div>
+</section>
+<section aria-label="Active study mission" class="eh-panel"><div class="eh-panel-head"><div class="eh-panel-kicker">Active study mission</div><div class="eh-mode-pill" id="ehModePill">FLOW SESSION</div></div><div class="eh-subject" id="ehSubject">Ready for focus</div><div class="eh-meta" id="ehChapter"></div><div class="eh-meta" id="ehTopics"></div><div class="eh-meta" id="ehDuration"></div><div class="eh-goal" id="ehGoal"></div><div aria-label="Session progress" class="eh-progress-wrap" id="ehProgressWrap"><div class="eh-progress" id="ehProgress"></div></div></section>
+<div class="eh-dock"><button class="eh-btn eh-primary" id="ehPause" type="button">Ⅱ PAUSE</button><button class="eh-btn eh-save" id="ehSave" type="button">■ SAVE SESSION</button><button class="eh-btn" id="ehReturn" type="button">EXIT FOCUS</button></div>
+<div class="eh-foot">TIMESTAMP-SYNCED · EXISTING SESSION ENGINE · NO PARALLEL TIMER</div>
+</main>
 </div>
-<button id="vkEventHorizonReopen" type="button" aria-label="Reopen Event Horizon focus interface">✦ REOPEN EVENT HORIZON</button>
+<button aria-label="Reopen Event Horizon focus interface" id="vkEventHorizonReopen" type="button">✦ REOPEN EVENT HORIZON</button>
 <script id="VK_EVENT_HORIZON_INTEGRATION">
 (function(){
  'use strict';
@@ -18877,7 +18853,6 @@ if(typeof grantBase==='function'&&!grantBase.__vkLevelWatch){
  if(live(T()))reopen.classList.add('eh-show');
 })();
 </script>
-
 <script id="VK_MEGA_ENGINEERING_REPAIR_V2">
 (function(){
 'use strict';
@@ -19158,7 +19133,6 @@ syncRevisionVisibility();
 })();
 </script>
 <!-- VELKORE REVISION LAYOUT + PDF LINE AXIS REPAIR -->
-
 <script id="VK_ENGINE_REPAIR_V1">
 /* ===== VELKORE XP / STREAK / TIMER ENGINE REPAIR V1 =====
    Additive, backward-compatible repair. Keeps velkore_v2 and existing UI/data schema. */
@@ -19568,8 +19542,6 @@ syncRevisionVisibility();
 })();
 
 </script>
-</body>
-</html>
 <script id="VELKORE_ENGINE_REPAIR_V2">
 /* VELKORE ENGINE REPAIR V2
    Final integration layer: fixes save-button bypass, local-date handling,
@@ -19791,7 +19763,6 @@ syncRevisionVisibility();
   })();
 })();
 </script>
-
 <script id="VK_REFERRAL_AND_CONTACT_V1">
 (function(){
  'use strict';
@@ -19849,8 +19820,6 @@ syncRevisionVisibility();
  setTimeout(maybeShow,700);
 })();
 </script>
-
-
 <style id="vk-night-ink-countdown-style">
 #boardLine{display:block!important;max-width:min(58vw,430px);white-space:normal!important;overflow:visible!important;margin-top:5px;color:var(--accent)!important}
 #boardLine .vk-countdown{display:flex;align-items:center;gap:clamp(4px,1.5vw,12px);margin-top:3px}
@@ -20023,4 +19992,1434 @@ syncRevisionVisibility();
  window.addEventListener('pageshow',start,{passive:true});
 })();
 </script>
+<script id="VELKORE_CRITICAL_DATA_RECOVERY_V3">
+(function(){
+'use strict';
+if(window.__VELKORE_CRITICAL_DATA_RECOVERY_V3__) return;
+window.__VELKORE_CRITICAL_DATA_RECOVERY_V3__ = true;
 
+var STORE_KEY = 'velkore_v2';
+var APP_VERSION_SAFE = 7;
+var $id = function(id){ return document.getElementById(id); };
+var notify = function(message){
+  try { if(typeof window.toast === 'function') window.toast(message); else console.info('[VELKORE]', message); }
+  catch(e){ console.info('[VELKORE]', message); }
+};
+var getData = function(){
+  try { if(window.data && typeof window.data === 'object') return window.data; } catch(e){}
+  try { if(typeof data !== 'undefined' && data && typeof data === 'object') return data; } catch(e){}
+  return null;
+};
+var persistNow = function(){
+  var d = getData();
+  if(!d) throw new Error('Application data is not available.');
+  if(typeof window.persist === 'function') window.persist(true);
+  else localStorage.setItem(STORE_KEY, JSON.stringify(d));
+};
+var clone = function(value){
+  return value == null ? value : JSON.parse(JSON.stringify(value));
+};
+var stable = function(value){
+  try { return JSON.stringify(value); } catch(e){ return String(value); }
+};
+function recordKey(kind, item){
+  if(!item || typeof item !== 'object') return 'value:'+stable(item);
+  if(kind === 'sessions'){
+    if(item.id != null && String(item.id)) return 'id:'+String(item.id);
+    return 'legacy:'+[
+      item.day || item.date || '',
+      item.startTime || item.startedAt || item.createdAt || '',
+      item.subject || '', item.chapter || '',
+      item.minutes != null ? item.minutes : item.min || '',
+      item.mode || ''
+    ].join('|');
+  }
+  if(kind === 'xpEvents'){
+    if(item.id != null && String(item.id)) return 'id:'+String(item.id);
+    if(item.refId != null && item.type) return 'ref:'+String(item.type)+':'+String(item.refId);
+  }
+  if(item.id != null && String(item.id)) return 'id:'+String(item.id);
+  if(item.refId != null && item.type) return 'ref:'+String(item.type)+':'+String(item.refId);
+  return 'json:'+stable(item);
+}
+function mergeArray(kind, current, incoming){
+  var out = [], indexes = Object.create(null);
+  function add(item, fromIncoming){
+    var key = recordKey(kind,item), at = indexes[key];
+    if(at == null){
+      indexes[key] = out.length;
+      out.push(clone(item));
+    } else if(kind !== 'xpEvents' && item && typeof item === 'object' && out[at] && typeof out[at] === 'object'){
+      /* Merge same logical record without dropping fields from either version. */
+      out[at] = Object.assign({}, out[at], clone(item));
+    }
+  }
+  (Array.isArray(current)?current:[]).forEach(function(x){ add(x,false); });
+  (Array.isArray(incoming)?incoming:[]).forEach(function(x){ add(x,true); });
+  return out;
+}
+function validateBackup(raw){
+  if(!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('The selected file is not a VELKORE data object.');
+  var meta = raw._velkoreBackupMeta;
+  if(meta && (meta.format !== 'VELKORE_BACKUP' || Number(meta.schemaVersion) !== 1)){
+    throw new Error('Unsupported VELKORE backup format.');
+  }
+  var version = Number(raw.appDataVersion || (meta && meta.appDataVersion) || 0);
+  if(!Number.isFinite(version) || version < 0) throw new Error('Invalid application data version.');
+  if(version > APP_VERSION_SAFE) throw new Error('This backup was created by a newer VELKORE version. Update the app before restoring it.');
+  var known = ['sessions','xpEvents','tasks','planBlocks','chapters','notes','goal','profile','xpTotal','activeDays','longestStreak','timer','subjects','theme','chikara'];
+  if(!known.some(function(k){ return Object.prototype.hasOwnProperty.call(raw,k); })) throw new Error('This file does not contain recognizable VELKORE data.');
+  ['sessions','xpEvents','tasks','planBlocks','chapters','activeDays','goalBonusDays'].forEach(function(k){
+    if(raw[k] != null && !Array.isArray(raw[k])) throw new Error('Invalid '+k+' data in backup.');
+  });
+  if(raw.goal != null && (typeof raw.goal !== 'object' || Array.isArray(raw.goal))) throw new Error('Invalid daily goal data.');
+  if(raw.profile != null && (typeof raw.profile !== 'object' || Array.isArray(raw.profile))) throw new Error('Invalid profile data.');
+  return raw;
+}
+function mergeBackup(current, incoming){
+  var base = clone(current || {});
+  var src = clone(incoming || {});
+  var out = Object.assign({}, base, src);
+  /* Nested objects retain keys absent from an older backup. */
+  ['profile','goal','timer','chikara','settings','preferences','customSettings'].forEach(function(k){
+    if(base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) &&
+       src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])){
+      out[k] = Object.assign({}, base[k], src[k]);
+    }
+  });
+  [
+    'sessions','xpEvents','tasks','planBlocks','chapters','activeDays',
+    'goalBonusDays','quizHistory','notes','studyPlans','completedTasks',
+    'chapterProgress','topicProgress','dailyGoals','xpHistory'
+  ].forEach(function(k){
+    if(Array.isArray(base[k]) || Array.isArray(src[k])){
+      out[k] = mergeArray(k,base[k],src[k]);
+    }
+  });
+  out.activeDays = mergeArray('activeDays',base.activeDays,src.activeDays);
+  out.xpEvents = mergeArray('xpEvents',base.xpEvents,src.xpEvents);
+  out.sessions = mergeArray('sessions',base.sessions,src.sessions);
+  out.xpTotal = Math.max(0, Number(base.xpTotal)||0, Number(src.xpTotal)||0);
+  out.longestStreak = Math.max(0, Number(base.longestStreak)||0, Number(src.longestStreak)||0);
+  out.appDataVersion = APP_VERSION_SAFE;
+  if(base.trophyVaultV2 || src.trophyVaultV2){
+    var bv=base.trophyVaultV2||{}, sv=src.trophyVaultV2||{};
+    out.trophyVaultV2=Object.assign({},bv,sv,{
+      records:Object.assign({},bv.records||{},sv.records||{})
+    });
+  }
+  return out;
+}
+function exportBackup(){
+  try{
+    var d=getData();
+    if(!d) throw new Error('Application data is unavailable.');
+    var payload=clone(d);
+    payload.appDataVersion=Number(payload.appDataVersion)||APP_VERSION_SAFE;
+    payload._velkoreBackupMeta={
+      format:'VELKORE_BACKUP',
+      schemaVersion:1,
+      appDataVersion:payload.appDataVersion,
+      exportedAt:new Date().toISOString(),
+      application:'VELKORE'
+    };
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='VELKORE-Backup-'+new Date().toISOString().slice(0,10)+'.json';
+    a.style.display='none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ try{URL.revokeObjectURL(url);}catch(e){} },1500);
+    d.lastBackupAt=Date.now();
+    persistNow();
+    if(typeof window.updateBackupHint==='function') window.updateBackupHint();
+    notify('Complete VELKORE backup downloaded.');
+  }catch(err){
+    console.error('[VELKORE Backup] Export failed:',err);
+    notify('Backup failed: '+(err && err.message ? err.message : 'Unable to create file.'));
+  }
+}
+async function importBackup(file){
+  if(!file) return;
+  try{
+    if(file.size > 50*1024*1024) throw new Error('Backup is larger than 50 MB.');
+    var textContent;
+    if(typeof file.text === 'function') textContent=await file.text();
+    else textContent=await new Promise(function(resolve,reject){
+      var reader=new FileReader();
+      reader.onload=function(){resolve(reader.result);};
+      reader.onerror=function(){reject(new Error('Could not read the selected file.'));};
+      reader.readAsText(file);
+    });
+    var raw;
+    try{ raw=JSON.parse(textContent); }catch(e){ throw new Error('The file is not valid JSON.'); }
+    validateBackup(raw);
+    var current=getData();
+    if(!current) throw new Error('Current VELKORE data is unavailable.');
+    if(!window.confirm('Restore this backup into VELKORE? Existing records will be preserved and duplicate sessions / XP transactions will be merged safely.')) return;
+    var merged=mergeBackup(current,raw);
+    /* Validate merged data using the app's migration layer, then reapply fields
+       it historically discarded so legacy and newer records remain intact. */
+    var validated=merged;
+    if(typeof window.validateData === 'function'){
+      try{
+        var checked=window.validateData(merged);
+        if(checked && typeof checked === 'object') validated=Object.assign({},checked,merged);
+      }catch(validationError){
+        console.warn('[VELKORE Backup] Legacy validator bypassed after safe structural validation.',validationError);
+      }
+    }
+    validated.appDataVersion=APP_VERSION_SAFE;
+    validated.sessions=mergeArray('sessions',current.sessions,raw.sessions);
+    validated.xpEvents=mergeArray('xpEvents',current.xpEvents,raw.xpEvents);
+    validated.activeDays=mergeArray('activeDays',current.activeDays,raw.activeDays);
+    validated.xpTotal=Math.max(Number(current.xpTotal)||0,Number(raw.xpTotal)||0,Number(validated.xpTotal)||0);
+    validated.longestStreak=Math.max(Number(current.longestStreak)||0,Number(raw.longestStreak)||0,Number(validated.longestStreak)||0);
+    validated.lastBackupAt=Number(current.lastBackupAt)||0;
+    window.data=validated;
+    try{ data=validated; }catch(e){}
+    persistNow();
+    try{ if(typeof window.renderAll==='function') window.renderAll(); }catch(e){}
+    try{ if(typeof window.renderStats==='function') window.renderStats(); }catch(e){}
+    try{ if(typeof window.renderDash==='function') window.renderDash(); }catch(e){}
+    try{ if(typeof window.renderXP==='function') window.renderXP(); }catch(e){}
+    try{ if(typeof window.renderVELKORETrophyRoom==='function') window.renderVELKORETrophyRoom(); }catch(e){}
+    try{ if(typeof window.recoverTimerOnBoot==='function') window.recoverTimerOnBoot(); }catch(e){}
+    notify('Backup restored. Existing records preserved; duplicates merged.');
+  }catch(err){
+    console.error('[VELKORE Backup] Restore failed:',err);
+    notify('Restore failed: '+(err && err.message ? err.message : 'Invalid backup.'));
+  }finally{
+    var input=$id('restoreFile');
+    if(input) input.value='';
+  }
+}
+var backupBtn=$id('backupBtn'), restoreBtn=$id('restoreBtn'), restoreFile=$id('restoreFile');
+if(backupBtn) backupBtn.onclick=function(e){if(e&&e.preventDefault)e.preventDefault();exportBackup();};
+if(restoreBtn) restoreBtn.onclick=function(e){if(e&&e.preventDefault)e.preventDefault();if(restoreFile)restoreFile.click();};
+if(restoreFile) restoreFile.onchange=function(e){
+  var file=e.target && e.target.files && e.target.files[0];
+  importBackup(file);
+};
+
+/* One authoritative IST date key for all derived study-day calculations. */
+function istDay(value){
+  if(typeof value === 'string'){
+    var dateOnly=value.trim().slice(0,10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return dateOnly;
+  }
+  var d=value instanceof Date?value:new Date(value == null || value === '' ? Date.now() : value);
+  if(!Number.isFinite(d.getTime())) return '';
+  try{
+    var parts=new Intl.DateTimeFormat('en-CA',{
+      timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'
+    }).formatToParts(d);
+    var map={};parts.forEach(function(p){map[p.type]=p.value;});
+    return map.year+'-'+map.month+'-'+map.day;
+  }catch(e){
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+}
+function shiftIST(key,offset){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key||''));
+  if(!m)return '';
+  var dt=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])+offset,12));
+  return dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');
+}
+function sessionIsValid(s){
+  return !!(s && !s.deleted && !s.cancelled && s.status!=='CANCELLED' && s.status!=='DELETED');
+}
+function studyDaySet(d){
+  var set=Object.create(null);
+  (Array.isArray(d.activeDays)?d.activeDays:[]).forEach(function(v){
+    var k=istDay(v); if(k)set[k]=true;
+  });
+  (Array.isArray(d.sessions)?d.sessions:[]).forEach(function(s){
+    if(!sessionIsValid(s))return;
+    var duration=Number(s.activeDurationMs)>0?Number(s.activeDurationMs):
+      (Number(s.seconds)>0?Number(s.seconds)*1000:
+      Number(s.minutes != null ? s.minutes : s.min || 0)*60000);
+    if(!(duration>0))return;
+    var k=istDay(s.day || s.date || s.startTime || s.startedAt || s.createdAt || s.endTime);
+    if(k)set[k]=true;
+  });
+  return set;
+}
+function currentStreakFrom(set){
+  var today=istDay(new Date());
+  var cursor=set[today]?today:shiftIST(today,-1);
+  if(!cursor || !set[cursor])return 0;
+  var count=0;
+  while(cursor && set[cursor] && count<10000){count++;cursor=shiftIST(cursor,-1);}
+  return count;
+}
+function longestFrom(set){
+  var keys=Object.keys(set).sort(),best=0,run=0,prev='';
+  keys.forEach(function(k){
+    run=prev && shiftIST(prev,1)===k?run+1:1;
+    if(run>best)best=run;
+    prev=k;
+  });
+  return best;
+}
+function getStreakSafe(){
+  var d=getData();if(!d)return 0;
+  return currentStreakFrom(studyDaySet(d));
+}
+window.getStreak=getStreakSafe;
+try{getStreak=getStreakSafe;}catch(e){}
+try{
+  var boot=getData();
+  if(boot){
+    boot.longestStreak=Math.max(Number(boot.longestStreak)||0,longestFrom(studyDaySet(boot)));
+    persistNow();
+  }
+}catch(e){console.warn('[VELKORE] Streak reconciliation skipped safely.',e);}
+
+/* Complete history renderer: all saved sessions, not only the selected week. */
+function escHTML(v){
+  return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function istDateTime(value){
+  var dt=new Date(value || '');
+  if(!Number.isFinite(dt.getTime()))return 'Date/time not recorded';
+  try{return dt.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});}
+  catch(e){return dt.toLocaleString('en-IN');}
+}
+function sessionDurationLabel(s){
+  var mins=Number(s.minutes != null ? s.minutes : s.min);
+  if(!Number.isFinite(mins) || mins<=0){
+    var sec=Number(s.seconds)||0;
+    mins=sec>0?sec/60:(Number(s.activeDurationMs)||0)/60000;
+  }
+  if(!Number.isFinite(mins)||mins<=0)return 'Duration unavailable';
+  var whole=Math.floor(mins),seconds=Math.round((mins-whole)*60);
+  return whole+' min'+(seconds?' '+seconds+' sec':'');
+}
+function renderCompleteHistory(){
+  var host=$id('sessionHistory'),d=getData();
+  if(!host||!d)return;
+  var list=(Array.isArray(d.sessions)?d.sessions:[]).filter(sessionIsValid).slice().sort(function(a,b){
+    return new Date(b.endTime||b.startTime||b.startedAt||b.createdAt||0)-new Date(a.endTime||a.startTime||a.startedAt||a.createdAt||0);
+  });
+  if(!list.length){
+    host.innerHTML='<div class="empty">No completed study sessions yet.</div>';
+    return;
+  }
+  host.innerHTML=list.map(function(s){
+    var date=istDateTime(s.endTime||s.startTime||s.startedAt||s.createdAt);
+    var topics=Array.isArray(s.topicList)?s.topicList.join(', '):(s.topics||s.topic||'');
+    var subtopics=Array.isArray(s.subtopicList)?s.subtopicList.join(', '):(s.subtopics||'');
+    var note=s.note||s.sessionNote||s.notes||'';
+    var id=escHTML(s.id==null?'':s.id);
+    return '<article class="reportRow vk-complete-history-row">'+
+      '<div style="min-width:0;flex:1">'+
+      '<b>'+escHTML(s.subject||'General')+'</b>'+
+      '<div class="mini">'+escHTML(date)+'</div>'+
+      '<div style="margin-top:4px">'+escHTML(s.chapter||'Chapter not recorded')+'</div>'+
+      (topics?'<div class="mini">Topics: '+escHTML(topics)+'</div>':'')+
+      (subtopics?'<div class="mini">Subtopics: '+escHTML(subtopics)+'</div>':'')+
+      '<div class="mini">Type: '+escHTML(s.mode||s.sessionType||s.type||'Study')+'</div>'+
+      (note?'<div class="mini">Note: '+escHTML(note)+'</div>':'')+
+      (id?'<div class="row" style="margin-top:6px;gap:6px"><button class="btn" type="button" data-vk-history-edit="'+id+'" style="min-height:32px;padding:5px 9px">Edit</button><button class="btn" type="button" data-vk-history-delete="'+id+'" style="min-height:32px;padding:5px 9px">Delete</button></div>':'')+
+      '</div><span class="reportVal" style="white-space:nowrap">'+escHTML(sessionDurationLabel(s))+'</span></article>';
+  }).join('');
+}
+var historyHost=$id('sessionHistory');
+if(historyHost && !historyHost.__vkCompleteHistoryBound){
+  historyHost.__vkCompleteHistoryBound=true;
+  historyHost.addEventListener('click',function(e){
+    var edit=e.target && e.target.closest && e.target.closest('[data-vk-history-edit]');
+    var del=e.target && e.target.closest && e.target.closest('[data-vk-history-delete]');
+    if(edit && typeof window.editSession==='function')window.editSession(edit.getAttribute('data-vk-history-edit'));
+    if(del && typeof window.deleteSession==='function')window.deleteSession(del.getAttribute('data-vk-history-delete'));
+  });
+}
+var statsBase=window.renderStats;
+if(typeof statsBase==='function' && !statsBase.__vkCompleteHistory){
+  var statsWrapped=function(){
+    var result=statsBase.apply(this,arguments);
+    try{renderCompleteHistory();}catch(e){console.warn('[VELKORE] Session history render skipped.',e);}
+    return result;
+  };
+  statsWrapped.__vkCompleteHistory=true;
+  window.renderStats=statsWrapped;
+  try{renderStats=statsWrapped;}catch(e){}
+}
+window.renderCompleteSessionHistory=renderCompleteHistory;
+/* The week-navigation layer historically replaced Session History with only
+   the selected week's rows. Keep weekly charts intact but restore full history
+   immediately after that view update. */
+var weekHistoryBase=window.vkApplySelectedWeek;
+if(typeof weekHistoryBase==='function'&&!weekHistoryBase.__vkKeepFullHistory){
+  var weekHistoryWrapped=function(){
+    var r=weekHistoryBase.apply(this,arguments);
+    try{renderCompleteHistory();}catch(e){}
+    return r;
+  };
+  weekHistoryWrapped.__vkKeepFullHistory=true;
+  window.vkApplySelectedWeek=weekHistoryWrapped;
+}
+try{renderCompleteHistory();}catch(e){}
+
+/* Experience card opens the existing Trophy Room; opening it never awards XP. */
+var xpBadge=$id('xpBadge');
+if(xpBadge){
+  xpBadge.onclick=function(e){
+    if(e && e.preventDefault)e.preventDefault();
+    if(typeof window.openVELKORETrophyRoom==='function')window.openVELKORETrophyRoom();
+    else notify('Experience room is not ready. Reload VELKORE once and try again.');
+  };
+  xpBadge.setAttribute('role','button');
+  xpBadge.setAttribute('aria-label','Open Experience and Trophy Room');
+  xpBadge.setAttribute('tabindex','0');
+  xpBadge.onkeydown=function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();xpBadge.click();}
+  };
+}
+function refreshCounters(){
+  var d=getData();if(!d)return;
+  var st=getStreakSafe();
+  var streakBadge=$id('streakBadge'),streakStat=$id('streakStat'),longest=$id('longestStreakText');
+  if(streakBadge)streakBadge.textContent='🔥 '+st;
+  if(streakStat)streakStat.textContent=String(st);
+  if(longest)longest.textContent='Longest streak: '+Math.max(Number(d.longestStreak)||0,st)+' days';
+  try{if(typeof window.renderVELKORETrophyRoom==='function')window.renderVELKORETrophyRoom();}catch(e){}
+}
+var renderXPBase=window.renderXP;
+if(typeof renderXPBase==='function'&&!renderXPBase.__vkCounterSync){
+  var xpWrapped=function(){var r=renderXPBase.apply(this,arguments);refreshCounters();return r;};
+  xpWrapped.__vkCounterSync=true;
+  window.renderXP=xpWrapped;
+  try{renderXP=xpWrapped;}catch(e){}
+}
+var renderDashBase=window.renderDash;
+if(typeof renderDashBase==='function'&&!renderDashBase.__vkCounterSync){
+  var dashWrapped=function(){var r=renderDashBase.apply(this,arguments);refreshCounters();return r;};
+  dashWrapped.__vkCounterSync=true;
+  window.renderDash=dashWrapped;
+  try{renderDash=dashWrapped;}catch(e){}
+}
+try{refreshCounters();}catch(e){}
+
+/* Do not let a legacy background reconciliation mint XP for old sessions.
+   Normal live completion continues through the app's existing XP ledger. */
+var grantBase=window.grantXP;
+if(typeof grantBase==='function'&&!grantBase.__vkNoHistoricalReaward){
+  var grantGuard=function(amount,reason,type,refId,celebrate){
+    if(type==='focus_adjustment' && String(refId||'').indexOf('focus-reconcile-')===0){
+      console.warn('[VELKORE] Historical XP adjustment suppressed to protect existing XP totals.');
+      return false;
+    }
+    return grantBase.apply(this,arguments);
+  };
+  grantGuard.__vkNoHistoricalReaward=true;
+  window.grantXP=grantGuard;
+  try{grantXP=grantGuard;}catch(e){}
+}
+
+/* Keep history and counters synchronized after normal app saves. */
+var persistBase=window.persist;
+if(typeof persistBase==='function'&&!persistBase.__vkPostPersistSync){
+  var persistWrapped=function(){
+    var r=persistBase.apply(this,arguments);
+    try{setTimeout(function(){try{renderCompleteHistory();refreshCounters();}catch(e){}},0);}catch(e){}
+    return r;
+  };
+  persistWrapped.__vkPostPersistSync=true;
+  window.persist=persistWrapped;
+  try{persist=persistWrapped;}catch(e){}
+}
+window.addEventListener('pageshow',function(){try{renderCompleteHistory();refreshCounters();}catch(e){}},{passive:true});
+window.addEventListener('visibilitychange',function(){if(!document.hidden){try{renderCompleteHistory();refreshCounters();}catch(e){}}},{passive:true});
+
+console.info('[VELKORE] Critical data recovery layer initialized.');
+})();
+</script>
+<!-- VELKORE V5 AUTHORITATIVE REPAIR -->
+<!-- VELKORE V6 HARDENED UI AND DATA REPAIR -->
+<script id="VELKORE_AUTHORITATIVE_REPAIR_V7">
+/* VELKORE V7 — single authoritative Data Backup, Session History and XP Ledger repair.
+   Replaces conflicting V4/V5/V6 UI handlers. Keeps the existing data model and velkore_v2 key.
+   No historical XP is generated or reconciled by opening this UI. */
+(function () {
+  'use strict';
+  if (window.__VELKORE_AUTHORITATIVE_V7__) return;
+  window.__VELKORE_AUTHORITATIVE_V7__ = true;
+
+  var KEY = 'velkore_v2';
+  var $ = function (id) { return document.getElementById(id); };
+  var D = function () {
+    if (window.data && typeof window.data === 'object') return window.data;
+    try { if (typeof data !== 'undefined' && data && typeof data === 'object') return data; } catch (e) {}
+    return null;
+  };
+  var clone = function (v) {
+    try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; }
+  };
+  var esc = function (v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  };
+  var note = function (message) {
+    try {
+      if (typeof window.toast === 'function') window.toast(message);
+      else if (typeof window.showToast === 'function') window.showToast(message);
+      else alert(message);
+    } catch (e) { alert(message); }
+  };
+  var persist = function () {
+    var d = D();
+    if (!d) throw new Error('VELKORE data is not loaded.');
+    if (typeof window.persist === 'function') {
+      var result = window.persist(true);
+      if (result === false) throw new Error('The application could not save data.');
+    } else {
+      localStorage.setItem(KEY, JSON.stringify(d));
+    }
+    return true;
+  };
+  var localDate = function (value) {
+    if (!value) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return String(value);
+    var d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return '';
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  var localTime = function (value) {
+    if (!value) return '';
+    var d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return '';
+    return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  };
+  var stamp = function (s) {
+    return s.endTime || s.completedAt || s.startTime || s.startedAt || s.createdAt || s.timestamp || s.day || s.date || '';
+  };
+  var minutes = function (s) {
+    var n = Number(s.minutes != null ? s.minutes :
+      (s.min != null ? s.min : (s.durationMinutes != null ? s.durationMinutes : 0)));
+    if (!Number.isFinite(n) || n <= 0) {
+      var sec = Number(s.durationSeconds || s.elapsedSeconds || 0);
+      var ms = Number(s.durationMs || s.elapsedMs || 0);
+      n = sec > 0 ? sec / 60 : (ms > 0 ? ms / 60000 : 0);
+    }
+    return Math.max(0, n);
+  };
+  var isCompleted = function (s) {
+    if (!s || s.deleted || s.cancelled) return false;
+    var st = String(s.status || '').toUpperCase();
+    if (['RUNNING','PAUSED','CANCELLED','DELETED','ACTIVE'].indexOf(st) >= 0) return false;
+    return minutes(s) > 0 || !!(s.endTime || s.completedAt);
+  };
+  var fmtStamp = function (v, day) {
+    if (!v && day) return localDate(day) || String(day);
+    if (!v) return 'Date not recorded';
+    var d = new Date(v);
+    if (!Number.isFinite(d.getTime())) return String(v);
+    return d.toLocaleString('en-IN', {timeZone:'Asia/Kolkata', dateStyle:'medium', timeStyle:'short'});
+  };
+  var ensureId = function (d) {
+    var changed = false;
+    (Array.isArray(d.sessions) ? d.sessions : []).forEach(function (s, i) {
+      if (s && (s.id == null || s.id === '')) {
+        s.id = 'legacy-session-' + Date.now().toString(36) + '-' + i;
+        changed = true;
+      }
+    });
+    if (changed) {
+      try { persist(); } catch (e) { console.warn('[VELKORE V7] Could not persist legacy session IDs.', e); }
+    }
+  };
+
+  /* One stable repair UI; use the original app's existing Data card and sessionHistory node. */
+  var css = document.createElement('style');
+  css.id = 'vkV7RepairCSS';
+  css.textContent = `
+    #vkV7DataCard{display:block!important;visibility:visible!important;opacity:1!important;margin:14px 0!important}
+    #vkV7DataCard .vk7-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #vkV7DataCard button{min-height:46px;width:100%}
+    #vkV7HistoryCard{display:block!important;visibility:visible!important;opacity:1!important;margin:14px 0!important}
+    #vkV7HistoryList .vk7-session{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+    #vkV7HistoryList .vk7-main{min-width:0;flex:1}
+    #vkV7HistoryList .vk7-meta{font-size:12px;color:var(--muted,#aaa);line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+    #vkV7HistoryList .vk7-duration{white-space:nowrap;color:var(--gold,#d6bd80);font-weight:800}
+    #vkV7HistoryList .vk7-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+    #vkV7HistoryList button{min-height:35px;padding:6px 11px}
+    #vkV7Overlay{position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+    #vkV7Overlay.open{display:flex!important}
+    #vkV7Dialog{width:min(100%,650px);max-height:94vh;overflow:auto;background:#101114;color:#f1f1f1;border:1px solid rgba(205,174,105,.62);border-radius:16px;padding:17px;box-sizing:border-box;box-shadow:0 20px 70px #000}
+    #vkV7Dialog h2{color:#d6bd80;font-size:19px;margin:0 0 12px}
+    #vkV7Dialog label{display:block;color:#b9b9b9;font-size:12px;margin:10px 0 5px}
+    #vkV7Dialog input,#vkV7Dialog textarea{width:100%;box-sizing:border-box;background:#191b20;color:#fff;border:1px solid #44464d;border-radius:9px;padding:11px;font:inherit;min-height:43px}
+    #vkV7Dialog textarea{min-height:76px}
+    #vkV7Dialog .vk7-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #vkV7Dialog .vk7-actions{display:flex;gap:8px;margin-top:15px}
+    #vkV7Dialog .vk7-actions button{flex:1;min-height:44px}
+    #vkV7Ledger{max-height:60vh;overflow:auto}
+    #vkV7Ledger .vk7-event{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #303137}
+    #vkV7Ledger small{display:block;color:#aaa;font-size:11px;line-height:1.5;margin-top:4px}
+    #vkV7Ledger .vk7-amount{color:#d6bd80;font-weight:800;white-space:nowrap;text-align:right}
+    #xpBadge{cursor:pointer}
+    @media(max-width:440px){#vkV7Dialog .vk7-grid{grid-template-columns:1fr}#vkV7Dialog{padding:13px}#vkV7Overlay{padding:6px}}
+  `;
+  document.head.appendChild(css);
+
+  var overlay = document.createElement('div');
+  overlay.id = 'vkV7Overlay';
+  overlay.innerHTML = '<section id="vkV7Dialog" role="dialog" aria-modal="true"><div id="vkV7DialogContent"></div></section>';
+  document.body.appendChild(overlay);
+  function openDialog(markup) {
+    $('vkV7DialogContent').innerHTML = markup;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDialog() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDialog(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeDialog(); });
+
+  function installDataCard() {
+    var more = $('more');
+    var backup = $('backupBtn'), restore = $('restoreBtn'), file = $('restoreFile');
+    if (!more || !backup || !restore || !file) return false;
+    var card = backup.closest('.card');
+    if (!card) return false;
+    card.id = 'vkV7DataCard';
+    card.style.display = 'block';
+    card.style.visibility = 'visible';
+    card.style.opacity = '1';
+    var title = card.querySelector('h2');
+    if (title) title.textContent = 'Backup & Restore';
+    var grid = backup.parentElement;
+    if (grid) grid.classList.add('vk7-buttons');
+    backup.textContent = 'BACKUP JSON';
+    restore.textContent = 'RESTORE JSON';
+    backup.style.display = 'block';
+    restore.style.display = 'block';
+    file.accept = '.json,application/json';
+    file.style.display = 'none';
+    /* Move the original Data card into More; do not create duplicate controls. */
+    if (card.parentElement !== more) more.appendChild(card);
+    return true;
+  }
+
+  function getHistoryCard() {
+    var host = $('sessionHistory');
+    if (!host) return null;
+    var card = host.closest('.card') || host.parentElement;
+    if (!card) return null;
+    card.id = 'vkV7HistoryCard';
+    var h = card.querySelector('h2');
+    if (!h) {
+      h = document.createElement('h2');
+      h.textContent = 'Session History';
+      card.insertBefore(h, card.firstChild);
+    } else h.textContent = 'Session History';
+    host.id = 'vkV7HistoryList';
+    host.style.display = 'block';
+    host.style.visibility = 'visible';
+    var stats = $('stats');
+    if (stats && card.parentElement !== stats) stats.appendChild(card);
+    return card;
+  }
+
+  function renderHistory() {
+    var d = D(), card = getHistoryCard(), host = $('vkV7HistoryList');
+    if (!d || !host) return;
+    ensureId(d);
+    var list = (Array.isArray(d.sessions) ? d.sessions : []).filter(isCompleted).slice().sort(function (a,b) {
+      return new Date(stamp(b) || 0).getTime() - new Date(stamp(a) || 0).getTime();
+    });
+    if (!list.length) {
+      host.innerHTML = '<div class="empty">No completed study sessions are saved yet. Completed sessions will appear here.</div>';
+      return;
+    }
+    host.innerHTML = list.map(function (s) {
+      var id = String(s.id);
+      var topics = Array.isArray(s.topicList) ? s.topicList.join(', ') : (Array.isArray(s.topics) ? s.topics.join(', ') : (s.topics || s.topic || '—'));
+      var subs = Array.isArray(s.subtopicList) ? s.subtopicList.join(', ') : (Array.isArray(s.subtopics) ? s.subtopics.join(', ') : (s.subtopics || '—'));
+      var noteText = s.note || s.sessionNote || s.notes || '—';
+      var kind = s.mode || s.sessionType || s.type || s.kind || 'Study';
+      var date = fmtStamp(stamp(s), s.day || s.date);
+      var mins = minutes(s);
+      return '<article class="vk7-session"><div class="vk7-main"><b>' + esc(s.subject || 'General') + '</b>' +
+        '<div class="vk7-meta">' + esc(date) + '</div><div>' + esc(s.chapter || 'Chapter not recorded') + '</div>' +
+        '<div class="vk7-meta">Topic: ' + esc(topics) + ' · Subtopic: ' + esc(subs) + '</div>' +
+        '<div class="vk7-meta">Type: ' + esc(kind) + ' · Note: ' + esc(noteText) + '</div>' +
+        '<div class="vk7-actions"><button type="button" class="btn" data-vk7-edit="' + esc(id) + '">EDIT</button>' +
+        '<button type="button" class="btn" data-vk7-delete="' + esc(id) + '">DELETE</button></div></div>' +
+        '<span class="vk7-duration">' + (mins ? esc(Number(mins.toFixed(1))) + 'm' : '—') + '</span></article>';
+    }).join('');
+  }
+
+  function findSession(id) {
+    var d = D();
+    return d && Array.isArray(d.sessions) ? d.sessions.find(function (s) { return s && String(s.id) === String(id); }) : null;
+  }
+  function editSession(id) {
+    var s = findSession(id);
+    if (!s) { note('Session not found.'); return; }
+    var rawStamp = stamp(s);
+    var dateVal = localDate(s.day || s.date || rawStamp);
+    var timeVal = localTime(rawStamp);
+    var topics = Array.isArray(s.topicList) ? s.topicList.join(', ') : (Array.isArray(s.topics) ? s.topics.join(', ') : (s.topics || s.topic || ''));
+    var subs = Array.isArray(s.subtopicList) ? s.subtopicList.join(', ') : (Array.isArray(s.subtopics) ? s.subtopics.join(', ') : (s.subtopics || ''));
+    var kind = s.mode || s.sessionType || s.type || s.kind || 'Study';
+    openDialog('<h2>Edit Study Session</h2>' +
+      '<label>Subject</label><input id="vk7Subject" value="' + esc(s.subject || 'General') + '">' +
+      '<label>Chapter</label><input id="vk7Chapter" value="' + esc(s.chapter || '') + '">' +
+      '<label>Topics (comma separated)</label><input id="vk7Topics" value="' + esc(topics) + '">' +
+      '<label>Subtopics (comma separated)</label><input id="vk7Subtopics" value="' + esc(subs) + '">' +
+      '<div class="vk7-grid"><div><label>Date</label><input id="vk7Date" type="date" value="' + esc(dateVal) + '"></div>' +
+      '<div><label>Time (leave blank if not recorded)</label><input id="vk7Time" type="time" value="' + esc(timeVal) + '"></div></div>' +
+      '<label>Duration (minutes)</label><input id="vk7Minutes" type="number" min="1" max="1440" step="1" value="' + Math.max(1, Math.round(minutes(s) || 1) ) + '">' +
+      '<label>Session type</label><input id="vk7Type" value="' + esc(kind) + '">' +
+      '<label>Session notes</label><textarea id="vk7Note">' + esc(s.note || s.sessionNote || s.notes || '') + '</textarea>' +
+      '<p class="vk7-meta">Saving edits the existing session. It does not create another session or award XP.</p>' +
+      '<div class="vk7-actions"><button type="button" class="btn" id="vk7Cancel">CANCEL</button><button type="button" class="primary" id="vk7Save">SAVE CHANGES</button></div>');
+    $('vk7Cancel').onclick = closeDialog;
+    $('vk7Save').onclick = function () {
+      var d = D(), date = $('vk7Date').value, time = $('vk7Time').value;
+      var mins = Number($('vk7Minutes').value);
+      if (!date) { note('Please enter a session date.'); return; }
+      if (!Number.isFinite(mins) || mins < 1 || mins > 1440) { note('Duration must be between 1 and 1440 minutes.'); return; }
+      var subject = $('vk7Subject').value.trim() || 'General';
+      var chapter = $('vk7Chapter').value.trim();
+      var topicList = $('vk7Topics').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+      var subtopicList = $('vk7Subtopics').value.split(',').map(function(x){return x.trim();}).filter(Boolean);
+      var type = $('vk7Type').value.trim() || 'Study';
+      var noteText = $('vk7Note').value;
+      var oldEnd = s.endTime || s.completedAt || s.timestamp || '';
+      var oldStart = s.startTime || s.startedAt || '';
+      s.subject = subject; s.chapter = chapter;
+      s.topicList = topicList; s.topics = topicList.join(', '); s.topic = s.topics;
+      s.subtopicList = subtopicList; s.subtopics = subtopicList.join(', ');
+      s.minutes = mins; s.min = mins; s.durationMinutes = mins;
+      s.mode = type; s.sessionType = type; s.note = noteText; s.sessionNote = noteText; s.notes = noteText;
+      s.day = date; s.date = date;
+      if (time) {
+        var end = new Date(date + 'T' + time + ':00');
+        if (!Number.isFinite(end.getTime())) { note('Invalid date or time.'); return; }
+        var start = new Date(end.getTime() - mins * 60000);
+        s.endTime = end.toISOString(); s.startTime = start.toISOString();
+        if (s.completedAt != null) s.completedAt = s.endTime;
+      } else {
+        /* Preserve an unknown time as unknown; update date-only fields without inventing a time. */
+        if (oldEnd) delete s.endTime;
+        if (oldStart) delete s.startTime;
+        if (s.completedAt != null) delete s.completedAt;
+        if (s.timestamp != null) delete s.timestamp;
+      }
+      try {
+        persist(); closeDialog(); renderHistory(); refreshStats();
+        note('Session updated. Existing XP transactions were not changed or re-awarded.');
+      } catch (e) { note('Could not save session: ' + e.message); }
+    };
+  }
+  function deleteSession(id) {
+    var d = D(), s = findSession(id);
+    if (!d || !s) return;
+    if (!confirm('Delete this session? Its existing XP transactions will remain in XP History as earned records.')) return;
+    d.sessions = d.sessions.filter(function (x) { return x !== s; });
+    try { persist(); renderHistory(); refreshStats(); note('Session deleted. Existing XP balance preserved.'); }
+    catch (e) { note('Could not delete session: ' + e.message); }
+  }
+  function refreshStats() {
+    ['renderStats','renderDash','renderGoal','renderXP','renderAll'].forEach(function (name) {
+      try { if (typeof window[name] === 'function') window[name](); } catch (e) { console.warn('[VELKORE V7] ' + name, e); }
+    });
+    renderHistory();
+  }
+
+  /* XP ledger reads the existing xpEvents only. It never grants, reconciles or fabricates XP. */
+  function openXPHistory() {
+    var d = D();
+    if (!d) { note('VELKORE data is not loaded.'); return; }
+    var events = Array.isArray(d.xpEvents) ? d.xpEvents.slice() : [];
+    events.sort(function (a,b) {
+      var ta = Number(a && (a.ts || a.timestamp || a.createdAt || a.date)) || 0;
+      var tb = Number(b && (b.ts || b.timestamp || b.createdAt || b.date)) || 0;
+      if (!ta && !tb) return 0;
+      if (!ta) return -1;
+      if (!tb) return 1;
+      return ta - tb;
+    });
+    var recorded = events.reduce(function(sum,e){return sum + (Number(e && e.amount) || 0);},0);
+    var total = Number(d.xpTotal) || 0;
+    var untracked = total - recorded;
+    var running = untracked;
+    var rows = events.map(function (e) {
+      running += Number(e && e.amount) || 0;
+      return {event:e, balance:running};
+    });
+    var level = Math.floor(Math.max(0,total)/100)+1;
+    var rank = level>=100?'Sovereign':level>=60?'Legend':level>=40?'Grandmaster':level>=25?'Master':level>=15?'Elite':level>=10?'Adept':level>=5?'Scholar':level>=3?'Apprentice':'Initiate';
+    var sessions = (Array.isArray(d.sessions)?d.sessions:[]).filter(isCompleted);
+    var totalMinutes = sessions.reduce(function(sum,s){return sum+minutes(s);},0);
+    var unlocked = 0, achievementTotal = 0;
+    try {
+      if (typeof window.renderVELKORETrophyRoom === 'function') window.renderVELKORETrophyRoom();
+      var countText = $('vkTRUnlockedCount') && $('vkTRUnlockedCount').textContent || '';
+      var parsed = parseInt(countText,10);
+      if (Number.isFinite(parsed)) unlocked = parsed;
+      achievementTotal = Array.isArray(window.VK_TROPHY_CATALOG) ? window.VK_TROPHY_CATALOG.length : 0;
+    } catch (e) {}
+    var locked = Math.max(0,achievementTotal-unlocked);
+    var html = '<h2>⚡ XP HISTORY & EXPERIENCE</h2>' +
+      '<p><b style="font-size:25px;color:#d6bd80">' + esc(total) + ' XP</b> · Level ' + level +
+      ' · ' + (100 - (Math.max(0,total)%100)) + ' XP to next level</p>' +
+      '<div class="progress"><i style="display:block;width:' + (Math.max(0,total)%100) + '%"></i></div>' +
+      '<div class="vk7-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0">' +
+      '<div class="stat"><b>' + esc(rank) + '</b><span>Current rank</span></div>' +
+      '<div class="stat"><b>' + sessions.length + '</b><span>Completed sessions</span></div>' +
+      '<div class="stat"><b>' + (totalMinutes/60).toFixed(1) + 'h</b><span>Total study time</span></div>' +
+      '<div class="stat"><b>' + (achievementTotal ? unlocked + ' / ' + achievementTotal : '—') + '</b><span>Achievements unlocked' +
+      (achievementTotal ? ' · ' + locked + ' locked' : '') + '</span></div></div>' +
+      '<p class="vk7-meta">Transactions below come from saved XP records. Opening this page never awards XP. Missing historical timestamps are shown as “Date not recorded”.</p>' +
+      '<div id="vkV7Ledger">';
+    if (Math.abs(untracked) > 0.001) {
+      html += '<div class="vk7-event"><span><b>Previously accumulated XP</b><small>Balance not represented by individual saved transactions; no date or activity has been invented.</small></span>' +
+        '<span class="vk7-amount">' + (untracked > 0 ? '+' : '') + esc(untracked) + ' XP<small>Balance: ' + esc(untracked) + '</small></span></div>';
+    }
+    rows.slice().reverse().forEach(function (r) {
+      var e = r.event, ts = e.ts || e.timestamp || e.createdAt || e.date;
+      var when = ts ? fmtStamp(ts) : 'Date not recorded';
+      var amount = Number(e.amount) || 0;
+      html += '<div class="vk7-event"><span><b>' + esc(e.reason || e.description || e.activity || e.type || 'XP transaction') +
+        '</b><small>' + esc(when) + ' · ' + esc(e.type || 'Activity') +
+        (e.refId ? ' · Ref ' + esc(e.refId) : '') + '</small></span><span class="vk7-amount">' +
+        (amount > 0 ? '+' : '') + esc(amount) + ' XP<small>Balance: ' + esc(r.balance) + '</small></span></div>';
+    });
+    if (!events.length && !untracked) html += '<div class="empty">No XP transactions have been recorded yet.</div>';
+    html += '</div><div class="vk7-actions"><button type="button" class="btn" id="vk7OpenTrophy">TROPHY ROOM</button>' +
+      '<button type="button" class="primary" id="vk7LedgerClose">CLOSE</button></div>';
+    openDialog(html);
+    $('vk7LedgerClose').onclick = closeDialog;
+    $('vk7OpenTrophy').onclick = function () {
+      closeDialog();
+      if (typeof window.openVELKORETrophyRoom === 'function') window.openVELKORETrophyRoom();
+      else note('Trophy Room is not available in this build.');
+    };
+  }
+  function stableKey(item, kind) {
+    if (item && item.id != null && item.id !== '') return 'id:' + String(item.id);
+    if (kind === 'xpEvents' && item && item.refId != null) return 'ref:' + String(item.type || '') + ':' + String(item.refId);
+    if (kind === 'sessions' && item) {
+      return 'session:' + [item.subject||'',item.chapter||'',item.day||item.date||item.endTime||item.startTime||'',item.minutes||item.min||item.durationMinutes||'',item.mode||item.type||''].join('|');
+    }
+    try { return 'json:' + JSON.stringify(item); } catch (e) { return 'json:' + String(item); }
+  }
+  function mergeArray(current, incoming, kind) {
+    var out = [], positions = Object.create(null);
+    (Array.isArray(current) ? current : []).concat(Array.isArray(incoming) ? incoming : []).forEach(function (item) {
+      var k = stableKey(item, kind);
+      if (!Object.prototype.hasOwnProperty.call(positions,k)) {
+        positions[k] = out.length; out.push(item);
+      } else if (kind !== 'xpEvents' && item && typeof item === 'object') {
+        out[positions[k]] = Object.assign({}, out[positions[k]], item);
+      }
+    });
+    return out;
+  }
+  function deepMerge(current, incoming, key) {
+    if (Array.isArray(current) || Array.isArray(incoming)) return mergeArray(current, incoming, key || '');
+    if (current && incoming && typeof current === 'object' && typeof incoming === 'object') {
+      var out = Object.assign({}, current);
+      Object.keys(incoming).forEach(function (k) {
+        out[k] = Object.prototype.hasOwnProperty.call(current,k) ? deepMerge(current[k],incoming[k],k) : incoming[k];
+      });
+      return out;
+    }
+    return incoming === undefined ? current : incoming;
+  }
+  function backupJSON() {
+    var d = D();
+    if (!d) { note('VELKORE data is not loaded.'); return; }
+    try {
+      d.lastBackupAt = Date.now();
+      persist();
+      var payload = clone(d);
+      payload._velkoreBackupMeta = {
+        format:'VELKORE_BACKUP', schemaVersion:3,
+        appDataVersion:Number(d.appDataVersion) || 7,
+        exportedAt:new Date().toISOString()
+      };
+      var blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'VELKORE-Backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.style.position = 'fixed'; a.style.left = '-10000px';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 15000);
+      var hint = $('backupHint'); if (hint) hint.textContent = 'Last backup: ' + new Date().toLocaleString('en-IN') + '. JSON file exported.';
+      note('Backup exported. Check your Downloads folder.');
+    } catch (e) { console.error('[VELKORE V7] Backup failed',e); note('Backup failed: ' + e.message); }
+  }
+  function restoreJSON(file) {
+    if (!file) return;
+    if (file.size > 50 * 1024 * 1024) { note('Backup file is larger than 50 MB.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var oldData = D();
+      try {
+        var raw = JSON.parse(String(reader.result || ''));
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid JSON structure.');
+        if (raw._velkoreBackupMeta && raw._velkoreBackupMeta.format !== 'VELKORE_BACKUP') throw new Error('This is not a VELKORE backup.');
+        var version = Number(raw.appDataVersion || (raw._velkoreBackupMeta && raw._velkoreBackupMeta.appDataVersion) || 0);
+        if (version > 7) throw new Error('This backup was created by a newer VELKORE version.');
+        var incoming = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+        delete incoming._velkoreBackupMeta;
+        if (!Array.isArray(incoming.sessions) && !Array.isArray(incoming.xpEvents) &&
+            !incoming.goal && !incoming.profile && !incoming.settings && !Array.isArray(incoming.tasks)) {
+          throw new Error('No recognizable VELKORE data was found in this file.');
+        }
+        if (!oldData) throw new Error('Current VELKORE data is not loaded.');
+        if (!confirm('Restore and merge this backup? Existing records will be preserved; duplicate sessions and XP transactions will be skipped.')) return;
+        var merged = deepMerge(clone(oldData), incoming, 'root');
+        /* XP total must never decrease during a merge. */
+        merged.xpTotal = Math.max(Number(oldData.xpTotal)||0, Number(incoming.xpTotal)||0, Number(merged.xpTotal)||0);
+        merged.longestStreak = Math.max(Number(oldData.longestStreak)||0, Number(incoming.longestStreak)||0, Number(merged.longestStreak)||0);
+        window.data = merged;
+        try { data = merged; } catch (e) {}
+        try { persist(); } catch (saveError) {
+          window.data = oldData; try { data = oldData; } catch (e) {}
+          throw saveError;
+        }
+        refreshStats();
+        note('Backup restored and merged successfully.');
+      } catch (e) {
+        console.error('[VELKORE V7] Restore failed',e);
+        note('Restore failed: ' + e.message);
+      } finally {
+        var input = $('restoreFile'); if (input) input.value = '';
+      }
+    };
+    reader.onerror = function () { note('Could not read the selected JSON file.'); };
+    reader.readAsText(file);
+  }
+
+  function bind() {
+    installDataCard();
+    getHistoryCard();
+    renderHistory();
+    var b = $('backupBtn'), r = $('restoreBtn'), f = $('restoreFile');
+    if (b) b.onclick = function (e) { if (e) e.preventDefault(); backupJSON(); };
+    if (r) r.onclick = function (e) { if (e) e.preventDefault(); if (f) f.click(); };
+    if (f) {
+      f.accept = '.json,application/json';
+      f.onchange = function (e) { restoreJSON(e.target.files && e.target.files[0]); };
+    }
+    var badge = $('xpBadge');
+    if (badge) {
+      badge.setAttribute('role','button');
+      badge.setAttribute('tabindex','0');
+      badge.setAttribute('aria-label','Open XP transaction history');
+      badge.title = 'Tap to see when and how much XP you earned';
+    }
+  }
+
+  /* Window capture runs before legacy document/target handlers, so old click assignments cannot hijack XP. */
+  window.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#xpBadge')) {
+      e.preventDefault(); e.stopImmediatePropagation(); openXPHistoryPopup(); return;
+    }
+    var edit = t.closest('[data-vk7-edit]');
+    if (edit) { e.preventDefault(); e.stopImmediatePropagation(); editSession(edit.getAttribute('data-vk7-edit')); return; }
+    var del = t.closest('[data-vk7-delete]');
+    if (del) { e.preventDefault(); e.stopImmediatePropagation(); deleteSession(del.getAttribute('data-vk7-delete')); return; }
+  }, true);
+  window.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.id === 'xpBadge') {
+      e.preventDefault(); e.stopImmediatePropagation(); openXPHistoryPopup();
+    }
+  }, true);
+
+  /* Wrap the live renderer; do not replace the study engine or its session-saving pipeline. */
+  var baseRenderStats = window.renderStats;
+  if (typeof baseRenderStats === 'function' && !baseRenderStats.__vk7Wrapped) {
+    var wrapped = function () {
+      var result = baseRenderStats.apply(this, arguments);
+      try { renderHistory(); } catch (e) { console.warn('[VELKORE V7] History render',e); }
+      return result;
+    };
+    wrapped.__vk7Wrapped = true;
+    window.renderStats = wrapped;
+    try { renderStats = wrapped; } catch (e) {}
+  }
+  var baseSetPage = window.setPage;
+  if (typeof baseSetPage === 'function' && !baseSetPage.__vk7Wrapped) {
+    var setWrapped = function (page) {
+      var result = baseSetPage.apply(this, arguments);
+      if (page === 'stats') setTimeout(renderHistory, 0);
+      if (page === 'more') setTimeout(installDataCard, 0);
+      return result;
+    };
+    setWrapped.__vk7Wrapped = true;
+    window.setPage = setWrapped;
+    try { setPage = setWrapped; } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, {once:true});
+  else bind();
+  window.addEventListener('pageshow', bind);
+  window.vkV7RenderHistory = renderHistory;
+  window.vkV7OpenXPHistory = openXPHistory;
+  window.vkV7BackupJSON = backupJSON;
+  console.info('[VELKORE V7] Single authoritative repair active.');
+})();
+</script>
+
+<!-- VELKORE V8 INCREMENTAL UPGRADE -->
+<script id="VELKORE_V8_UPGRADE">
+/* VELKORE V8 — Incremental upgrade.
+   Separate clickable SESSION HISTORY block in More that opens a dedicated panel.
+   Duration-only edit + exact XP delta. Newest-first. No fabricated data.
+   Preserves velkore_v2, existing sessions, XP rules (floor(minutes*2)), no data loss. */
+(function(){
+  'use strict';
+  if(window.__VELKORE_V8__) return;
+  window.__VELKORE_V8__ = true;
+
+  var KEY = 'velkore_v2';
+  function D(){
+    if(window.data && typeof window.data === 'object') return window.data;
+    try{ if(typeof data !== 'undefined' && data) return data; }catch(e){}
+    return null;
+  }
+  function persist(){
+    var d = D();
+    if(!d) return;
+    if(typeof window.persist === 'function') window.persist(true);
+    else localStorage.setItem(KEY, JSON.stringify(d));
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return {'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c];
+    });
+  }
+  function toast(msg){
+    try{ if(typeof window.toast==='function') window.toast(msg); else console.info(msg); }catch(e){}
+  }
+  function xpForMinutes(mins){
+    if(typeof window.vkXPForMinutes === 'function') return window.vkXPForMinutes(mins);
+    var m = Number(mins);
+    return (!Number.isFinite(m) || m<=0) ? 0 : Math.floor(m * 2);
+  }
+  function istDay(value){
+    if(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.trim().slice(0,10))) return value.trim().slice(0,10);
+    var d = value instanceof Date ? value : new Date(value || Date.now());
+    if(!Number.isFinite(d.getTime())) return '';
+    try{
+      var parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
+      var map={}; parts.forEach(function(p){map[p.type]=p.value;});
+      return map.year+'-'+map.month+'-'+map.day;
+    }catch(e){
+      return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    }
+  }
+  function fmtDateTime(v){
+    if(!v) return 'Date not recorded';
+    var d = new Date(v);
+    if(!Number.isFinite(d.getTime())) return String(v);
+    try{ return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}); }
+    catch(e){ return d.toLocaleString(); }
+  }
+  function sessionMinutes(s){
+    if(!s) return 0;
+    var n = Number(s.minutes != null ? s.minutes : (s.min != null ? s.min : 0));
+    if(!Number.isFinite(n) || n<=0){
+      var sec = Number(s.seconds || s.durationSeconds || 0);
+      var ms = Number(s.activeDurationMs || s.durationMs || 0);
+      n = sec>0 ? sec/60 : (ms>0 ? ms/60000 : 0);
+    }
+    return Math.max(0, n);
+  }
+  function isValidSession(s){
+    return !!(s && !s.deleted && !s.cancelled && String(s.status||'').toUpperCase() !== 'CANCELLED' && String(s.status||'').toUpperCase() !== 'DELETED');
+  }
+  function awardedXPForSession(sid){
+    var d = D();
+    if(!d || !Array.isArray(d.xpEvents)) return 0;
+    return d.xpEvents.reduce(function(sum, e){
+      if(!e) return sum;
+      var ref = String(e.refId||'');
+      if(ref === String(sid) && e.type === 'focus') return sum + (Number(e.amount)||0);
+      if(ref.indexOf('focus-adjust-'+sid) === 0 || ref.indexOf('focus-reconcile-'+sid) === 0) return sum + (Number(e.amount)||0);
+      return sum;
+    }, 0);
+  }
+
+  /* ---------- Universal HH:MM:SS ---------- */
+  function toHHMMSS(totalSeconds){
+    var sec = Math.max(0, Math.floor(Number(totalSeconds)||0));
+    var h = Math.floor(sec/3600);
+    var m = Math.floor((sec%3600)/60);
+    var s = sec%60;
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  window.vkToHHMMSS = toHHMMSS;
+
+  var origPaint = window.paintTimeDisplay;
+  window.paintTimeDisplay = function(){
+    if(typeof origPaint === 'function') origPaint.apply(this, arguments);
+    try{
+      var t = D() && D().timer;
+      var el = document.getElementById('time');
+      if(!el || !t) return;
+      var totalSec = 0;
+      if(t.status === 'IDLE' || !t.status){
+        if(t.mode === 'stopwatch') totalSec = 0;
+        else totalSec = Math.round((Number(t.plannedMinutes)||25)*60);
+      } else {
+        var elapsedMs = 0;
+        if(t.mode === 'stopwatch'){
+          elapsedMs = t.accumulatedMs||0;
+          if(t.status==='RUNNING' && t.segmentStartedAt){
+            elapsedMs += (Number.isFinite(t.segmentPerfStartedAt) && typeof performance !== 'undefined')
+              ? Math.max(0, performance.now()-t.segmentPerfStartedAt)
+              : Math.max(0, Date.now()-t.segmentStartedAt);
+          }
+        } else {
+          var done = t.accumulatedMs||0;
+          if(t.status==='RUNNING' && t.segmentStartedAt){
+            done += (t.mode==='custom' && typeof revisionSegmentElapsedMs === 'function')
+              ? revisionSegmentElapsedMs(t)
+              : Math.max(0, Date.now()-t.segmentStartedAt);
+          }
+          elapsedMs = Math.max(0, (t.plannedMinutes||25)*60000 - done);
+        }
+        totalSec = Math.max(0, Math.floor(elapsedMs/1000));
+      }
+      el.textContent = toHHMMSS(totalSec);
+      if(t.status === 'RUNNING') document.title = el.textContent + ' • VELKORE';
+    }catch(e){ console.warn('[V8] Timer format override failed', e); }
+  };
+  try{ paintTimeDisplay = window.paintTimeDisplay; }catch(e){}
+
+  function forceExamPreview(){
+    var prev = document.getElementById('examPreview');
+    if(!prev) return;
+    var sel = document.getElementById('examDuration');
+    var sec = sel ? Number(sel.value)||10800 : 10800;
+    var sub = document.getElementById('examSubject');
+    var name = sub ? (sub.options[sub.selectedIndex]||{}).text || 'Exam' : 'Exam';
+    prev.textContent = name + ' · ' + toHHMMSS(sec);
+  }
+  document.addEventListener('change', function(e){
+    if(e.target && (e.target.id === 'examDuration' || e.target.id === 'examSubject')) forceExamPreview();
+  }, true);
+  setTimeout(forceExamPreview, 100);
+
+  /* ---------- Clickable SESSION HISTORY block in More ---------- */
+  function ensureHistoryBlock(){
+    var more = document.getElementById('more');
+    if(!more) return;
+    var existing = document.getElementById('vkV8HistoryBlock');
+    if(existing) return;
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'vkV8HistoryBlock';
+    card.style.cursor = 'pointer';
+    card.innerHTML = '<h2>SESSION HISTORY</h2><p class="muted">View and manage your study sessions.</p>';
+    card.onclick = function(e){
+      if(e.target && e.target.closest && e.target.closest('button')) return;
+      openSessionHistoryPanel();
+    };
+    var first = more.querySelector('.card');
+    if(first) more.insertBefore(card, first);
+    else more.appendChild(card);
+  }
+
+  function openSessionHistoryPanel(){
+    var d = D();
+    if(!d){ toast('VELKORE data is not loaded.'); return; }
+    var list = (Array.isArray(d.sessions)?d.sessions:[]).filter(isValidSession).slice().sort(function(a,b){
+      return new Date(b.endTime||b.startTime||b.startedAt||b.createdAt||0) - new Date(a.endTime||a.startTime||a.startedAt||a.createdAt||0);
+    });
+    var html = '<h2>SESSION HISTORY</h2><p class="muted">All completed study sessions · newest first · only duration is editable</p><div id="v8SessionList" style="max-height:60vh;overflow:auto">';
+    if(!list.length){
+      html += '<div class="empty">No completed study sessions yet.</div>';
+    } else {
+      html += list.map(function(s){
+        var mins = sessionMinutes(s);
+        var xp = awardedXPForSession(s.id);
+        var date = fmtDateTime(s.endTime||s.startTime||s.startedAt||s.createdAt);
+        var topics = Array.isArray(s.topicList) ? s.topicList.join(', ') : (s.topics||s.topic||'');
+        var subs = Array.isArray(s.subtopicList) ? s.subtopicList.join(', ') : (s.subtopics||'');
+        return '<article class="reportRow" style="cursor:pointer" data-v8-session="'+esc(s.id)+'">'+
+          '<div style="min-width:0;flex:1">'+
+            '<b>'+esc(s.subject||'General')+'</b>'+
+            '<div class="mini">'+esc(date)+'</div>'+
+            '<div>'+esc(s.chapter||'—')+'</div>'+
+            (topics?'<div class="mini">Topic: '+esc(topics)+'</div>':'')+
+            (subs?'<div class="mini">Subtopic: '+esc(subs)+'</div>':'')+
+            '<div class="mini">Duration: '+esc(toHHMMSS(Math.round(mins*60)))+' · XP: '+esc(xp)+'</div>'+
+          '</div>'+
+          '<span class="reportVal">'+esc(Math.round(mins))+'m</span>'+
+        '</article>';
+      }).join('');
+    }
+    html += '</div><button class="primary" id="v8HistClose" type="button" style="margin-top:12px">CLOSE</button>';
+    showSheet(html, 'v8HistClose');
+  }
+  window.renderCompleteSessionHistory = openSessionHistoryPanel;
+  window.vkV8RenderHistory = openSessionHistoryPanel;
+
+  function openSessionDetail(id){
+    var d = D();
+    if(!d) return;
+    var s = (d.sessions||[]).find(function(x){ return x && String(x.id)===String(id); });
+    if(!s){ toast('Session not found'); return; }
+    var mins = sessionMinutes(s);
+    var xp = awardedXPForSession(s.id);
+    var topics = Array.isArray(s.topicList) ? s.topicList.join(', ') : (s.topics||s.topic||'—');
+    var subs = Array.isArray(s.subtopicList) ? s.subtopicList.join(', ') : (s.subtopics||'—');
+    var html = '<h2>Session Details</h2>'+
+      '<div class="reportRow"><span>Date / Time</span><span class="reportVal">'+esc(fmtDateTime(s.endTime||s.startTime||s.startedAt||s.createdAt))+'</span></div>'+
+      '<div class="reportRow"><span>Subject</span><span class="reportVal">'+esc(s.subject||'General')+'</span></div>'+
+      '<div class="reportRow"><span>Chapter</span><span class="reportVal">'+esc(s.chapter||'—')+'</span></div>'+
+      '<div class="reportRow"><span>Topic</span><span class="reportVal">'+esc(topics)+'</span></div>'+
+      '<div class="reportRow"><span>Subtopic</span><span class="reportVal">'+esc(subs)+'</span></div>'+
+      '<div class="reportRow"><span>Mode</span><span class="reportVal">'+esc(s.mode||s.sessionType||'Study')+'</span></div>'+
+      '<div class="reportRow"><span>Current Duration</span><span class="reportVal">'+esc(toHHMMSS(Math.round(mins*60)))+'</span></div>'+
+      '<div class="reportRow"><span>XP Awarded</span><span class="reportVal">'+esc(xp)+' XP</span></div>'+
+      '<div class="field" style="margin-top:14px"><label>Edit duration (minutes only)</label>'+
+      '<input id="v8DurInput" type="number" min="1" max="1440" step="1" value="'+Math.max(1,Math.round(mins))+'"></div>'+
+      '<p class="mini">Only duration can be changed. Subject, chapter, topic and other metadata stay locked. XP will be adjusted by the exact difference using existing rules (2 XP per minute).</p>'+
+      '<div class="row" style="margin-top:12px">'+
+        '<button class="btn" id="v8DetailClose" type="button">CANCEL</button>'+
+        '<button class="primary" id="v8SaveDur" type="button" style="flex:1">SAVE</button>'+
+      '</div>';
+    var modal = document.getElementById('detailModal');
+    var sheet = document.getElementById('detailSheet');
+    if(modal && sheet){
+      sheet.innerHTML = html;
+      modal.classList.add('show');
+      document.getElementById('v8DetailClose').onclick = function(){ modal.classList.remove('show'); };
+      document.getElementById('v8SaveDur').onclick = function(){
+        var newMins = Number(document.getElementById('v8DurInput').value);
+        if(!Number.isFinite(newMins) || newMins < 1 || newMins > 1440){
+          toast('Duration must be between 1 and 1440 minutes');
+          return;
+        }
+        newMins = Math.round(newMins);
+        if(Math.abs(newMins - mins) < 0.01){
+          toast('Duration unchanged — XP not modified');
+          modal.classList.remove('show');
+          return;
+        }
+        applyDurationChange(s, newMins);
+        modal.classList.remove('show');
+        openSessionHistoryPanel();
+        refreshAll();
+        toast('Duration updated · XP adjusted by difference');
+      };
+    } else {
+      var ov = document.createElement('div');
+      ov.className = 'modal show';
+      ov.innerHTML = '<div class="sheet">'+html+'</div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#v8DetailClose').onclick = function(){ ov.remove(); };
+      ov.querySelector('#v8SaveDur').onclick = function(){
+        var newMins = Number(ov.querySelector('#v8DurInput').value);
+        if(!Number.isFinite(newMins) || newMins < 1 || newMins > 1440){ toast('Invalid duration'); return; }
+        newMins = Math.round(newMins);
+        if(Math.abs(newMins - mins) < 0.01){ toast('Unchanged'); ov.remove(); return; }
+        applyDurationChange(s, newMins);
+        ov.remove();
+        openSessionHistoryPanel();
+        refreshAll();
+        toast('Duration updated');
+      };
+    }
+  }
+
+  function applyDurationChange(session, newMins){
+    var d = D();
+    if(!d || !session) return;
+    var oldMins = sessionMinutes(session);
+    var oldXP = awardedXPForSession(session.id);
+    var newXP = xpForMinutes(newMins);
+    var delta = newXP - oldXP;
+
+    session.minutes = newMins;
+    session.min = newMins;
+    session.durationMinutes = newMins;
+    session.seconds = Math.round(newMins * 60);
+    session.activeDurationMs = Math.round(newMins * 60000);
+
+    if(delta !== 0 && Array.isArray(d.xpEvents)){
+      if(delta > 0){
+        if(typeof window.grantXP === 'function'){
+          window.grantXP(delta, 'Session duration increase', 'focus_adjustment', 'focus-adjust-'+session.id+'-'+Date.now(), false);
+        } else {
+          d.xpEvents.push({id: 'adj-'+Date.now(), ts: Date.now(), amount: delta, reason: 'Session duration increase', type: 'focus_adjustment', refId: 'focus-adjust-'+session.id+'-'+Date.now()});
+          d.xpTotal = (Number(d.xpTotal)||0) + delta;
+        }
+      } else {
+        var excess = -delta;
+        d.xpTotal = Math.max(0, (Number(d.xpTotal)||0) - excess);
+        d.xpEvents.push({
+          id: 'adj-'+Date.now(),
+          ts: Date.now(),
+          amount: -excess,
+          reason: 'Session duration decrease',
+          type: 'focus_adjustment',
+          refId: 'focus-adjust-'+session.id+'-'+Date.now()
+        });
+      }
+    }
+    persist();
+  }
+
+  function openXPHistoryPopup(){
+    var d = D();
+    if(!d) return;
+    var sessions = (Array.isArray(d.sessions)?d.sessions:[]).filter(isValidSession).slice().sort(function(a,b){
+      return new Date(b.endTime||b.startTime||b.startedAt||0) - new Date(a.endTime||a.startTime||a.startedAt||0);
+    }).slice(0, 15);
+    var total = Number(d.xpTotal)||0;
+    var html = '<h2>⚡ XP History</h2>'+
+      '<p><b style="font-size:22px;color:var(--accent)">'+esc(total)+' XP</b> · Current total</p>'+
+      '<p class="muted">Last 15 completed sessions · from saved records only</p>'+
+      '<div style="max-height:50vh;overflow:auto">';
+    if(!sessions.length){
+      html += '<div class="empty">No sessions yet.</div>';
+    } else {
+      sessions.forEach(function(s){
+        var xp = awardedXPForSession(s.id);
+        var date = fmtDateTime(s.endTime||s.startTime||s.startedAt||s.createdAt);
+        html += '<div class="reportRow">'+
+          '<div><b>'+esc(s.subject||'Session')+'</b><div class="mini">'+esc(date)+'</div>'+
+          '<div class="mini">'+esc(s.chapter||'')+' · '+esc(Math.round(sessionMinutes(s)))+' min</div></div>'+
+          '<span class="reportVal">+'+esc(xp)+' XP</span></div>';
+      });
+    }
+    html += '</div><button class="primary" id="v8XPClose" type="button" style="margin-top:12px">CLOSE</button>';
+    showSheet(html, 'v8XPClose');
+  }
+
+  function openStreakHistoryPopup(){
+    var d = D();
+    if(!d) return;
+    var today = istDay(new Date());
+    var days = [];
+    var cursor = today;
+    for(var i=0; i<20; i++){
+      days.push(cursor);
+      var parts = cursor.split('-').map(Number);
+      var dt = new Date(Date.UTC(parts[0], parts[1]-1, parts[2]-1, 12));
+      cursor = dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');
+    }
+    var byDay = Object.create(null);
+    (Array.isArray(d.sessions)?d.sessions:[]).forEach(function(s){
+      if(!isValidSession(s)) return;
+      var k = istDay(s.day || s.endTime || s.startTime || s.startedAt || s.createdAt);
+      if(k) byDay[k] = (byDay[k]||0) + sessionMinutes(s);
+    });
+    var totalMins = 0, active = 0;
+    days.forEach(function(k){ var m = byDay[k]||0; totalMins += m; if(m>0) active++; });
+    var current = (typeof window.getStreak === 'function') ? window.getStreak() : 0;
+    var longest = Math.max(Number(d.longestStreak)||0, current);
+    var html = '<h2>🔥 Streak History</h2>'+
+      '<div class="statgrid" style="margin:10px 0">'+
+        '<div class="stat"><b>'+esc(current)+'</b><span>Current streak</span></div>'+
+        '<div class="stat"><b>'+esc(longest)+'</b><span>Longest</span></div>'+
+        '<div class="stat"><b>'+esc(active)+'</b><span>Active days</span></div>'+
+      '</div>'+
+      '<p class="muted">Previous 20 calendar days (Asia/Kolkata) · total '+esc(Math.round(totalMins))+' min</p>'+
+      '<div style="max-height:45vh;overflow:auto">';
+    days.forEach(function(k){
+      var m = Math.round(byDay[k]||0);
+      var label = k === today ? 'Today' : k;
+      html += '<div class="reportRow"><span>'+esc(label)+'</span><span class="reportVal">'+(m>0?esc(m)+' min':'—')+'</span></div>';
+    });
+    html += '</div><button class="primary" id="v8StreakClose" type="button" style="margin-top:12px">CLOSE</button>';
+    showSheet(html, 'v8StreakClose');
+  }
+
+  function showSheet(html, closeId){
+    var modal = document.getElementById('detailModal');
+    var sheet = document.getElementById('detailSheet');
+    if(modal && sheet){
+      sheet.innerHTML = html;
+      modal.classList.add('show');
+      var btn = document.getElementById(closeId);
+      if(btn) btn.onclick = function(){ modal.classList.remove('show'); };
+    } else {
+      var ov = document.createElement('div');
+      ov.className = 'modal show';
+      ov.innerHTML = '<div class="sheet">'+html+'</div>';
+      document.body.appendChild(ov);
+      var btn = ov.querySelector('#'+closeId);
+      if(btn) btn.onclick = function(){ ov.remove(); };
+    }
+  }
+
+  function refreshAll(){
+    ['renderStats','renderDash','renderGoal','renderXP','renderAll'].forEach(function(name){
+      try{ if(typeof window[name]==='function') window[name](); }catch(e){}
+    });
+    try{ if(typeof window.renderVELKORETrophyRoom==='function') window.renderVELKORETrophyRoom(); }catch(e){}
+  }
+
+  function bind(){
+    ensureHistoryBlock();
+
+    window.openXPHistoryPopup = openXPHistoryPopup;
+    window.vkV7OpenXPHistory = openXPHistoryPopup;
+    if(!window.__v8XPCaptureBound){
+      window.__v8XPCaptureBound = true;
+      document.addEventListener('click', function(e){
+        var t = e.target;
+        if(t && (t.id === 'xpBadge' || (t.closest && t.closest('#xpBadge')))){
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openXPHistoryPopup();
+        }
+      }, true);
+    }
+
+    var st = document.getElementById('streakBadge');
+    if(st && !st.__v8Bound){
+      st.__v8Bound = true;
+      st.addEventListener('click', function(e){
+        e.preventDefault(); e.stopImmediatePropagation();
+        openStreakHistoryPopup();
+      }, true);
+    }
+
+    document.addEventListener('click', function(e){
+      var row = e.target && e.target.closest && e.target.closest('[data-v8-session]');
+      if(row){
+        e.preventDefault();
+        openSessionDetail(row.getAttribute('data-v8-session'));
+      }
+    }, true);
+
+    var moreBtn = document.querySelector('nav button[data-page="more"]');
+    if(moreBtn){
+      moreBtn.addEventListener('click', function(){ setTimeout(ensureHistoryBlock, 50); });
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, {once:true});
+  else bind();
+  window.addEventListener('pageshow', function(){ setTimeout(bind, 50); });
+  window.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(ensureHistoryBlock, 30); });
+
+  setTimeout(function(){ try{ if(typeof window.paintTimeDisplay==='function') window.paintTimeDisplay(); }catch(e){} }, 200);
+
+  console.info('[VELKORE V8] Incremental upgrade active — clickable SESSION HISTORY block in More opens dedicated panel; duration-only edits with exact XP delta; HH:MM:SS timers.');
+})();
+</script>
