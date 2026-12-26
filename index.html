@@ -584,7 +584,7 @@ main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 <button class="primary" id="exportWeeklyPdf" type="button">EXPORT PDF</button>
 <button class="btn" id="exportPdfBtn" style="display:none" type="button">PDF</button>
 </div>
-<div class="card"><h2>Session history</h2><div id="sessionHistory"></div></div>
+<!-- Session history removed from Stats; lives only in More -->
 <!-- stubs so older scripts do not crash -->
 <div hidden="" id="subjects"></div>
 <div hidden="" id="vkChapterStats"></div>
@@ -2288,15 +2288,7 @@ function renderStats(){
   const entries=Object.entries(map).sort((a,b)=>b[1]-a[1]);
   $('#subjects').innerHTML=entries.length?entries.map(([s,m])=>`<div class="subBarWrap"><div class="subBarTop"><b>${esc(s)}</b><span class="muted">${m} min · ${Math.round(m/w*100)}%</span></div><div class="subBarTrack"><i style="width:${Math.min(100,m/w*100)}%"></i></div></div>`).join(''):'<div class="empty">Pehla session start karo — yahan graph aur subject breakdown banega.</div><button class="primary" type="button" id="statsGoFocus" style="margin-top:10px">START 10 MIN SESSION</button>';
   const sg=$('#statsGoFocus'); if(sg) sg.onclick=()=>{setPage('focus');toast('Subject + chapter set karke Start dabao');};
-  // history
-  const hist=[...data.sessions].reverse().slice(0,40);
-  $('#sessionHistory').innerHTML=hist.length?hist.map(s=>{
-    const dt=new Date(s.endTime||s.startTime||Date.now());
-    return `<div class="reportRow"><span>${esc(s.subject)} · ${esc(s.chapter||'')} · ${esc(s.mode||'')}<br><span class="mini">${dt.toLocaleString('en-IN')}</span>
-      <div class="row" style="margin-top:4px;gap:6px"><button class="btn" type="button" data-sedit="${s.id}" style="min-height:34px;padding:6px">Edit</button><button class="btn" type="button" data-sdel="${s.id}" style="min-height:34px;padding:6px">Delete</button></div></span><span class="reportVal">${s.minutes}m</span></div>`;
-  }).join(''):'<div class="empty">No sessions yet.</div>';
-  $('#sessionHistory').querySelectorAll('[data-sedit]').forEach(btn=>btn.onclick=()=>editSession(btn.dataset.sedit));
-  $('#sessionHistory').querySelectorAll('[data-sdel]').forEach(btn=>btn.onclick=()=>deleteSession(btn.dataset.sdel));
+  // Session history removed from Stats — available only in More section
   renderReports();
   renderXP();
 }
@@ -5626,7 +5618,92 @@ if(!row.__vkMonthPickerReady){row.__vkMonthPickerReady=true;syncPicker();}}
 function addMonthlyButton(){var target=document.getElementById('exportWeeklyPdf')||document.getElementById('vkExportThisWeek')||document.getElementById('exportDailyPdf');if(!target||document.getElementById('vkExportMonthlyPdf'))return;var b=document.createElement('button');b.type='button';b.id='vkExportMonthlyPdf';b.className=target.className||'btn';b.textContent='EXPORT SELECTED MONTH PDF';b.style.marginTop='8px';target.insertAdjacentElement('afterend',b);b.addEventListener('click',function(e){e.preventDefault();monthlyPdf();});}
 function axisGraph(labels,values,axisTitle){var W=760,H=300,L=60,R=20,T=30,B=58,iw=W-L-R,ih=H-T-B,max=Math.max(1,...values),axisMax=Math.max(5,Math.ceil(max/5)*5),slot=iw/Math.max(1,values.length),out='<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Monthly daily study time graph with labelled X and Y axes"><rect width="760" height="300" fill="#fffaf0"/>';for(var q=0;q<=4;q++){var v=axisMax*q/4,y=T+ih-ih*q/4;out+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#ded8ca" stroke-dasharray="3 4"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#514735">'+Math.round(v)+'</text>'; }out+='<path d="M '+L+' '+T+' V '+(T+ih)+' H '+(W-R)+'" fill="none" stroke="#655a47" stroke-width="1.5"/>';values.forEach(function(v,i){var h=ih*v/axisMax,x=L+i*slot+(slot*.18),bw=slot*.64,y=T+ih-h;out+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(v?2:0,h)+'" rx="3" fill="#c49a2e"/><text x="'+(x+bw/2)+'" y="'+Math.max(T+10,y-5)+'" text-anchor="middle" font-size="9" fill="#30291f">'+Math.round(v)+'</text>';if(values.length<=16||i===0||i===values.length-1||(i+1)%5===0)out+='<text x="'+(x+bw/2)+'" y="'+(T+ih+15)+'" text-anchor="middle" font-size="9" fill="#514735">'+esc(labels[i])+'</text>';});out+='<text x="'+(L+iw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#30291f">'+esc(axisTitle||'Day of month')+'</text><text transform="translate(15 '+(T+ih/2)+') rotate(-90)" text-anchor="middle" font-size="11" font-weight="700" fill="#30291f">Study time (minutes)</text></svg>';return out;}
 function openReport(html,preopened){/* Preserve the established gesture-to-about:blank-tab workflow; do not route through html2pdf or an automatic download. */var w=preopened||null;if(!w){try{w=window.open('about:blank','_blank','width=900,height=1040,scrollbars=yes');}catch(e){}}if(!w){alert('VELKORE ko new tab kholne ki permission nahi mili. Chrome mein pop-ups allow karke dobara try karein.');return false;}try{w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(function(){try{w.print();}catch(e){}},450);return true;}catch(e){console.error('[VELKORE] Monthly report tab failed',e);return false;}}
-function monthlyPdf(){/* Open the tab synchronously in the click gesture so popup blockers do not leave a dead tab. */var reportTab=null;try{reportTab=window.open('about:blank','_blank','width=900,height=1040,scrollbars=yes');}catch(e){}if(!reportTab){alert('VELKORE ko new tab kholne ki permission nahi mili. Chrome mein pop-ups allow karke dobara try karein.');return;}try{reportTab.document.open();reportTab.document.write('<!doctype html><html><head><meta charset="utf-8"><title>VELKORE Monthly Report</title></head><body style="font-family:Arial,sans-serif;padding:24px;color:#514735">Preparing selected-month report…</body></html>');reportTab.document.close();}catch(e){}var p=document.getElementById('vkMonthYearPicker'),selected=parseMonth(p&&p.value);if(!selected){var now=new Date(),off=Number(window.__vkMonthOffset)||0;selected=new Date(now.getFullYear(),now.getMonth()+off,1,12);}var year=selected.getFullYear(),month=selected.getMonth(),prefix=monthKey(selected),count=new Date(year,month+1,0).getDate(),days=[],vals=[],subjects=new Map(),rows=[];for(var n=1;n<=count;n++){var d=new Date(year,month,n,12),k=key(d),sum=0;allSessions().forEach(function(s){if(sessionDay(s)===k&&sessionMinutes(s)>0)sum+=sessionMinutes(s);});days.push(k);vals.push(sum);}var sessions=allSessions().filter(function(s){return sessionDay(s).slice(0,7)===prefix&&sessionMinutes(s)>0;});sessions.forEach(function(s){var name=String(s.subject||'General').trim()||'General';subjects.set(name,(subjects.get(name)||0)+sessionMinutes(s));});var total=vals.reduce(function(a,b){return a+b;},0),active=vals.filter(function(v){return v>0;}).length,best=Math.max(0,...vals),prevDate=new Date(year,month-1,1,12),prevKey=monthKey(prevDate),prevSessions=allSessions().filter(function(s){return sessionDay(s).slice(0,7)===prevKey&&sessionMinutes(s)>0;}),prevTotal=prevSessions.reduce(function(a,s){return a+sessionMinutes(s);},0),delta=total-prevTotal,deltaText=(delta>0?'+':'')+delta+' min',deltaPctText=prevTotal>0?((delta/prevTotal*100)>0?'+':'')+(delta/prevTotal*100).toFixed(1)+'%':(total>0?'N/A (previous month was 0 min)':'N/A (both months were 0 min)'),avgPerDay=total/count,prevCount=new Date(prevDate.getFullYear(),prevDate.getMonth()+1,0).getDate(),prevAvg=prevTotal/prevCount;var subjectRows=Array.from(subjects.entries()).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<tr><td>'+esc(x[0])+'</td><td class="num">'+Math.round(x[1])+' min</td></tr>';}).join('')||'<tr><td colspan="2">No saved subject data for this month.</td></tr>';var dailyRows=days.map(function(k,i){return '<tr><td>'+k+'</td><td class="num">'+Math.round(vals[i])+' min</td></tr>';}).join('');var monthlyLog=sessions.map(function(s){var topics=Array.isArray(s.topicList)&&s.topicList.length?s.topicList:(Array.isArray(s.topics)?s.topics:(s.topic?[String(s.topic)]:[]));var subs=Array.isArray(s.subtopics)&&s.subtopics.length?s.subtopics:(Array.isArray(s.subtopicList)?s.subtopicList:[]);return '<tr><td>'+esc(sessionDay(s))+'</td><td>'+esc(s.subject||'General')+'</td><td>'+esc(s.chapter||'—')+'</td><td>'+esc(topics.join(' · ')||'—')+'</td><td>'+esc(subs.join(' · ')||'—')+'</td><td class="num">'+Math.round(sessionMinutes(s))+' min</td></tr>';}).join('')||'<tr><td colspan="6">No sessions recorded for this month.</td></tr>';var title=selected.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),prevTitle=prevDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),studentName=String(window.data&&window.data.profile&&window.data.profile.displayName||'Student');var monthLabels=days.map(function(k){return k.slice(-2);});
+function monthlyPdf(){/* Open the tab synchronously in the click gesture so popup blockers do not leave a dead tab. */var reportTab=null;try{reportTab=window.open('about:blank','_blank','width=900,height=1040,scrollbars=yes');}catch(e){}if(!reportTab){alert('VELKORE ko new tab kholne ki permission nahi mili. Chrome mein pop-ups allow karke dobara try karein.');return;}try{reportTab.document.open();reportTab.document.write('<!doctype html><html><head><meta charset="utf-8"><title>VELKORE Monthly Report</title></head><body style="font-family:Arial,sans-serif;padding:24px;color:#514735">Preparing selected-month report…
+<style id="velkore-desktop-enhance">
+/* ===== Desktop + landscape navigation fix ===== */
+/* Force a visible, always-accessible top nav on desktop and landscape */
+@media (min-width: 760px), (orientation: landscape) and (min-width: 600px) {
+  .app {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+  }
+  header {
+    order: -2 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+  }
+  nav {
+    order: -1 !important;
+    position: sticky !important;
+    top: 88px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 64px !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(90px, 1fr)) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 12px !important;
+    background: var(--nav) !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    z-index: 15 !important;
+    overflow: visible !important;
+  }
+  nav button {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    padding: 6px 4px !important;
+    min-height: 48px !important;
+    border-radius: 10px !important;
+    color: var(--muted) !important;
+    background: transparent !important;
+  }
+  nav button.active {
+    color: var(--text) !important;
+    background: color-mix(in srgb, var(--p) 12%, transparent) !important;
+  }
+  nav .ico {
+    font-size: 16px !important;
+    margin-bottom: 2px !important;
+    display: block !important;
+  }
+  main {
+    flex: 1 !important;
+    overflow: auto !important;
+    padding: 16px 20px 32px !important;
+    padding-bottom: 32px !important;
+  }
+  .page {
+    max-width: 1080px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .modal { align-items: center !important; }
+  .modal .sheet, .sheet {
+    max-width: 640px !important;
+    max-height: 82vh !important;
+    border-radius: 22px !important;
+  }
+}
+@media (min-width: 1200px) {
+  .page { max-width: 1200px; }
+  nav { grid-template-columns: repeat(6, minmax(120px, 160px)) !important; }
+  .modal .sheet, .sheet { max-width: 720px !important; }
+}
+</style>
+
+</body></html>');reportTab.document.close();}catch(e){}var p=document.getElementById('vkMonthYearPicker'),selected=parseMonth(p&&p.value);if(!selected){var now=new Date(),off=Number(window.__vkMonthOffset)||0;selected=new Date(now.getFullYear(),now.getMonth()+off,1,12);}var year=selected.getFullYear(),month=selected.getMonth(),prefix=monthKey(selected),count=new Date(year,month+1,0).getDate(),days=[],vals=[],subjects=new Map(),rows=[];for(var n=1;n<=count;n++){var d=new Date(year,month,n,12),k=key(d),sum=0;allSessions().forEach(function(s){if(sessionDay(s)===k&&sessionMinutes(s)>0)sum+=sessionMinutes(s);});days.push(k);vals.push(sum);}var sessions=allSessions().filter(function(s){return sessionDay(s).slice(0,7)===prefix&&sessionMinutes(s)>0;});sessions.forEach(function(s){var name=String(s.subject||'General').trim()||'General';subjects.set(name,(subjects.get(name)||0)+sessionMinutes(s));});var total=vals.reduce(function(a,b){return a+b;},0),active=vals.filter(function(v){return v>0;}).length,best=Math.max(0,...vals),prevDate=new Date(year,month-1,1,12),prevKey=monthKey(prevDate),prevSessions=allSessions().filter(function(s){return sessionDay(s).slice(0,7)===prevKey&&sessionMinutes(s)>0;}),prevTotal=prevSessions.reduce(function(a,s){return a+sessionMinutes(s);},0),delta=total-prevTotal,deltaText=(delta>0?'+':'')+delta+' min',deltaPctText=prevTotal>0?((delta/prevTotal*100)>0?'+':'')+(delta/prevTotal*100).toFixed(1)+'%':(total>0?'N/A (previous month was 0 min)':'N/A (both months were 0 min)'),avgPerDay=total/count,prevCount=new Date(prevDate.getFullYear(),prevDate.getMonth()+1,0).getDate(),prevAvg=prevTotal/prevCount;var subjectRows=Array.from(subjects.entries()).sort(function(a,b){return b[1]-a[1]}).map(function(x){return '<tr><td>'+esc(x[0])+'</td><td class="num">'+Math.round(x[1])+' min</td></tr>';}).join('')||'<tr><td colspan="2">No saved subject data for this month.</td></tr>';var dailyRows=days.map(function(k,i){return '<tr><td>'+k+'</td><td class="num">'+Math.round(vals[i])+' min</td></tr>';}).join('');var monthlyLog=sessions.map(function(s){var topics=Array.isArray(s.topicList)&&s.topicList.length?s.topicList:(Array.isArray(s.topics)?s.topics:(s.topic?[String(s.topic)]:[]));var subs=Array.isArray(s.subtopics)&&s.subtopics.length?s.subtopics:(Array.isArray(s.subtopicList)?s.subtopicList:[]);return '<tr><td>'+esc(sessionDay(s))+'</td><td>'+esc(s.subject||'General')+'</td><td>'+esc(s.chapter||'—')+'</td><td>'+esc(topics.join(' · ')||'—')+'</td><td>'+esc(subs.join(' · ')||'—')+'</td><td class="num">'+Math.round(sessionMinutes(s))+' min</td></tr>';}).join('')||'<tr><td colspan="6">No sessions recorded for this month.</td></tr>';var title=selected.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),prevTitle=prevDate.toLocaleDateString('en-IN',{month:'long',year:'numeric'}),studentName=String(window.data&&window.data.profile&&window.data.profile.displayName||'Student');var monthLabels=days.map(function(k){return k.slice(-2);});
 /* Keep each Monthly PDF chart bound to its own live application selection. Hour Each Day uses statsChart; Subject Studied uses subjectChart. Never let one selector overwrite the other. */
 var monthlyMainGraphType=String(window.data&&window.data.statsChart||'combo').toLowerCase();
 if(monthlyMainGraphType==='pie')monthlyMainGraphType='donut';
@@ -20626,8 +20703,7 @@ console.info('[VELKORE] Critical data recovery layer initialized.');
     host.id = 'vkV7HistoryList';
     host.style.display = 'block';
     host.style.visibility = 'visible';
-    var stats = $('stats');
-    if (stats && card.parentElement !== stats) stats.appendChild(card);
+    // Session history lives only in More section now
     return card;
   }
 
@@ -21129,8 +21205,10 @@ console.info('[VELKORE] Critical data recovery layer initialized.');
     var card = document.createElement('div');
     card.className = 'card';
     card.id = 'vkV8HistoryBlock';
-    card.style.cursor = 'pointer';
-    card.innerHTML = '<h2>SESSION HISTORY</h2><p class="muted">View and manage your study sessions.</p>';
+    card.style.cssText = 'cursor:pointer;border:2px solid color-mix(in srgb,var(--p) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent),0 12px 36px rgba(0,0,0,.28),inset 0 1px 0 color-mix(in srgb,var(--p) 18%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--card2) 92%,var(--p) 8%),var(--card));transition:border-color .18s,box-shadow .18s,transform .18s;';
+    card.innerHTML = '<h2 style="display:flex;align-items:center;gap:8px;margin:0 0 6px">SESSION HISTORY <span style="font-size:10px;letter-spacing:1px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:2px 8px;border-radius:999px">MORE</span></h2><p class="muted" style="margin:0">View and manage your study sessions.</p>';
+    card.onmouseenter = function(){ this.style.borderColor = 'var(--p)'; this.style.boxShadow = '0 0 0 1px var(--p),0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 color-mix(in srgb,var(--p) 30%,transparent)'; this.style.transform = 'translateY(-1px)'; };
+    card.onmouseleave = function(){ this.style.borderColor = 'color-mix(in srgb,var(--p) 55%,transparent)'; this.style.boxShadow = '0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent),0 12px 36px rgba(0,0,0,.28),inset 0 1px 0 color-mix(in srgb,var(--p) 18%,transparent)'; this.style.transform = 'none'; };
     card.onclick = function(e){
       if(e.target && e.target.closest && e.target.closest('button')) return;
       openSessionHistoryPanel();
